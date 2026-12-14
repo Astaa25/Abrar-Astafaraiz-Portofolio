@@ -89,7 +89,7 @@ export default function RootLayout({
     }
   } catch {}
 
-  const iconUrlWithVersion = `${faviconUrl}${faviconUrl.includes('?') ? '&' : '?'}v=5`;
+  const iconUrlWithVersion = `${faviconUrl}${faviconUrl.includes('?') ? '&' : '?'}v=6`;
 
   return (
     <html

@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = content?.settings?.seo?.og_image || '/images/og-image.webp';
 
   const iconUrlWithVersion = faviconUrl
-    ? `${faviconUrl}${faviconUrl.includes('?') ? '&' : '?'}v=5`
-    : '/favicon.svg?v=5';
+    ? `${faviconUrl}${faviconUrl.includes('?') ? '&' : '?'}v=6`
+    : '/favicon.svg?v=6';
 
   return {
     title: siteTitle,

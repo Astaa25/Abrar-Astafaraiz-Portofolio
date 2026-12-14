@@ -1,40 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
   <defs>
-    <linearGradient id="ink-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#171720"/>
-      <stop offset="100%" stop-color="#0B0B0F"/>
+    <linearGradient id="cream-base" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F5EE"/>
+      <stop offset="100%" stop-color="#F3F0E9"/>
     </linearGradient>
-    <linearGradient id="signal-lime" x1="168" y1="286" x2="364" y2="352" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#D7FF6A"/>
-      <stop offset="100%" stop-color="#C8FF3D"/>
+    <linearGradient id="signal-bar" x1="178" y1="294" x2="334" y2="342" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B5400"/>
+      <stop offset="100%" stop-color="#3E7500"/>
     </linearGradient>
-    <radialGradient id="signal-glow" cx="50%" cy="15%" r="65%">
-      <stop offset="0%" stop-color="#C8FF3D" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#C8FF3D" stop-opacity="0"/>
-    </radialGradient>
   </defs>
 
-  <!-- Obsidian Ink Squircle Base -->
-  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#ink-bg)"/>
-  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#signal-glow)"/>
-  <rect x="22" y="22" width="468" height="468" rx="110" stroke="#2D2D3B" stroke-width="10"/>
+  <!-- Warm Cream Base (#F3F0E9) Squircle -->
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#cream-base)"/>
+  <rect x="22" y="22" width="468" height="468" rx="110" stroke="#D4CEC0" stroke-width="10"/>
 
-  <!-- Subtle Technical Corner Marks -->
-  <path d="M96 76H76V96" stroke="#C8FF3D" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M416 436H436V416" stroke="#C8FF3D" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle Technical Corner Brackets -->
+  <path d="M96 76H76V96" stroke="#2B5400" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M416 436H436V416" stroke="#2B5400" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Geometric Architectural 'A' Monogram in Paper White -->
+  <!-- Geometric Architectural 'A' Monogram in Obsidian Ink (#121212) -->
   <path
     d="M226 112H286L398 396H332L256 190L180 396H114L226 112Z"
-    fill="#F2F2EE"
+    fill="#121212"
   />
 
-  <!-- Signal Lime Geometric Crossbar Slash -->
+  <!-- High-Contrast Signal Crossbar Slash -->
   <path
     d="M196 294H316L334 342H178L196 294Z"
-    fill="url(#signal-lime)"
+    fill="url(#signal-bar)"
   />
 
-  <!-- Signal Terminal Dot -->
-  <circle cx="386" cy="126" r="20" fill="#C8FF3D"/>
+  <!-- Signal Lime Terminal Dot with Crisp Ink Ring -->
+  <circle cx="386" cy="126" r="22" fill="#C8FF3D" stroke="#121212" stroke-width="6"/>
 </svg>
