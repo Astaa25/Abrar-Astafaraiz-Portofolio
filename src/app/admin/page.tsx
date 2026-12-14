@@ -121,11 +121,11 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
           <Link
             href="/preview"
             target="_blank"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#3F3E3B] hover:text-[#121212] border border-[#DCD6C8] hover:bg-[#EAE5D9]/60 dark:text-[#B7B7C2] dark:hover:text-[#F2F2EE] dark:border-[#2B2B38] dark:hover:bg-[#1C1C26] transition-all"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#3F3E3B] hover:text-[#121212] border border-[#DCD6C8] hover:bg-[#EAE5D9]/60 dark:text-[#B7B7C2] dark:hover:text-[#F2F2EE] dark:border-[#2B2B38] dark:hover:bg-[#1C1C26] transition-all"
           >
             <Eye className="w-4 h-4" />
             <span>Pratinjau Draft</span>
@@ -136,7 +136,7 @@ export default function AdminOverviewPage() {
             onClick={handlePublish}
             isLoading={isPublishing}
             leftIcon={<Send className="w-4 h-4" />}
-            className="font-display font-bold"
+            className="flex-1 sm:flex-none font-display font-bold"
           >
             Publikasikan Perubahan
           </Button>

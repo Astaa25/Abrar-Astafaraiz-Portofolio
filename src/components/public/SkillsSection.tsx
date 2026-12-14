@@ -181,7 +181,7 @@ export function SkillsSection({
   return (
     <section
       id="skills"
-      className="relative py-20 sm:py-24 bg-[var(--sec-skills-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-hidden transition-colors"
+      className="relative py-14 sm:py-20 lg:py-24 bg-[var(--sec-skills-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-hidden transition-colors"
     >
       {/* Subtle Dot-Matrix Technical Pattern & Floating Signal Glow */}
       <div
@@ -213,22 +213,22 @@ export function SkillsSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10"
         >
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
               02 // {subtitle}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
               {title}
             </h2>
-            <p className="text-sm text-[var(--pub-text-secondary)] max-w-2xl">
+            <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] max-w-2xl">
               Technologies, languages, and tools I work with.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+            <div className="relative flex-1 min-w-[160px] sm:flex-none">
               <Search
                 className="w-3.5 h-3.5 text-[var(--pub-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
@@ -239,14 +239,14 @@ export function SkillsSection({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search skills..."
                 aria-label="Search skills"
-                className="pl-8 pr-3 py-2 rounded-xl text-xs bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text)] placeholder:text-[var(--pub-text-muted)] focus:border-[var(--pub-accent-text)] focus:outline-none w-44 sm:w-52"
+                className="pl-8 pr-3 py-2 rounded-xl text-xs bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text)] placeholder:text-[var(--pub-text-muted)] focus:border-[var(--pub-accent-text)] focus:outline-none w-full sm:w-52"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setShowFullCatalog((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono-tech font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-mono-tech font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer shrink-0"
             >
               {showFullCatalog ? (
                 <>
@@ -297,7 +297,7 @@ export function SkillsSection({
                 transition={{ duration: 0.4, delay: (idx % 3) * 0.05 }}
                 className={getBentoColSpan(groupedCategories.length, idx)}
               >
-                <SpotlightCard className="h-full p-5 sm:p-6">
+                <SpotlightCard className="h-full p-4 sm:p-6">
                   <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[var(--pub-border)]">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-mono-tech text-xs text-[var(--pub-accent-text)] select-none">

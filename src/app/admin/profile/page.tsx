@@ -14,8 +14,8 @@ function buildDefaultCoverPhotos(profileImage?: string | null, displayName?: str
   return [
     {
       id: 'cover-1',
-      url: '/images/abrar-campus.jpeg',
-      caption: 'Campus & Leadership',
+      url: '/images/abrar-cover-1.jpg',
+      caption: 'Campus & Organization',
     },
     {
       id: 'cover-2',
@@ -24,8 +24,8 @@ function buildDefaultCoverPhotos(profileImage?: string | null, displayName?: str
     },
     {
       id: 'cover-3',
-      url: profileImage || '/images/abrar-campus.jpeg',
-      caption: 'Informatics & Code',
+      url: '/images/abrar-cover-3.jpg',
+      caption: 'GenBI · Bank Indonesia',
     },
   ];
 }

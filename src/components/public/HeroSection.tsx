@@ -41,12 +41,28 @@ function getDesktopSnapshot() {
   return window.matchMedia('(min-width: 1024px)').matches;
 }
 
+function subscribeSmMedia(callback: () => void) {
+  const mql = window.matchMedia('(min-width: 640px)');
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
+
+function getSmSnapshot() {
+  return window.matchMedia('(min-width: 640px)').matches;
+}
+
 export function HeroSection({ profile, projects = [], coverPhotos }: HeroSectionProps) {
   const showcaseRef = useRef<HTMLDivElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const isDesktop = useSyncExternalStore(
     subscribeDesktopMedia,
     getDesktopSnapshot,
+    () => false
+  );
+  const isSm = useSyncExternalStore(
+    subscribeSmMedia,
+    getSmSnapshot,
     () => false
   );
 
@@ -68,29 +84,22 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
   // 3 Linked Fanned Portrait Cards (dynamic from CMS settings.appearance.cover_photos, with fallbacks)
   const fallbackCards = [
     {
-      id: 'campus',
-      src: '/images/abrar-campus.jpeg',
-      caption: 'Campus & Leadership',
+      id: 'cover-1',
+      src: '/images/abrar-cover-1.jpg',
+      caption: 'Campus & Organization',
       tag: '01',
-      filterClass: '',
     },
     {
-      id: 'main',
+      id: 'cover-2',
       src: profile.profile_image_path,
       caption: profile.display_name,
       tag: '02',
-      filterClass: '',
     },
     {
-      id: 'builder',
-      src:
-        profile.hero_image_path &&
-        !profile.hero_image_path.includes('hero-visual.webp')
-          ? profile.hero_image_path
-          : profile.profile_image_path,
-      caption: 'Informatics & Code',
+      id: 'cover-3',
+      src: '/images/abrar-cover-3.jpg',
+      caption: 'GenBI · Bank Indonesia',
       tag: '03',
-      filterClass: 'grayscale contrast-110',
     },
   ];
 
@@ -103,7 +112,6 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
       src: hasCustomUrl ? custom!.url : fallback.src,
       caption: custom?.caption?.trim() ? custom.caption : fallback.caption,
       tag: `0${idx + 1}`,
-      filterClass: hasCustomUrl ? '' : fallback.filterClass,
     };
   });
 
@@ -155,7 +163,7 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
       <section
         id="hero"
         onMouseMove={handleHeroMouseMove}
-        className="relative min-h-screen flex items-center bg-[var(--sec-hero-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] pt-24 pb-16 overflow-hidden transition-colors"
+        className="relative min-h-[100svh] flex items-center bg-[var(--sec-hero-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] pt-20 pb-12 sm:pt-24 sm:pb-16 overflow-hidden transition-colors"
       >
         {/* Interactive Floating Ambient Signal Glow */}
         <motion.div
@@ -184,50 +192,50 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
         </motion.div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center">
             {/* LEFT: Kinetic Personal Intro */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 flex flex-col items-start text-left space-y-6"
+              className="lg:col-span-6 flex flex-col items-start text-left space-y-4 sm:space-y-6"
             >
-              <div className="space-y-3">
-                <p className="font-mono-tech text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+              <div className="space-y-2 sm:space-y-3">
+                <p className="font-mono-tech text-[11px] sm:text-sm font-semibold uppercase tracking-[0.16em] text-[var(--pub-accent-text)]">
                   {profile.headline}
                 </p>
 
-                <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.2rem] font-extrabold tracking-[-0.03em] leading-[1.02] text-[var(--pub-text)]">
+                <h1 className="font-display text-[2.25rem] sm:text-6xl lg:text-[4.2rem] font-extrabold tracking-[-0.03em] leading-[1.03] text-[var(--pub-text)]">
                   {profile.display_name}
                   <span className="text-[var(--pub-accent-text)]">.</span>
                 </h1>
               </div>
 
-              <p className="text-base sm:text-lg text-[var(--pub-text-secondary)] max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-lg text-[var(--pub-text-secondary)] max-w-xl leading-relaxed">
                 {profile.short_bio}
               </p>
 
               {/* Personal Metadata Tags */}
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-tech text-[var(--pub-text-secondary)]">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-mono-tech text-[var(--pub-text-secondary)]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
                   <Code2 className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
                   <span>Informatics Engineering</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
                   <MapPin className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
                   <span>Indonesia</span>
                 </span>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2 w-full sm:w-auto">
                 <motion.a
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   href={profile.primary_cta_target || '#projects'}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] transition-colors cursor-pointer"
                 >
-                  <FolderGit2 className="w-4 h-4" aria-hidden="true" />
+                  <FolderGit2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{profile.primary_cta_label || 'Explore Projects'}</span>
                 </motion.a>
 
@@ -235,9 +243,9 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   href={profile.secondary_cta_target || '#contact'}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-[var(--pub-surface)] hover:bg-[var(--pub-surface-soft)] text-[var(--pub-text)] border border-[var(--pub-border-strong)] transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-[var(--pub-surface)] hover:bg-[var(--pub-surface-soft)] text-[var(--pub-text)] border border-[var(--pub-border-strong)] transition-colors cursor-pointer"
                 >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{profile.secondary_cta_label || 'Get in Touch'}</span>
                 </motion.a>
               </div>
@@ -248,40 +256,40 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
               initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 flex flex-col items-center justify-center"
+              className="lg:col-span-6 flex flex-col items-center justify-center pt-2 lg:pt-0"
             >
               <div
-                onMouseEnter={() => setDeckHovered(true)}
+                onMouseEnter={() => isSm && setDeckHovered(true)}
                 onMouseLeave={() => setDeckHovered(false)}
-                className="relative w-full max-w-[460px] h-[340px] sm:h-[395px] flex items-center justify-center"
+                className="relative w-full max-w-[330px] sm:max-w-[460px] h-[255px] sm:h-[395px] flex items-center justify-center"
               >
                 {/* Rotating Interactive Orbital Signal Ring behind the 3 Portrait Cards */}
                 <motion.div
                   aria-hidden="true"
                   animate={prefersReducedMotion ? undefined : { rotate: 360 }}
                   transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-                  className="pointer-events-none absolute w-[320px] sm:w-[380px] h-[320px] sm:h-[380px] rounded-full border border-dashed border-[var(--pub-accent-text)]/25"
+                  className="pointer-events-none absolute w-[235px] sm:w-[370px] h-[235px] sm:h-[370px] rounded-full border border-dashed border-[var(--pub-accent-text)]/25"
                 >
-                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[var(--pub-accent)] shadow-[0_0_14px_rgba(200,255,61,0.8)]" />
+                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-[var(--pub-accent)] shadow-[0_0_14px_rgba(200,255,61,0.8)]" />
                 </motion.div>
                 <motion.div
                   aria-hidden="true"
                   animate={prefersReducedMotion ? undefined : { rotate: -360 }}
                   transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
-                  className="pointer-events-none absolute w-[250px] sm:w-[300px] h-[250px] sm:h-[300px] rounded-full border border-[var(--pub-border-strong)]/40"
+                  className="pointer-events-none absolute w-[185px] sm:w-[295px] h-[185px] sm:h-[295px] rounded-full border border-[var(--pub-border-strong)]/40"
                 />
                 {portraitCards.map((card, idx) => {
                   const slot = getCardSlot(idx);
                   const isCenter = slot === 'center';
+                  const baseSpread = isSm ? 86 : 56;
+                  const hoverSpread = isSm ? 112 : 56;
                   const xOffset =
                     slot === 'left'
-                      ? deckHovered
-                        ? -112
-                        : -84
+                      ? -(deckHovered ? hoverSpread : baseSpread)
                       : slot === 'right'
                       ? deckHovered
-                        ? 112
-                        : 84
+                        ? hoverSpread
+                        : baseSpread
                       : 0;
                   const rotateDeg =
                     slot === 'left'
@@ -293,8 +301,8 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                         ? 10
                         : 7
                       : 0;
-                  const yOffset = isCenter ? (deckHovered ? -8 : 0) : 16;
-                  const scaleVal = isCenter ? 1 : 0.86;
+                  const yOffset = isCenter ? (deckHovered ? -8 : 0) : isSm ? 16 : 12;
+                  const scaleVal = isCenter ? 1 : 0.85;
 
                   return (
                     <motion.button
@@ -302,46 +310,42 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                       type="button"
                       onClick={() => setFrontCardIndex(idx)}
                       aria-label={`Bring photo ${card.caption} to front`}
-                      animate={
-                        prefersReducedMotion
-                          ? { x: xOffset, y: yOffset, rotate: rotateDeg, scale: scaleVal }
-                          : { x: xOffset, y: yOffset, rotate: rotateDeg, scale: scaleVal }
-                      }
+                      animate={{ x: xOffset, y: yOffset, rotate: rotateDeg, scale: scaleVal }}
                       transition={
                         prefersReducedMotion
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 220, damping: 24 }
                       }
                       style={{ zIndex: isCenter ? 30 : slot === 'left' ? 15 : 10 }}
-                      className={`absolute w-[205px] sm:w-[245px] aspect-[3/4] rounded-3xl p-2 bg-[var(--pub-surface)] border shadow-2xl text-left cursor-pointer focus:outline-none ${
+                      className={`absolute w-[154px] sm:w-[235px] lg:w-[245px] aspect-[3/4] rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 bg-[var(--pub-surface)] border shadow-2xl text-left cursor-pointer focus:outline-none ${
                         isCenter
                           ? 'border-[var(--pub-accent-text)] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]'
                           : 'border-[var(--pub-border-strong)] opacity-90 hover:opacity-100'
                       }`}
                     >
-                      <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[var(--pub-surface-soft)]">
+                      <div className="relative w-full h-full rounded-xl sm:rounded-2xl overflow-hidden bg-[var(--pub-surface-soft)]">
                         <SafeImage
                           src={card.src}
                           alt={card.caption}
                           fill
-                          sizes="(max-width: 640px) 210px, 250px"
+                          sizes="(max-width: 640px) 160px, 250px"
                           priority={isCenter}
-                          className={`object-cover object-top transition-transform duration-500 ${card.filterClass}`}
+                          className="object-cover object-top transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
                         {/* Card Index Badge */}
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-xs border border-white/15 font-mono-tech text-[10px] font-bold text-[#C8FF3D]">
+                        <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-xs border border-white/15 font-mono-tech text-[9px] sm:text-[10px] font-bold text-[#C8FF3D]">
                           {card.tag}
                         </span>
 
                         {/* Card Footer Label */}
-                        <div className="absolute inset-x-0 bottom-0 p-3 text-[#F2F2EE]">
-                          <p className="font-display font-bold text-xs sm:text-sm leading-tight truncate">
+                        <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3 text-[#F2F2EE]">
+                          <p className="font-display font-bold text-[11px] sm:text-sm leading-tight truncate">
                             {card.caption}
                           </p>
                           {isCenter && (
-                            <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] text-[#C8FF3D] mt-0.5">
+                            <span className="inline-flex items-center gap-1 font-mono-tech text-[9px] sm:text-[10px] text-[#C8FF3D] mt-0.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF3D] animate-pulse" />
                               Active
                             </span>
@@ -354,7 +358,7 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
               </div>
 
               {/* Interactive Card Switcher Pills */}
-              <div className="mt-4 flex items-center gap-2">
+              <div className="mt-3 sm:mt-4 flex items-center gap-2">
                 {portraitCards.map((card, idx) => (
                   <button
                     key={card.id}
@@ -369,12 +373,15 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                   />
                 ))}
               </div>
+              <p className="sm:hidden mt-2 font-mono-tech text-[10px] text-[var(--pub-text-muted)]">
+                Tap any card to switch photo
+              </p>
             </motion.div>
           </div>
 
           {/* Scroll Cue to Page 2 Showcase */}
           {totalSlides > 0 && (
-            <div className="mt-8 lg:mt-10 flex justify-center">
+            <div className="mt-6 sm:mt-10 flex justify-center">
               <a
                 href="#showcase"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] font-mono-tech text-[11px] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors"
@@ -499,7 +506,21 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                         </span>
                       </div>
 
-                      <div className="relative aspect-video w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#0B0B0F]">
+                      <div
+                        onTouchStart={(e) => {
+                          touchStartXRef.current = e.touches[0]?.clientX ?? null;
+                        }}
+                        onTouchEnd={(e) => {
+                          if (touchStartXRef.current === null) return;
+                          const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartXRef.current;
+                          touchStartXRef.current = null;
+                          if (Math.abs(dx) > 40) {
+                            if (dx < 0) handleNext();
+                            else handlePrev();
+                          }
+                        }}
+                        className="relative aspect-video w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#0B0B0F]"
+                      >
                         <AnimatePresence mode="wait">
                           <motion.div
                             key={currentProject.id}
@@ -541,8 +562,8 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                 </div>
 
                 {/* Right Project Context Panel */}
-                <div className="lg:col-span-4 flex flex-col justify-between gap-4">
-                  <div className="rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border)] p-5 sm:p-6 space-y-4">
+                <div className="lg:col-span-4 flex flex-col justify-between gap-3.5 sm:gap-4">
+                  <div className="rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border)] p-4 sm:p-6 space-y-3.5 sm:space-y-4">
                     <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
                       <span className="px-2.5 py-0.5 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25 text-[var(--pub-accent-text)] font-bold uppercase">
                         {currentProject.category}
@@ -585,7 +606,7 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                   </div>
 
                   {totalSlides > 1 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap">
                       {showcaseProjects.map((proj, idx) => {
                         const isActive = idx === activeIndex;
                         return (

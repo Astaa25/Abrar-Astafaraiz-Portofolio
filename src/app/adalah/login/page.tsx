@@ -62,7 +62,7 @@ function AdminLoginForm() {
   return (
     <div className="w-full max-w-md relative z-10">
       {/* Back Link */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#5B5954] hover:text-[#2B5400] dark:text-[#B7B7C2] dark:hover:text-[#C8FF3D] transition-colors"
@@ -77,7 +77,7 @@ function AdminLoginForm() {
       </div>
 
       {/* Ink & Signal Login Card */}
-      <div className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-7 sm:p-8 shadow-2xl space-y-6">
+      <div className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-5 sm:p-8 shadow-2xl space-y-5 sm:space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-3">
           <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#DCD6C8] dark:border-[#2B2B38] bg-[#F3F0E9] mx-auto shadow-[0_12px_30px_-10px_rgba(200,255,61,0.35)]">

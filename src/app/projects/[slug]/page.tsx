@@ -187,8 +187,8 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
         siteLogoShape={content.settings?.appearance?.site_logo_shape}
       />
 
-      <main className="flex-1 pt-24 pb-20 sm:pt-28 sm:pb-24">
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <main className="flex-1 pt-20 pb-14 sm:pt-28 sm:pb-24">
+        <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           {/* Top Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -222,11 +222,11 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
               )}
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[var(--pub-text)]">
+            <h1 className="font-display text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[var(--pub-text)]">
               {project.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-[var(--pub-text-secondary)] leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-lg text-[var(--pub-text-secondary)] leading-relaxed max-w-3xl">
               {project.short_description}
             </p>
           </header>
@@ -237,9 +237,9 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
           </section>
 
           {/* Structured Case Study Bento: Problem, Solution, Stack, Outcome */}
-          <section aria-label="Case study details" className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section aria-label="Case study details" className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
             {/* 1. Problem & Context */}
-            <SpotlightCard className="lg:col-span-6 p-6 sm:p-7 space-y-3">
+            <SpotlightCard className="lg:col-span-6 p-5 sm:p-7 space-y-3">
               <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                 <Target className="w-4 h-4" aria-hidden="true" />
                 <span>01 // Problem &amp; Context</span>
@@ -250,7 +250,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
             </SpotlightCard>
 
             {/* 2. Approach & Solution */}
-            <SpotlightCard className="lg:col-span-6 p-6 sm:p-7 space-y-3">
+            <SpotlightCard className="lg:col-span-6 p-5 sm:p-7 space-y-3">
               <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                 <Wrench className="w-4 h-4" aria-hidden="true" />
                 <span>02 // Approach &amp; Solution</span>
@@ -261,7 +261,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
             </SpotlightCard>
 
             {/* 3. Tech Stack */}
-            <SpotlightCard className="lg:col-span-5 p-6 sm:p-7 space-y-4">
+            <SpotlightCard className="lg:col-span-5 p-5 sm:p-7 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                   <Cpu className="w-4 h-4" aria-hidden="true" />
@@ -286,7 +286,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
             </SpotlightCard>
 
             {/* 4. Outcome & Summary */}
-            <SpotlightCard className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <SpotlightCard className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-5">
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -304,7 +304,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
                     href={project.project_url || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-sm transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-sm transition-colors"
                   >
                     <span>Visit Live Project</span>
                     <ExternalLink className="w-4 h-4" />

@@ -95,8 +95,8 @@ export function ProjectsSection({
           key={project.id}
           className={
             idx === 0
-              ? 'snap-start shrink-0 w-[86vw] sm:w-[540px] lg:w-[660px]'
-              : 'snap-start shrink-0 w-[80vw] sm:w-[330px] lg:w-[355px]'
+              ? 'snap-start shrink-0 w-[84vw] max-w-[345px] sm:max-w-none sm:w-[540px] lg:w-[660px]'
+              : 'snap-start shrink-0 w-[80vw] max-w-[310px] sm:max-w-none sm:w-[330px] lg:w-[355px]'
           }
         >
           <ProjectCard

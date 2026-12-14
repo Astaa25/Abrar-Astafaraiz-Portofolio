@@ -219,12 +219,12 @@ export function ExperienceSection({
           </h2>
         </div>
 
-        {/* Compact Filter & Sort Controls */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        {/* Compact Filter & Sort Controls (single scrollable row on mobile) */}
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1 sm:pb-0">
           <button
             type="button"
             onClick={() => setFilterType('all')}
-            className={`px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 sm:py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer shrink-0 ${
               filterType === 'all'
                 ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
                 : 'bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
@@ -236,7 +236,7 @@ export function ExperienceSection({
           <button
             type="button"
             onClick={() => setFilterType('current')}
-            className={`px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 py-1.5 sm:py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer shrink-0 ${
               filterType === 'current'
                 ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
                 : 'bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
@@ -251,7 +251,7 @@ export function ExperienceSection({
               key={yr}
               type="button"
               onClick={() => setFilterType(yr)}
-              className={`px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 sm:py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer shrink-0 ${
                 filterType === yr
                   ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
                   : 'bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
@@ -264,7 +264,7 @@ export function ExperienceSection({
           <button
             type="button"
             onClick={() => setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-lg font-mono-tech text-xs font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer shrink-0"
           >
             <ArrowUpDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
             <span>{sortDirection === 'desc' ? 'Newest' : 'Oldest'}</span>
@@ -301,9 +301,9 @@ export function ExperienceSection({
       {processedExperiences.map((exp, idx) => (
         <HorizontalRailCard
           key={exp.id}
-          className="snap-start shrink-0 w-[85vw] sm:w-[410px] lg:w-[440px]"
+          className="snap-start shrink-0 w-[84vw] max-w-[340px] sm:max-w-none sm:w-[410px] lg:w-[440px]"
         >
-          <SpotlightCard className="h-full p-5 flex flex-col justify-between gap-4 relative hover:-translate-y-1">
+          <SpotlightCard className="h-full p-4 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 relative hover:-translate-y-1">
             {/* Watermark Year */}
             <span
               aria-hidden="true"

@@ -179,7 +179,7 @@ export function AboutSection({
   return (
     <section
       id="about"
-      className="relative py-20 sm:py-24 bg-[var(--sec-about-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-hidden transition-colors"
+      className="relative py-14 sm:py-20 lg:py-24 bg-[var(--sec-about-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-hidden transition-colors"
     >
       {/* Animated Geometric Wireframe Accent */}
       <motion.svg
@@ -206,13 +206,13 @@ export function AboutSection({
           <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
             01 // {subtitle}
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+          <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
             {title}
           </h2>
         </motion.div>
 
         {/* Asymmetric Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
           {/* Box 1: Editorial Bio & Principles (8 cols) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
@@ -221,9 +221,9 @@ export function AboutSection({
             transition={{ duration: 0.45 }}
             className="lg:col-span-8"
           >
-            <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="space-y-4">
-                <p className="font-display text-xl sm:text-2xl font-bold leading-snug text-[var(--pub-text)]">
+            <SpotlightCard className="h-full p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
+              <div className="space-y-3.5 sm:space-y-4">
+                <p className="font-display text-lg sm:text-2xl font-bold leading-snug text-[var(--pub-text)]">
                   {profile.about_content}
                 </p>
 
@@ -256,7 +256,7 @@ export function AboutSection({
             transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-4"
           >
-            <SpotlightCard className="h-full p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <SpotlightCard className="h-full p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25">
@@ -337,8 +337,8 @@ export function AboutSection({
             transition={{ duration: 0.45, delay: 0.12 }}
             className="lg:col-span-12"
           >
-            <SpotlightCard className="p-6 sm:p-7">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <SpotlightCard className="p-5 sm:p-7">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
                 <div className="space-y-3 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[11px] font-bold uppercase tracking-wider">
@@ -371,7 +371,7 @@ export function AboutSection({
                   </div>
                 </div>
 
-                <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
+                <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 w-full md:w-auto shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-[var(--pub-border)]">
                   <button
                     type="button"
                     onClick={() => setFactIndex((prev) => (prev + 1) % activeFacts.length)}

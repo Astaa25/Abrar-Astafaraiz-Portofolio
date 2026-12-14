@@ -15,6 +15,7 @@ import {
   useReducedMotion,
   MotionValue,
 } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface RailContextValue {
   scrollYProgress: MotionValue<number>;
@@ -174,6 +175,7 @@ export function StickyHorizontalRail({
 
   const [overflowPx, setOverflowPx] = useState(0);
   const [viewportWidth, setViewportWidth] = useState(1200);
+  const [mobileScrollPct, setMobileScrollPct] = useState(0.08);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -210,6 +212,18 @@ export function StickyHorizontalRail({
   const x = useTransform(scrollYProgress, [0, 1], [0, -overflowPx]);
   const progressScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
 
+  const handleMobileScroll = () => {
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const maxScroll = Math.max(1, vp.scrollWidth - vp.clientWidth);
+    const pct = Math.min(1, Math.max(0.08, vp.scrollLeft / maxScroll));
+    setMobileScrollPct(pct);
+  };
+
+  const scrollMobileBy = (delta: number) => {
+    viewportRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
+
   return (
     <section
       id={id}
@@ -225,7 +239,7 @@ export function StickyHorizontalRail({
         className={
           enableStickyScroll
             ? 'sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16 pb-5'
-            : 'relative py-16 sm:py-20 overflow-hidden'
+            : 'relative py-14 sm:py-20 overflow-hidden'
         }
       >
         {ambientBackground}
@@ -233,8 +247,8 @@ export function StickyHorizontalRail({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           {header}
 
-          {/* Horizontal Scroll Progress Indicator */}
-          {enableStickyScroll && (
+          {/* Horizontal Scroll Progress Indicator (Desktop Sticky + Mobile Swipe Bar) */}
+          {enableStickyScroll ? (
             <div className="mb-3.5 flex items-center gap-3">
               <div className="h-1 flex-1 rounded-full bg-[var(--pub-surface-soft)] overflow-hidden">
                 <motion.div
@@ -246,15 +260,46 @@ export function StickyHorizontalRail({
                 Scroll ↓ to glide →
               </span>
             </div>
-          )}
+          ) : overflowPx > 16 ? (
+            <div className="mb-3 flex items-center gap-2.5">
+              <div className="h-1 flex-1 rounded-full bg-[var(--pub-surface-soft)] overflow-hidden">
+                <div
+                  className="h-full bg-[var(--pub-accent-text)] transition-all duration-150 rounded-full"
+                  style={{ width: `${Math.round(mobileScrollPct * 100)}%` }}
+                />
+              </div>
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--pub-text-muted)] shrink-0">
+                Swipe →
+              </span>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollMobileBy(-280)}
+                  aria-label="Scroll left"
+                  className="w-7 h-7 rounded-lg border border-[var(--pub-border)] bg-[var(--pub-surface)] text-[var(--pub-text)] flex items-center justify-center cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollMobileBy(280)}
+                  aria-label="Scroll right"
+                  className="w-7 h-7 rounded-lg border border-[var(--pub-border)] bg-[var(--pub-surface)] text-[var(--pub-text)] flex items-center justify-center cursor-pointer"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          ) : null}
 
           {/* Horizontal Track Viewport */}
           <div
             ref={viewportRef}
+            onScroll={!enableStickyScroll ? handleMobileScroll : undefined}
             className={
               enableStickyScroll
                 ? 'overflow-hidden -mx-1 px-1 py-2'
-                : 'overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-3'
+                : 'overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-2'
             }
           >
             <RailContext.Provider
@@ -268,7 +313,7 @@ export function StickyHorizontalRail({
               <motion.div
                 ref={trackRef}
                 style={enableStickyScroll ? { x } : undefined}
-                className="flex items-stretch gap-4 sm:gap-5 w-max will-change-transform"
+                className="flex items-stretch gap-3.5 sm:gap-5 w-max pr-4 sm:pr-6 lg:pr-0 will-change-transform"
               >
                 {children}
               </motion.div>

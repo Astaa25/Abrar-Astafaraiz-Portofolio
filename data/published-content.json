@@ -1848,7 +1848,7 @@
         "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-14T18:37:02.546Z",
+    "lastUpdated": "2026-12-14T18:43:20.389Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -1862,8 +1862,8 @@
         "cover_photos": [
           {
             "id": "cover-1",
-            "url": "/images/abrar-campus.jpeg",
-            "caption": "Campus & Leadership"
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/abrar-cover-1.jpg",
+            "caption": "Campus & Organization"
           },
           {
             "id": "cover-2",
@@ -1872,8 +1872,8 @@
           },
           {
             "id": "cover-3",
-            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
-            "caption": "Informatics & Code"
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/abrar-cover-3.jpg",
+            "caption": "GenBI · Bank Indonesia"
           }
         ],
         "fun_facts": [
@@ -3802,7 +3802,7 @@
         "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-14T18:37:02.546Z",
+    "lastUpdated": "2026-12-14T18:43:20.389Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -3816,8 +3816,8 @@
         "cover_photos": [
           {
             "id": "cover-1",
-            "url": "/images/abrar-campus.jpeg",
-            "caption": "Campus & Leadership"
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/abrar-cover-1.jpg",
+            "caption": "Campus & Organization"
           },
           {
             "id": "cover-2",
@@ -3826,8 +3826,8 @@
           },
           {
             "id": "cover-3",
-            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
-            "caption": "Informatics & Code"
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/abrar-cover-3.jpg",
+            "caption": "GenBI · Bank Indonesia"
           }
         ],
         "fun_facts": [

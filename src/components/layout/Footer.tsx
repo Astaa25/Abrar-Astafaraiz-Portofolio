@@ -45,8 +45,8 @@ export function Footer({
 
   return (
     <footer className="border-t border-[var(--pub-border)] bg-[var(--pub-bg)] text-[var(--pub-text)] transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pb-10 border-b border-[var(--pub-border)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[var(--pub-border)]">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               {siteLogoUrl ? (
@@ -111,9 +111,9 @@ export function Footer({
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--pub-text-muted)]">
+        <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--pub-text-muted)]">
           <p>{footerText}</p>
-          <p className="font-mono-tech text-[11px] uppercase tracking-wider">
+          <p className="hidden sm:block font-mono-tech text-[11px] uppercase tracking-wider">
             Press <kbd className="px-1.5 py-0.5 rounded border border-[var(--pub-border)] bg-[var(--pub-surface)] text-[var(--pub-text)]">Ctrl K</kbd> for quick navigation
           </p>
         </div>

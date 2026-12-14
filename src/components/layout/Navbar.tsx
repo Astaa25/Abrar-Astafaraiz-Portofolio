@@ -104,7 +104,7 @@ export function Navbar({
             {/* Compact Brand Identity */}
             <Link
               href={isHomePage ? '#hero' : '/'}
-              className="flex items-center gap-2.5 group focus:outline-none"
+              className="flex items-center gap-2 sm:gap-2.5 min-w-0 group focus:outline-none"
             >
               {siteLogoUrl ? (
                 <div
@@ -129,7 +129,7 @@ export function Navbar({
                   {siteLogoInitials || 'AA'}
                 </div>
               )}
-              <span className="font-display font-bold text-sm sm:text-base tracking-tight text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors">
+              <span className="font-display font-bold text-sm sm:text-base tracking-tight text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors truncate">
                 {displayName}
               </span>
             </Link>
@@ -162,16 +162,16 @@ export function Navbar({
             </nav>
 
             {/* Right Controls: Command Palette Trigger + Theme Toggle + Mobile Menu */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
                 aria-label="Open Command Palette (Ctrl+K)"
-                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-xs text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors cursor-pointer"
+                className="w-9 h-9 sm:w-auto sm:h-auto inline-flex items-center justify-center sm:gap-2 sm:px-2.5 sm:py-1.5 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-xs text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors cursor-pointer"
               >
-                <Search className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
                 <span className="hidden sm:inline font-mono-tech text-[11px]">Search</span>
-                <kbd className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] text-[var(--pub-text-muted)]">
+                <kbd className="hidden sm:inline-block font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] text-[var(--pub-text-muted)]">
                   ⌘K
                 </kbd>
               </button>
@@ -205,7 +205,7 @@ export function Navbar({
 
           {/* Mobile Navigation Drawer (ZERO admin/login links) */}
           {mobileMenuOpen && (
-            <div className="md:hidden mt-3 rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border-strong)] p-3 shadow-2xl">
+            <div className="md:hidden mt-2.5 rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border-strong)] p-3 shadow-2xl max-h-[calc(100vh-5.5rem)] overflow-y-auto">
               <div className="flex flex-col gap-1">
                 {navItems.map((item) => {
                   const isActive = isHomePage && activeSection === item.section_key;

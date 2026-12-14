@@ -74,7 +74,7 @@ export function AchievementsSection({
         {visibleItems.map((item, idx) => (
           <HorizontalRailCard
             key={`${item.id}-${idx}`}
-            className="snap-start shrink-0 w-[86vw] sm:w-[460px] lg:w-[540px]"
+            className="snap-start shrink-0 w-[84vw] max-w-[345px] sm:max-w-none sm:w-[460px] lg:w-[540px]"
           >
             <SpotlightCard className="h-full p-4 sm:p-5 flex flex-col justify-between gap-3.5 hover:-translate-y-1">
               <div className="space-y-3.5">
@@ -155,11 +155,11 @@ export function AchievementsSection({
           role="dialog"
           aria-modal="true"
           aria-label={`Certificate preview: ${lightboxItem.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs"
           onClick={() => setLightboxItem(null)}
         >
           <div
-            className="relative max-w-4xl w-full rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border-strong)] overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border-strong)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--pub-border)]">

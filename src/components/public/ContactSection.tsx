@@ -65,7 +65,7 @@ export function ContactSection({
     <section
       id="contact"
       onMouseMove={handleMouseMove}
-      className="relative py-20 sm:py-24 bg-[var(--sec-contact-bg)] text-[var(--pub-text)] overflow-hidden transition-colors"
+      className="relative py-14 sm:py-20 lg:py-24 bg-[var(--sec-contact-bg)] text-[var(--pub-text)] overflow-hidden transition-colors"
     >
       {/* Interactive Cursor-Tracking Signal Orb + Concentric Radar Rings */}
       <motion.div
@@ -96,11 +96,11 @@ export function ContactSection({
           transition={{ duration: 0.45 }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
         >
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
               06 // {subtitle}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
               {title}
             </h2>
           </div>
@@ -109,7 +109,7 @@ export function ContactSection({
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,14 +117,14 @@ export function ContactSection({
             transition={{ duration: 0.45 }}
             className="lg:col-span-7"
           >
-            <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="space-y-4">
+            <SpotlightCard className="h-full p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">
+              <div className="space-y-3 sm:space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                   <Send className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Direct Channel</span>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[var(--pub-text)]">
+                <h3 className="font-display text-xl sm:text-3xl font-extrabold leading-tight text-[var(--pub-text)]">
                   {contactInfo.cta_heading || "Let's Build Something Meaningful."}
                 </h3>
 
@@ -151,7 +151,7 @@ export function ContactSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-5 rounded-2xl p-6 sm:p-8 bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex flex-col justify-between gap-6 border border-black/10"
+            className="lg:col-span-5 rounded-2xl p-5 sm:p-8 bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex flex-col justify-between gap-5 sm:gap-6 border border-black/10"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -194,40 +194,41 @@ export function ContactSection({
             </a>
           </motion.div>
 
-          {socialLinks.map((s, idx) => (
-            <motion.div
-              key={s.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className="lg:col-span-3 sm:col-span-6"
-            >
-              <SpotlightCard className="h-full hover:-translate-y-1">
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col justify-between gap-4 p-5 h-full group/link"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] flex items-center justify-center text-[var(--pub-accent-text)] group-hover/link:border-[var(--pub-accent-text)] transition-colors">
-                      {getIcon(s.icon_name || s.platform)}
+          <div className="lg:col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {socialLinks.map((s, idx) => (
+              <motion.div
+                key={s.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+              >
+                <SpotlightCard className="h-full hover:-translate-y-1">
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col justify-between gap-3 sm:gap-4 p-4 sm:p-5 h-full group/link"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] flex items-center justify-center text-[var(--pub-accent-text)] group-hover/link:border-[var(--pub-accent-text)] transition-colors">
+                        {getIcon(s.icon_name || s.platform)}
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-[var(--pub-text-muted)] group-hover/link:text-[var(--pub-accent-text)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[var(--pub-text-muted)] group-hover/link:text-[var(--pub-accent-text)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
-                  </div>
-                  <div>
-                    <p className="font-display font-bold text-sm text-[var(--pub-text)]">
-                      {s.label}
-                    </p>
-                    <p className="font-mono-tech text-[11px] text-[var(--pub-text-muted)] truncate mt-0.5">
-                      {s.url.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '')}
-                    </p>
-                  </div>
-                </a>
-              </SpotlightCard>
-            </motion.div>
-          ))}
+                    <div className="min-w-0">
+                      <p className="font-display font-bold text-xs sm:text-sm text-[var(--pub-text)] truncate">
+                        {s.label}
+                      </p>
+                      <p className="font-mono-tech text-[10px] sm:text-[11px] text-[var(--pub-text-muted)] truncate mt-0.5">
+                        {s.url.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '')}
+                      </p>
+                    </div>
+                  </a>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
