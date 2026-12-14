@@ -1373,20 +1373,22 @@
       },
       {
         "id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
-        "title": "Personal Portfolio & Content Management System",
+        "title": "Personal Portfolio & Custom CMS (Ink & Signal)",
         "slug": "personal-portfolio-cms",
-        "short_description": "Full-stack personal portfolio paired with a custom CMS supporting draft/preview/publish workflows, independent public & admin themes, and Supabase PostgreSQL + Storage sync.",
-        "full_description": "Designed to eliminate manual code edits whenever portfolio content grows—combining a high-craft public showcase with a private multi-module CMS.\n\nBuilt with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Supabase (PostgreSQL, Auth, Storage, and Row Level Security) featuring draft/preview/publish versioning, activity audit logs, and resilient fallback storage.\n\nEnables instant content updates across projects, skills, certificates, experiences, and SEO metadata directly from the browser.",
+        "short_description": "This live personal portfolio and full-featured CMS built with Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion, and Supabase—featuring an Ink & Signal editorial interface, scroll-driven horizontal showcases, Command Palette (Ctrl+K), and a protected Studio CMS.",
+        "full_description": "Many developer portfolios rely on hardcoded static files that require redeploying code for every small copy or image update. I built this portfolio as a complete full-stack web platform backed by a custom CMS.\n\nThe public experience uses the custom \"Ink & Signal\" design system with independent dark/light themes, a personal interactive cover with a 3-card fanned portrait deck, a scroll-driven 16:9 widescreen showcase, horizontal glide rails with per-card scroll animations, interactive Bento sections, a Ctrl+K Command Palette, and dedicated editorial case study pages. Behind the scenes, a Supabase Auth & RLS-protected Admin Studio handles draft/publish versioning, cover photo management, Fun Facts, projects, galleries, skills, certificates, and experiences.\n\nDelivered as a fast, accessible, responsive Next.js 16 application deployed on Vercel with live Supabase PostgreSQL & Storage synchronization.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
-          "Next.js",
+          "Next.js 16",
           "TypeScript",
-          "Tailwind CSS",
+          "Tailwind CSS 4",
+          "Framer Motion",
           "Supabase",
-          "Framer Motion"
+          "PostgreSQL",
+          "Vercel"
         ],
-        "cover_image_path": "/images/projects/portfolio-cms-cover.webp",
+        "cover_image_path": "/images/projects/portfolio-ink-dark.jpg",
         "project_url": "https://abrar-astafaraiz.vercel.app",
         "project_url_enabled": true,
         "is_featured": true,
@@ -1394,9 +1396,28 @@
         "sort_order": 4,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:55:23.596Z",
         "published_at": null,
-        "images": []
+        "images": [
+          {
+            "id": "a536b330-a733-4e92-89ba-e5e4ca77a106-img-1",
+            "project_id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
+            "storage_path": "/images/projects/portfolio-ink-dark.jpg",
+            "alt_text": "Personal Portfolio Ink & Signal Dark Mode Hero Cover",
+            "caption": "Dark Mode (Obsidian Ink & Signal Lime) — Personal cover with 3 interactive fanned portrait cards, translucent name watermark, and Ctrl+K navigation.",
+            "sort_order": 1,
+            "created_at": "2026-12-14T18:55:23.596Z"
+          },
+          {
+            "id": "a536b330-a733-4e92-89ba-e5e4ca77a106-img-2",
+            "project_id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
+            "storage_path": "/images/projects/portfolio-ink-light.jpg",
+            "alt_text": "Personal Portfolio Ink & Signal Light Mode Hero Cover",
+            "caption": "Light Mode (Warm Cream Paper) — High-contrast editorial surface with independent dark/light switching and seamless responsive layout.",
+            "sort_order": 2,
+            "created_at": "2026-12-14T18:55:23.596Z"
+          }
+        ]
       },
       {
         "id": "5331ca5b-e0a1-4114-a84f-c3aa21533a8c",
@@ -1848,7 +1869,7 @@
         "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-14T18:43:20.389Z",
+    "lastUpdated": "2026-12-14T18:55:23.596Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -3327,20 +3348,22 @@
       },
       {
         "id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
-        "title": "Personal Portfolio & Content Management System",
+        "title": "Personal Portfolio & Custom CMS (Ink & Signal)",
         "slug": "personal-portfolio-cms",
-        "short_description": "Full-stack personal portfolio paired with a custom CMS supporting draft/preview/publish workflows, independent public & admin themes, and Supabase PostgreSQL + Storage sync.",
-        "full_description": "Designed to eliminate manual code edits whenever portfolio content grows—combining a high-craft public showcase with a private multi-module CMS.\n\nBuilt with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Supabase (PostgreSQL, Auth, Storage, and Row Level Security) featuring draft/preview/publish versioning, activity audit logs, and resilient fallback storage.\n\nEnables instant content updates across projects, skills, certificates, experiences, and SEO metadata directly from the browser.",
+        "short_description": "This live personal portfolio and full-featured CMS built with Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion, and Supabase—featuring an Ink & Signal editorial interface, scroll-driven horizontal showcases, Command Palette (Ctrl+K), and a protected Studio CMS.",
+        "full_description": "Many developer portfolios rely on hardcoded static files that require redeploying code for every small copy or image update. I built this portfolio as a complete full-stack web platform backed by a custom CMS.\n\nThe public experience uses the custom \"Ink & Signal\" design system with independent dark/light themes, a personal interactive cover with a 3-card fanned portrait deck, a scroll-driven 16:9 widescreen showcase, horizontal glide rails with per-card scroll animations, interactive Bento sections, a Ctrl+K Command Palette, and dedicated editorial case study pages. Behind the scenes, a Supabase Auth & RLS-protected Admin Studio handles draft/publish versioning, cover photo management, Fun Facts, projects, galleries, skills, certificates, and experiences.\n\nDelivered as a fast, accessible, responsive Next.js 16 application deployed on Vercel with live Supabase PostgreSQL & Storage synchronization.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
-          "Next.js",
+          "Next.js 16",
           "TypeScript",
-          "Tailwind CSS",
+          "Tailwind CSS 4",
+          "Framer Motion",
           "Supabase",
-          "Framer Motion"
+          "PostgreSQL",
+          "Vercel"
         ],
-        "cover_image_path": "/images/projects/portfolio-cms-cover.webp",
+        "cover_image_path": "/images/projects/portfolio-ink-dark.jpg",
         "project_url": "https://abrar-astafaraiz.vercel.app",
         "project_url_enabled": true,
         "is_featured": true,
@@ -3348,9 +3371,28 @@
         "sort_order": 4,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:55:23.596Z",
         "published_at": null,
-        "images": []
+        "images": [
+          {
+            "id": "a536b330-a733-4e92-89ba-e5e4ca77a106-img-1",
+            "project_id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
+            "storage_path": "/images/projects/portfolio-ink-dark.jpg",
+            "alt_text": "Personal Portfolio Ink & Signal Dark Mode Hero Cover",
+            "caption": "Dark Mode (Obsidian Ink & Signal Lime) — Personal cover with 3 interactive fanned portrait cards, translucent name watermark, and Ctrl+K navigation.",
+            "sort_order": 1,
+            "created_at": "2026-12-14T18:55:23.596Z"
+          },
+          {
+            "id": "a536b330-a733-4e92-89ba-e5e4ca77a106-img-2",
+            "project_id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
+            "storage_path": "/images/projects/portfolio-ink-light.jpg",
+            "alt_text": "Personal Portfolio Ink & Signal Light Mode Hero Cover",
+            "caption": "Light Mode (Warm Cream Paper) — High-contrast editorial surface with independent dark/light switching and seamless responsive layout.",
+            "sort_order": 2,
+            "created_at": "2026-12-14T18:55:23.596Z"
+          }
+        ]
       },
       {
         "id": "5331ca5b-e0a1-4114-a84f-c3aa21533a8c",
@@ -3802,7 +3844,7 @@
         "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-14T18:43:20.389Z",
+    "lastUpdated": "2026-12-14T18:55:23.596Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
