@@ -1,13 +1,142 @@
 'use client';
 
-import React, { useRef, useState, useEffect, useSyncExternalStore } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import React, {
+  createContext,
+  useContext,
+  useRef,
+  useState,
+  useEffect,
+  useSyncExternalStore,
+} from 'react';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  MotionValue,
+} from 'framer-motion';
+
+interface RailContextValue {
+  scrollYProgress: MotionValue<number>;
+  enableStickyScroll: boolean;
+  overflowPx: number;
+  viewportWidth: number;
+}
+
+const RailContext = createContext<RailContextValue | null>(null);
+
+interface HorizontalRailCardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function HorizontalRailCard({
+  children,
+  className = '',
+}: HorizontalRailCardProps) {
+  const ctx = useContext(RailContext);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const metricsRef = useRef({ left: 0, width: 420 });
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      metricsRef.current = {
+        left: el.offsetLeft,
+        width: el.offsetWidth || 420,
+      };
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [ctx?.overflowPx, ctx?.viewportWidth]);
+
+  // Compute smooth per-card visibility (0..1) as the rail glides sideways
+  const computeVisibility = (progress: number): number => {
+    if (!ctx || !ctx.enableStickyScroll || ctx.overflowPx <= 0 || ctx.viewportWidth <= 0) {
+      return 1;
+    }
+    const { left, width } = metricsRef.current;
+    const shift = progress * ctx.overflowPx;
+    const visLeft = left - shift;
+    const visRight = left + width - shift;
+    const overlap = Math.max(
+      0,
+      Math.min(visRight, ctx.viewportWidth) - Math.max(visLeft, 0)
+    );
+    const threshold = Math.max(120, Math.min(width * 0.72, ctx.viewportWidth * 0.52));
+    return Math.min(1, Math.max(0, overlap / threshold));
+  };
+
+  // Fallback MotionValue if used outside context
+  const fallbackScroll = useScroll().scrollYProgress;
+  const sourceProgress = ctx ? ctx.scrollYProgress : fallbackScroll;
+
+  const opacity = useTransform(sourceProgress, (p) => {
+    if (prefersReducedMotion || !ctx?.enableStickyScroll) return 1;
+    const v = computeVisibility(p);
+    // Smooth cubic curve so cards fade out gently near viewport edges and pop crisp inside
+    const eased = v * v * (3 - 2 * v);
+    return 0.14 + eased * 0.86;
+  });
+
+  const scale = useTransform(sourceProgress, (p) => {
+    if (prefersReducedMotion || !ctx?.enableStickyScroll) return 1;
+    const v = computeVisibility(p);
+    const eased = v * v * (3 - 2 * v);
+    return 0.91 + eased * 0.09;
+  });
+
+  const y = useTransform(sourceProgress, (p) => {
+    if (prefersReducedMotion || !ctx?.enableStickyScroll) return 0;
+    const v = computeVisibility(p);
+    const eased = v * v * (3 - 2 * v);
+    return (1 - eased) * 26;
+  });
+
+  if (!ctx?.enableStickyScroll || prefersReducedMotion) {
+    return (
+      <motion.div
+        ref={cardRef}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      ref={cardRef}
+      style={{ opacity, scale, y }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 interface StickyHorizontalRailProps {
   id: string;
   header: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  ambientBackground?: React.ReactNode;
+  bgClassName?: string;
   className?: string;
   measureKey?: string | number;
 }
@@ -27,6 +156,8 @@ export function StickyHorizontalRail({
   header,
   children,
   footer,
+  ambientBackground,
+  bgClassName = 'bg-[var(--pub-bg)]',
   className = '',
   measureKey,
 }: StickyHorizontalRailProps) {
@@ -42,6 +173,7 @@ export function StickyHorizontalRail({
   );
 
   const [overflowPx, setOverflowPx] = useState(0);
+  const [viewportWidth, setViewportWidth] = useState(1200);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -49,7 +181,9 @@ export function StickyHorizontalRail({
     if (!viewport || !track) return;
 
     const measure = () => {
-      const diff = Math.max(0, Math.ceil(track.scrollWidth - viewport.clientWidth));
+      const vw = viewport.clientWidth;
+      const diff = Math.max(0, Math.ceil(track.scrollWidth - vw));
+      setViewportWidth(vw);
       setOverflowPx(diff);
     };
 
@@ -85,16 +219,18 @@ export function StickyHorizontalRail({
           ? { height: `calc(100vh + ${overflowPx}px)` }
           : undefined
       }
-      className={`relative bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] ${className}`}
+      className={`relative ${bgClassName} text-[var(--pub-text)] border-b border-[var(--pub-border)] transition-colors ${className}`}
     >
       <div
         className={
           enableStickyScroll
             ? 'sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16 pb-5'
-            : 'py-16 sm:py-20'
+            : 'relative py-16 sm:py-20 overflow-hidden'
         }
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {ambientBackground}
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           {header}
 
           {/* Horizontal Scroll Progress Indicator */}
@@ -117,17 +253,26 @@ export function StickyHorizontalRail({
             ref={viewportRef}
             className={
               enableStickyScroll
-                ? 'overflow-hidden -mx-1 px-1 py-1'
+                ? 'overflow-hidden -mx-1 px-1 py-2'
                 : 'overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-3'
             }
           >
-            <motion.div
-              ref={trackRef}
-              style={enableStickyScroll ? { x } : undefined}
-              className="flex items-stretch gap-4 sm:gap-5 w-max will-change-transform"
+            <RailContext.Provider
+              value={{
+                scrollYProgress,
+                enableStickyScroll,
+                overflowPx,
+                viewportWidth,
+              }}
             >
-              {children}
-            </motion.div>
+              <motion.div
+                ref={trackRef}
+                style={enableStickyScroll ? { x } : undefined}
+                className="flex items-stretch gap-4 sm:gap-5 w-max will-change-transform"
+              >
+                {children}
+              </motion.div>
+            </RailContext.Provider>
           </div>
 
           {footer && <div className="mt-4">{footer}</div>}

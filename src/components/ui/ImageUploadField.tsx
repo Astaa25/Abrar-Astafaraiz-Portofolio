@@ -127,7 +127,7 @@ export function ImageUploadField({
 
   return (
     <div className="space-y-2 text-left">
-      <label className="block text-xs font-semibold text-[#39324E] dark:text-[#F7F3FF]">
+      <label className="block text-xs font-semibold text-[#121212] dark:text-[#F2F2EE]">
         {label} {required && <span className="text-[#C43D4B]">*</span>}
       </label>
 
@@ -142,8 +142,8 @@ export function ImageUploadField({
           onClick={() => fileInputRef.current?.click()}
           className={`sm:col-span-8 border-2 border-dashed rounded-2xl p-4 sm:p-5 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
             dragActive
-              ? 'border-[#7966D9] bg-[#EDE8FF]/50 dark:bg-[#352D4A]/50'
-              : 'border-[#D4CEE2] dark:border-[#3B334D] hover:border-[#7966D9] bg-white dark:bg-[#1B1726]'
+              ? 'border-[#2B5400] dark:border-[#C8FF3D] bg-[#C8FF3D]/15'
+              : 'border-[#C2BBA9] dark:border-[#2B2B38] hover:border-[#2B5400] dark:hover:border-[#C8FF3D] bg-white dark:bg-[#0F0F15]'
           }`}
         >
           <input
@@ -160,19 +160,19 @@ export function ImageUploadField({
 
           {isUploading ? (
             <div className="flex flex-col items-center gap-2 py-2">
-              <Loader2 className="w-6 h-6 text-[#7966D9] animate-spin" />
-              <span className="text-xs font-semibold text-[#7966D9]">Mengunggah foto...</span>
+              <Loader2 className="w-6 h-6 text-[#2B5400] dark:text-[#C8FF3D] animate-spin" />
+              <span className="text-xs font-semibold text-[#2B5400] dark:text-[#C8FF3D]">Mengunggah foto...</span>
             </div>
           ) : (
             <>
-              <div className="w-10 h-10 rounded-xl bg-[#EDE8FF] dark:bg-[#352D4A] flex items-center justify-center text-[#7966D9] dark:text-[#B7A7FF]">
+              <div className="w-10 h-10 rounded-xl bg-[#C8FF3D]/25 dark:bg-[#C8FF3D]/15 flex items-center justify-center text-[#2B5400] dark:text-[#C8FF3D]">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-[#39324E] dark:text-[#F7F3FF]">
+                <p className="text-xs font-bold text-[#121212] dark:text-[#F2F2EE]">
                   Klik untuk unggah atau seret foto ke sini
                 </p>
-                <p className="text-[11px] text-[#706981] dark:text-[#A096B5] mt-0.5">
+                <p className="text-[11px] text-[#5B5954] dark:text-[#8C8C99] mt-0.5">
                   Mendukung JPG, PNG, WebP, SVG (Maks. 8MB)
                 </p>
               </div>
@@ -181,7 +181,7 @@ export function ImageUploadField({
         </div>
 
         {/* Thumbnail Preview */}
-        <div className="sm:col-span-4 relative rounded-2xl border border-[#E6E0F1] dark:border-[#3B334D] bg-[#F7F5FF] dark:bg-[#171421] p-2 flex flex-col items-center justify-center min-h-[100px] overflow-hidden group">
+        <div className="sm:col-span-4 relative rounded-2xl border border-[#DCD6C8] dark:border-[#2B2B38] bg-[#F4F1EA] dark:bg-[#0B0B0F] p-2 flex flex-col items-center justify-center min-h-[100px] overflow-hidden group">
           {value ? (
             <>
               <img
@@ -205,7 +205,7 @@ export function ImageUploadField({
               </button>
             </>
           ) : (
-            <div className="flex flex-col items-center justify-center text-[#928AA5] py-4">
+            <div className="flex flex-col items-center justify-center text-[#8C8980] dark:text-[#8C8C99] py-4">
               <ImageIcon className="w-8 h-8 opacity-40 mb-1" />
               <span className="text-[11px]">Belum ada foto</span>
             </div>
@@ -220,12 +220,12 @@ export function ImageUploadField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Atau tempel URL gambar langsung (contoh: /images/... atau https://...)"
-          className="w-full text-xs rounded-xl border border-[#E6E0F1] dark:border-[#3B334D] bg-white dark:bg-[#211D2D] px-3 py-1.5 text-[#39324E] dark:text-[#F7F3FF] placeholder:text-[#928AA5] focus:outline-none focus:ring-1 focus:ring-[#7966D9]"
+          className="w-full text-xs rounded-xl border border-[#DCD6C8] dark:border-[#2B2B38] bg-white dark:bg-[#14141B] px-3 py-1.5 text-[#121212] dark:text-[#F2F2EE] placeholder:text-[#8C8980] dark:placeholder:text-[#787887] focus:outline-none focus:ring-1 focus:ring-[#2B5400] dark:focus:ring-[#C8FF3D]"
         />
       </div>
 
       {helperText && (
-        <p className="text-[11px] text-[#706981] dark:text-[#A096B5]">{helperText}</p>
+        <p className="text-[11px] text-[#5B5954] dark:text-[#8C8C99]">{helperText}</p>
       )}
     </div>
   );

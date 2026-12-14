@@ -9,11 +9,9 @@
 }
 
 /*
-  Public Design System: Ink & Signal
-  - Light: Warm Cream (#F4F1EA), Ink (#121212), High-Contrast Signal (#2E5700 text / #C8FF3D fill + #121212 ink)
+  Design System: Ink & Signal (Public + Admin Studio)
+  - Light: Warm Cream (#F4F1EA), Ink (#121212), High-Contrast Signal (#2B5400 text / #C8FF3D fill + #121212 ink)
   - Dark:  Obsidian Ink (#0B0B0F), Surface (#14141B), Paper (#F2F2EE), Signal Lime (#C8FF3D)
-
-  Admin Design System: Lavender Studio (Unchanged)
 */
 
 :root {
@@ -40,26 +38,36 @@
   --pub-danger: #B91C1C;
   --pub-focus: #2B5400;
 
-  /* Admin: Lavender Studio - Light Mode (Default, Unchanged) */
-  --adm-bg: #F7F5FF;
+  /* Distinct Per-Section Atmospheres (Light Mode) */
+  --sec-hero-bg: #F4F1EA;
+  --sec-showcase-bg: #EAE4D7;
+  --sec-about-bg: #F8F6F0;
+  --sec-skills-bg: #EAF0E6;
+  --sec-projects-bg: #EFEBE2;
+  --sec-achievements-bg: #E9EAEF;
+  --sec-experience-bg: #F4EFE6;
+  --sec-contact-bg: #E7ECE3;
+
+  /* Admin: Ink & Signal Studio - Light Mode */
+  --adm-bg: #F4F1EA;
   --adm-surface: #FFFFFF;
-  --adm-surface-soft: #F0EDFA;
-  --adm-lavender-soft: #EDE8FF;
-  --adm-lavender: #D8CFFF;
-  --adm-primary: #7966D9;
-  --adm-primary-hover: #6652C5;
-  --adm-accent: #A99BEF;
-  --adm-text: #20233A;
-  --adm-text-secondary: #58506E;
-  --adm-text-muted: #7A7290;
-  --adm-border: #E6E0F1;
-  --adm-success-bg: #DDF7EC;
-  --adm-success-text: #176A4A;
-  --adm-warning-bg: #FFF0D7;
-  --adm-warning-text: #875A00;
-  --adm-danger-bg: #FFE5E8;
-  --adm-danger-text: #A82F42;
-  --adm-focus: #7966D9;
+  --adm-surface-soft: #EAE5D9;
+  --adm-lavender-soft: rgba(43, 84, 0, 0.10);
+  --adm-lavender: #C8FF3D;
+  --adm-primary: #2B5400;
+  --adm-primary-hover: #1E3C00;
+  --adm-accent: #C8FF3D;
+  --adm-text: #121212;
+  --adm-text-secondary: #3F3E3B;
+  --adm-text-muted: #5B5954;
+  --adm-border: #DCD6C8;
+  --adm-success-bg: #DCFCE7;
+  --adm-success-text: #166534;
+  --adm-warning-bg: #FEF3C7;
+  --adm-warning-text: #854D0E;
+  --adm-danger-bg: #FEE2E2;
+  --adm-danger-text: #991B1B;
+  --adm-focus: #2B5400;
 }
 
 /* Public: Ink & Signal - Dark Mode */
@@ -85,29 +93,39 @@
   --pub-warning: #FACC15;
   --pub-danger: #F87171;
   --pub-focus: #C8FF3D;
+
+  /* Distinct Per-Section Atmospheres (Dark Mode) */
+  --sec-hero-bg: #0B0B0F;
+  --sec-showcase-bg: #101219;
+  --sec-about-bg: #0E1014;
+  --sec-skills-bg: #0C1310;
+  --sec-projects-bg: #121118;
+  --sec-achievements-bg: #0D111A;
+  --sec-experience-bg: #131214;
+  --sec-contact-bg: #0B110D;
 }
 
-/* Admin Dark Mode (Lavender Studio - Unchanged) */
+/* Admin Dark Mode (Ink & Signal Studio) */
 [data-admin-theme="dark"] {
-  --adm-bg: #171421;
-  --adm-surface: #211D2D;
-  --adm-surface-soft: #2D263D;
-  --adm-lavender-soft: #352D4A;
-  --adm-lavender: #B7A7FF;
-  --adm-primary: #B7A7FF;
-  --adm-primary-hover: #CBBFFF;
-  --adm-accent: #C2B5FF;
-  --adm-text: #F7F3FF;
-  --adm-text-secondary: #C0B8D2;
-  --adm-text-muted: #A096B5;
-  --adm-border: #3B334D;
-  --adm-success-bg: #1D3B32;
-  --adm-success-text: #8CE3BD;
-  --adm-warning-bg: #46351F;
-  --adm-warning-text: #FFD58A;
-  --adm-danger-bg: #492831;
-  --adm-danger-text: #FFADB7;
-  --adm-focus: #C2B5FF;
+  --adm-bg: #0B0B0F;
+  --adm-surface: #14141B;
+  --adm-surface-soft: #1C1C26;
+  --adm-lavender-soft: rgba(200, 255, 61, 0.12);
+  --adm-lavender: #C8FF3D;
+  --adm-primary: #C8FF3D;
+  --adm-primary-hover: #D6FF6B;
+  --adm-accent: #C8FF3D;
+  --adm-text: #F2F2EE;
+  --adm-text-secondary: #B7B7C2;
+  --adm-text-muted: #8C8C99;
+  --adm-border: #252532;
+  --adm-success-bg: #142B1E;
+  --adm-success-text: #4ADE80;
+  --adm-warning-bg: #362A12;
+  --adm-warning-text: #FACC15;
+  --adm-danger-bg: #3B1820;
+  --adm-danger-text: #FCA5A5;
+  --adm-focus: #C8FF3D;
 }
 
 /* Base Body Styles */

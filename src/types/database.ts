@@ -118,6 +118,19 @@ export interface SectionSetting {
   updated_at: string;
 }
 
+export interface CoverPhotoItem {
+  id: string;
+  url: string;
+  caption: string;
+}
+
+export interface FunFactItem {
+  id: string;
+  tag: string;
+  title: string;
+  body: string;
+}
+
 export interface AppearanceSettings {
   default_public_theme: 'light' | 'dark';
   animations_enabled: boolean;
@@ -127,6 +140,8 @@ export interface AppearanceSettings {
   site_logo_initials?: string;
   site_logo_shape?: 'rounded' | 'circle';
   favicon_url?: string | null;
+  cover_photos?: CoverPhotoItem[];
+  fun_facts?: FunFactItem[];
 }
 
 export interface SeoSettings {

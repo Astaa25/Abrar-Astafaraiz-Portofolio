@@ -2,62 +2,110 @@
 
 import { useEffect } from 'react';
 
+const REFRESH_Y_KEY = 'abrar_portfolio_refresh_y';
+
 export function ScrollRestoration() {
   useEffect(() => {
-    // Set manual scroll restoration to prevent browser from snapping to (0,0) before hydration
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
 
-    const restore = () => {
-      // 1. If hash exists in URL, scroll to target section
-      if (window.location.hash) {
-        const target = document.querySelector(window.location.hash);
-        if (target) {
-          target.scrollIntoView({ behavior: 'instant' });
-          return;
-        }
-      }
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 2. Otherwise restore last saved scroll Y position
-      const savedY = sessionStorage.getItem('abrar_portfolio_scroll_y');
-      if (savedY) {
-        const y = parseInt(savedY, 10);
-        if (!isNaN(y) && y > 0) {
-          window.scrollTo({ top: y, behavior: 'instant' });
-        }
-      }
+    let rafId = 0;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
+    let cancelled = false;
+
+    const cancelAnimation = () => {
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (startTimer) clearTimeout(startTimer);
     };
 
-    // Restore on load
-    restore();
-    const t1 = setTimeout(restore, 50);
-    const t2 = setTimeout(restore, 150);
-    const t3 = setTimeout(restore, 350);
+    const animateScrollToTop = (fromY: number) => {
+      if (prefersReduced || fromY <= 4) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
 
-    // Save scroll Y position on scroll
-    let timeoutId: NodeJS.Timeout;
-    const handleScroll = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        sessionStorage.setItem('abrar_portfolio_scroll_y', window.scrollY.toString());
-      }, 50);
+      const startY = Math.min(fromY, 1800);
+      window.scrollTo({ top: startY, behavior: 'auto' });
+
+      const durationMs = Math.min(1300, Math.max(700, Math.round(startY * 0.75)));
+      const startTime = performance.now();
+
+      const step = (now: number) => {
+        if (cancelled) return;
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+        // Smooth quintic ease-in-out glide back to the very top
+        const eased =
+          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const nextY = Math.round(startY * (1 - eased));
+        window.scrollTo({ top: nextY, behavior: 'auto' });
+
+        if (t < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
     };
+
+    // Detect if this page load is a refresh or if we started scrolled down
+    const navEntries = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const isReload = navEntries?.[0]?.type === 'reload';
+    const savedYRaw = sessionStorage.getItem(REFRESH_Y_KEY);
+    const savedY = savedYRaw ? parseInt(savedYRaw, 10) : 0;
+    sessionStorage.removeItem(REFRESH_Y_KEY);
+
+    if (isReload && window.location.hash) {
+      // Clear stale hash on refresh so user glides smoothly back to the top cover
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    const currentY = window.scrollY;
+    const originY = isReload ? Math.max(currentY, isNaN(savedY) ? 0 : savedY) : currentY;
+
+    if (originY > 4) {
+      if (prefersReduced) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        // Hold starting scroll position while the 3s home loader curtain is active,
+        // then glide gently back up to top (0, 0) as the page reveals.
+        const isHome = window.location.pathname === '/';
+        const startDelay = isHome ? 2850 : 120;
+        const cappedStart = Math.min(originY, 1800);
+        window.scrollTo({ top: cappedStart, behavior: 'auto' });
+        startTimer = setTimeout(() => {
+          animateScrollToTop(cappedStart);
+        }, startDelay);
+      }
+    } else if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
 
     const handleBeforeUnload = () => {
-      sessionStorage.setItem('abrar_portfolio_scroll_y', window.scrollY.toString());
+      try {
+        sessionStorage.setItem(REFRESH_Y_KEY, String(Math.round(window.scrollY)));
+      } catch {
+        // ignore storage errors
+      }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('wheel', cancelAnimation, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelAnimation, { passive: true, once: true });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      cancelAnimation();
       window.removeEventListener('beforeunload', handleBeforeUnload);
-      clearTimeout(timeoutId);
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
+      window.removeEventListener('wheel', cancelAnimation);
+      window.removeEventListener('touchstart', cancelAnimation);
     };
   }, []);
 

@@ -172,10 +172,10 @@ export default function AdminAppearancePage() {
     <div className="space-y-6 max-w-4xl">
       {/* Page Header */}
       <div>
-        <h2 className="text-2xl font-extrabold text-[#39324E] dark:text-[#F7F3FF]">
-          Pengaturan Logo & Tampilan (Appearance)
+        <h2 className="font-display text-2xl font-extrabold text-[#121212] dark:text-[#F2F2EE]">
+          Pengaturan Logo &amp; Tampilan (Appearance)
         </h2>
-        <p className="text-xs text-[#706981] dark:text-[#A096B5] mt-1">
+        <p className="text-xs text-[#5B5954] dark:text-[#8C8C99] mt-1">
           Kelola logo brand website, gaya bentuk avatar/ikon, favicon tab browser, preferensi tema publik (Light/Dark), serta intensitas animasi visual.
         </p>
       </div>
@@ -595,11 +595,11 @@ export default function AdminAppearancePage() {
                 <Sun className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-bold text-sm text-[#39324E] dark:text-[#F7F3FF] block">
-                  Light Mode (Aurora Violet)
+                <span className="font-display font-bold text-sm text-[#121212] dark:text-[#F2F2EE] block">
+                  Light Mode (Ink &amp; Signal Paper)
                 </span>
-                <span className="text-xs text-[#706981] dark:text-[#A096B5]">
-                  Latar terang bersih, aksen lavender lembut, dan kontras tajam.
+                <span className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+                  Latar krem hangat (#F4F1EA), tinta gelap kontras tinggi, dan aksen signal lime.
                 </span>
               </div>
             </button>
@@ -609,19 +609,19 @@ export default function AdminAppearancePage() {
               onClick={() => setAppearance({ ...appearance, default_public_theme: 'dark' })}
               className={`p-4 rounded-2xl border text-left flex items-start gap-3 transition-all cursor-pointer ${
                 appearance.default_public_theme === 'dark'
-                  ? 'border-[#7966D9] bg-[#EDE8FF]/40 ring-2 ring-[#7966D9]/20'
-                  : 'border-[#E6E0F1] hover:border-[#7966D9] dark:border-[#3B334D]'
+                  ? 'border-[#2B5400] dark:border-[#C8FF3D] bg-[#C8FF3D]/15 ring-2 ring-[#C8FF3D]/25'
+                  : 'border-[#DCD6C8] hover:border-[#2B5400] dark:border-[#252532] dark:hover:border-[#C8FF3D]'
               }`}
             >
-              <div className="p-2 rounded-xl bg-[#211D2D] text-[#B7A7FF] shadow-xs">
+              <div className="p-2 rounded-xl bg-[#0B0B0F] text-[#C8FF3D] shadow-xs">
                 <Moon className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-bold text-sm text-[#39324E] dark:text-[#F7F3FF] block">
-                  Dark Mode (Aurora Night)
+                <span className="font-display font-bold text-sm text-[#121212] dark:text-[#F2F2EE] block">
+                  Dark Mode (Ink &amp; Signal Obsidian)
                 </span>
-                <span className="text-xs text-[#706981] dark:text-[#A096B5]">
-                  Latar gelap berteknologi tinggi dengan pencahayaan violet redup.
+                <span className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+                  Latar obsidian gelap (#0B0B0F) dengan aksen neon signal lime (#C8FF3D).
                 </span>
               </div>
             </button>

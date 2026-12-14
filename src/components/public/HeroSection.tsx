@@ -12,7 +12,7 @@ import {
   useReducedMotion,
   AnimatePresence,
 } from 'framer-motion';
-import { Profile, Project } from '@/types/database';
+import { CoverPhotoItem, Profile, Project } from '@/types/database';
 import { SafeImage } from '@/components/ui/SafeImage';
 import {
   ArrowDown,
@@ -28,6 +28,7 @@ import {
 interface HeroSectionProps {
   profile: Profile;
   projects?: Project[];
+  coverPhotos?: CoverPhotoItem[];
 }
 
 function subscribeDesktopMedia(callback: () => void) {
@@ -40,7 +41,7 @@ function getDesktopSnapshot() {
   return window.matchMedia('(min-width: 1024px)').matches;
 }
 
-export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
+export function HeroSection({ profile, projects = [], coverPhotos }: HeroSectionProps) {
   const showcaseRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const isDesktop = useSyncExternalStore(
@@ -64,8 +65,8 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
     mouseY.set(ny * 18);
   };
 
-  // 3 Linked Fanned Portrait Cards (click any card to bring it front-and-center)
-  const portraitCards = [
+  // 3 Linked Fanned Portrait Cards (dynamic from CMS settings.appearance.cover_photos, with fallbacks)
+  const fallbackCards = [
     {
       id: 'campus',
       src: '/images/abrar-campus.jpeg',
@@ -92,6 +93,19 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
       filterClass: 'grayscale contrast-110',
     },
   ];
+
+  const portraitCards = [0, 1, 2].map((idx) => {
+    const custom = coverPhotos?.[idx];
+    const fallback = fallbackCards[idx];
+    const hasCustomUrl = Boolean(custom?.url && custom.url.trim().length > 0);
+    return {
+      id: custom?.id || fallback.id,
+      src: hasCustomUrl ? custom!.url : fallback.src,
+      caption: custom?.caption?.trim() ? custom.caption : fallback.caption,
+      tag: `0${idx + 1}`,
+      filterClass: hasCustomUrl ? '' : fallback.filterClass,
+    };
+  });
 
   const [frontCardIndex, setFrontCardIndex] = useState(1);
   const [deckHovered, setDeckHovered] = useState(false);
@@ -141,7 +155,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
       <section
         id="hero"
         onMouseMove={handleHeroMouseMove}
-        className="relative min-h-screen flex items-center bg-[var(--pub-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] pt-24 pb-16 overflow-hidden"
+        className="relative min-h-screen flex items-center bg-[var(--sec-hero-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] pt-24 pb-16 overflow-hidden transition-colors"
       >
         {/* Interactive Floating Ambient Signal Glow */}
         <motion.div
@@ -241,6 +255,21 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                 onMouseLeave={() => setDeckHovered(false)}
                 className="relative w-full max-w-[460px] h-[340px] sm:h-[395px] flex items-center justify-center"
               >
+                {/* Rotating Interactive Orbital Signal Ring behind the 3 Portrait Cards */}
+                <motion.div
+                  aria-hidden="true"
+                  animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+                  transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                  className="pointer-events-none absolute w-[320px] sm:w-[380px] h-[320px] sm:h-[380px] rounded-full border border-dashed border-[var(--pub-accent-text)]/25"
+                >
+                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[var(--pub-accent)] shadow-[0_0_14px_rgba(200,255,61,0.8)]" />
+                </motion.div>
+                <motion.div
+                  aria-hidden="true"
+                  animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+                  transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+                  className="pointer-events-none absolute w-[250px] sm:w-[300px] h-[250px] sm:h-[300px] rounded-full border border-[var(--pub-border-strong)]/40"
+                />
                 {portraitCards.map((card, idx) => {
                   const slot = getCardSlot(idx);
                   const isCenter = slot === 'center';
@@ -370,16 +399,31 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
               ? { height: `calc(100vh + ${(totalSlides - 1) * 45}vh)` }
               : undefined
           }
-          className="relative bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+          className="relative bg-[var(--sec-showcase-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] transition-colors"
         >
           <div
             className={
               enableStickyStage
                 ? 'sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16 pb-6'
-                : 'py-16 sm:py-20'
+                : 'relative py-16 sm:py-20 overflow-hidden'
             }
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col gap-4">
+            {/* Ambient Pulsing Screen Backlight */}
+            <motion.div
+              aria-hidden="true"
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }
+              }
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[520px] h-[420px] rounded-full blur-[120px]"
+              style={{
+                background:
+                  'radial-gradient(circle, var(--pub-accent-soft) 0%, transparent 70%)',
+              }}
+            />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col gap-4 relative z-10">
               {/* Top Bar: Active Project Counter + Controls */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">

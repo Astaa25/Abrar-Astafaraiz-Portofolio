@@ -37,17 +37,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        'bg-[#6C5CE7] hover:bg-[#5948D6] text-white shadow-sm hover:shadow focus:ring-[#6C5CE7] dark:bg-[#A99BFF] dark:text-[#10111B] dark:hover:bg-[#C0B6FF]',
+        'bg-[#C8FF3D] hover:bg-[#B8F229] text-[#0B0B0F] shadow-sm hover:shadow focus:ring-[#2B5400] dark:bg-[#C8FF3D] dark:text-[#0B0B0F] dark:hover:bg-[#D6FF6B]',
       secondary:
-        'bg-[#F0F0FA] hover:bg-[#EAE7FF] text-[#20233A] focus:ring-[#6C5CE7] dark:bg-[#25243A] dark:hover:bg-[#302B4D] dark:text-[#F5F3FF]',
+        'bg-[#EAE5D9] hover:bg-[#DFD9C9] text-[#121212] focus:ring-[#2B5400] dark:bg-[#1C1C26] dark:hover:bg-[#262634] dark:text-[#F2F2EE]',
       outline:
-        'border border-[#E6E7F0] hover:border-[#6C5CE7] hover:bg-[#F0F0FA] text-[#20233A] focus:ring-[#6C5CE7] dark:border-[#353449] dark:hover:border-[#A99BFF] dark:hover:bg-[#25243A] dark:text-[#F5F3FF]',
+        'border border-[#DCD6C8] hover:border-[#2B5400] hover:bg-[#EAE5D9]/60 text-[#121212] focus:ring-[#2B5400] dark:border-[#2C2C3A] dark:hover:border-[#C8FF3D] dark:hover:bg-[#1C1C26] dark:text-[#F2F2EE]',
       danger:
         'bg-[#C43D4B] hover:bg-[#A82F42] text-white shadow-sm focus:ring-[#C43D4B]',
       ghost:
-        'hover:bg-[#F0F0FA] text-[#62647A] hover:text-[#20233A] dark:hover:bg-[#25243A] dark:text-[#C4C2D8] dark:hover:text-[#F5F3FF]',
+        'hover:bg-[#EAE5D9] text-[#5B5954] hover:text-[#121212] dark:hover:bg-[#1C1C26] dark:text-[#B7B7C2] dark:hover:text-[#F2F2EE]',
       'admin-primary':
-        'bg-[#7966D9] hover:bg-[#6652C5] text-white shadow-sm hover:shadow focus:ring-[#7966D9] dark:bg-[#B7A7FF] dark:text-[#171421] dark:hover:bg-[#CBBFFF]',
+        'bg-[#C8FF3D] hover:bg-[#B8F229] text-[#0B0B0F] border border-[#121212]/10 shadow-sm hover:shadow focus:ring-[#2B5400] dark:bg-[#C8FF3D] dark:text-[#0B0B0F] dark:hover:bg-[#D6FF6B]',
     };
 
     return (

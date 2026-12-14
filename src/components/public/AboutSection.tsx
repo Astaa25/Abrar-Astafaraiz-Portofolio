@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Profile, AboutHighlight } from '@/types/database';
+import { Profile, AboutHighlight, FunFactItem } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import {
   GraduationCap,
@@ -40,31 +40,37 @@ interface AboutSectionProps {
   title?: string;
   subtitle?: string;
   highlights?: AboutHighlight[];
+  funFacts?: FunFactItem[];
   cmsStats?: LiveCmsStats;
 }
 
-const FUN_FACTS = [
+const DEFAULT_FUN_FACTS: FunFactItem[] = [
   {
+    id: 'ff-1',
     tag: '01 · Builder Habit',
     title: 'I turn organization headaches into custom web apps',
     body: 'Instead of juggling spreadsheets for campus organizations, I usually end up building full portals with QR attendance, e-voting, and automated .xlsx exports.',
   },
   {
+    id: 'ff-2',
     tag: '02 · Game Craft',
     title: 'I love building multiplayer & arena games from scratch',
     body: 'From a 20-role Indonesian Werewolf game with a procedural Web Audio synth (Desa Kabut) to a 40-vault binary math arena in Flutter (BICHAMP).',
   },
   {
+    id: 'ff-3',
     tag: '03 · Dual Hat',
     title: 'Code by night, student organization leadership by day',
     body: 'Balancing Informatics Engineering coursework with roles across GenBI Komisariat PNL, HIMATIK, KOMIT, and IECLOP keeps both technical and leadership muscles sharp.',
   },
   {
+    id: 'ff-4',
     tag: '04 · Shortcut Nerd',
     title: 'Keyboard-first workflow everywhere',
     body: 'If a web app has a Ctrl+K command palette, I will probably use it more than the navbar—which is exactly why this portfolio has one too.',
   },
   {
+    id: 'ff-5',
     tag: '05 · Clean Systems',
     title: 'Obsessed with clean schemas & subtle micro-interactions',
     body: 'Good software feels effortless on the surface only because the database schema, security rules, and UI motion are carefully engineered underneath.',
@@ -91,10 +97,13 @@ export function AboutSection({
   title = 'About Me',
   subtitle = 'Background & Profile',
   highlights,
+  funFacts,
   cmsStats,
 }: AboutSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [factIndex, setFactIndex] = useState(0);
+  const activeFacts =
+    funFacts && funFacts.length > 0 ? funFacts : DEFAULT_FUN_FACTS;
 
   const getHighlightIcon = (iconName?: string) => {
     const cls = 'w-4 h-4 text-[var(--pub-accent-text)]';
@@ -165,14 +174,27 @@ export function AboutSection({
     'Security & Performance Oriented',
   ];
 
-  const activeFact = FUN_FACTS[factIndex];
+  const activeFact = activeFacts[factIndex % activeFacts.length] || DEFAULT_FUN_FACTS[0];
 
   return (
     <section
       id="about"
-      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+      className="relative py-20 sm:py-24 bg-[var(--sec-about-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-hidden transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Animated Geometric Wireframe Accent */}
+      <motion.svg
+        aria-hidden="true"
+        viewBox="0 0 240 240"
+        animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+        transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+        className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 text-[var(--pub-accent-text)] opacity-[0.09] dark:opacity-[0.12]"
+      >
+        <circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="6 8" />
+        <rect x="52" y="52" width="136" height="136" rx="18" fill="none" stroke="currentColor" strokeWidth="1" />
+        <rect x="76" y="76" width="88" height="88" rx="12" fill="none" stroke="currentColor" strokeWidth="1" transform="rotate(45 120 120)" />
+      </motion.svg>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Editorial Section Header */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -352,7 +374,7 @@ export function AboutSection({
                 <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
                   <button
                     type="button"
-                    onClick={() => setFactIndex((prev) => (prev + 1) % FUN_FACTS.length)}
+                    onClick={() => setFactIndex((prev) => (prev + 1) % activeFacts.length)}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--pub-border-strong)] bg-[var(--pub-surface-elevated)] hover:border-[var(--pub-accent-text)] font-mono-tech text-xs font-semibold text-[var(--pub-text)] transition-colors cursor-pointer"
                   >
                     <Shuffle className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
@@ -360,14 +382,14 @@ export function AboutSection({
                   </button>
 
                   <div className="flex items-center gap-1.5">
-                    {FUN_FACTS.map((f, idx) => (
+                    {activeFacts.map((f, idx) => (
                       <button
-                        key={f.tag}
+                        key={f.id || f.tag}
                         type="button"
                         onClick={() => setFactIndex(idx)}
                         aria-label={`Read fun fact ${idx + 1}`}
                         className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          idx === factIndex
+                          idx === factIndex % activeFacts.length
                             ? 'w-6 bg-[var(--pub-accent-text)]'
                             : 'w-2 bg-[var(--pub-border-strong)] hover:bg-[var(--pub-text-muted)]'
                         }`}

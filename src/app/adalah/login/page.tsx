@@ -3,9 +3,10 @@
 import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuth } from '@/lib/auth/auth-context';
 import { useToast } from '@/components/feedback/ToastContext';
-import { ShieldCheck, Mail, Lock, ArrowLeft, LogIn, Clock } from 'lucide-react';
+import { Mail, Lock, ArrowLeft, LogIn, Clock, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 
@@ -45,7 +46,7 @@ function AdminLoginForm() {
     setIsLoading(false);
 
     if (res.success) {
-      success('Autentikasi berhasil! Mengarahkan ke dashboard...');
+      success('Autentikasi berhasil! Mengarahkan ke studio admin...');
       const safeRedirect =
         redirectUrl.startsWith('/admin') || redirectUrl.startsWith('/preview')
           ? redirectUrl
@@ -59,41 +60,57 @@ function AdminLoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-md relative z-10">
       {/* Back Link */}
-      <div className="mb-6">
+      <div className="mb-6 flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#706981] hover:text-[#7966D9] dark:text-[#C0B8D2] dark:hover:text-[#B7A7FF] transition-colors"
+          className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#5B5954] hover:text-[#2B5400] dark:text-[#B7B7C2] dark:hover:text-[#C8FF3D] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali ke Website Publik</span>
         </Link>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2B5400]/10 dark:bg-[#C8FF3D]/12 border border-[#2B5400]/20 dark:border-[#C8FF3D]/25 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#2B5400] dark:text-[#C8FF3D]">
+          <ShieldCheck className="w-3 h-3" />
+          Protected Gate
+        </span>
       </div>
 
-      {/* Lavender Studio Card Box */}
-      <div className="rounded-3xl bg-white dark:bg-[#211D2D] border border-[#E6E0F1] dark:border-[#3B334D] p-8 shadow-xl space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-[#EDE8FF] dark:bg-[#352D4A] text-[#7966D9] dark:text-[#B7A7FF] flex items-center justify-center mx-auto shadow-inner">
-            <ShieldCheck className="w-8 h-8" />
+      {/* Ink & Signal Login Card */}
+      <div className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-7 sm:p-8 shadow-2xl space-y-6">
+        {/* Brand Header */}
+        <div className="text-center space-y-3">
+          <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#DCD6C8] dark:border-[#2B2B38] bg-[#F3F0E9] mx-auto shadow-[0_12px_30px_-10px_rgba(200,255,61,0.35)]">
+            <Image
+              src="/images/brand-logo-ink.svg"
+              alt="Abrar Studio"
+              fill
+              sizes="56px"
+              priority
+              className="object-contain"
+            />
           </div>
-          <h1 className="text-2xl font-extrabold text-[#39324E] dark:text-[#F7F3FF]">
-            Portfolio Admin
-          </h1>
-          <p className="text-xs text-[#706981] dark:text-[#A096B5]">
-            Masuk dengan akun Supabase Auth untuk mengelola konten CMS
-          </p>
+          <div className="space-y-1">
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#2B5400] dark:text-[#C8FF3D] font-bold">
+              Ink &amp; Signal • CMS Studio
+            </p>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#121212] dark:text-[#F2F2EE]">
+              Portfolio Admin
+            </h1>
+            <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+              Masuk dengan akun Supabase Auth untuk mengelola konten website
+            </p>
+          </div>
         </div>
 
-        {/* 15-Minute Inactivity Cut Alert */}
+        {/* 15-Minute Inactivity Alert */}
         {isIdleTimeout && (
-          <div className="p-3.5 rounded-2xl bg-[#FFF6E5] border border-[#F4C96B]/50 dark:bg-[#382C18] dark:border-[#9A6700]/50 text-[#855B00] dark:text-[#FFD782] text-xs space-y-1">
+          <div className="p-3.5 rounded-2xl bg-[#FEF3C7] border border-[#F59E0B]/40 dark:bg-[#362A12] dark:border-[#FACC15]/30 text-[#854D0E] dark:text-[#FACC15] text-xs space-y-1">
             <div className="flex items-center gap-2 font-bold">
-              <Clock className="w-4 h-4 text-[#D9822B] shrink-0" />
+              <Clock className="w-4 h-4 shrink-0" />
               <span>Sesi Berakhir Otomatis (15 Menit)</span>
             </div>
-            <p className="text-[11px] leading-relaxed text-[#735002] dark:text-[#FFE3A8]">
+            <p className="text-[11px] leading-relaxed opacity-90">
               Demi keamanan tingkat tinggi, akses diputus karena tidak ada aktivitas selama 15 menit. Silakan login kembali.
             </p>
           </div>
@@ -102,7 +119,7 @@ function AdminLoginForm() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {errorMessage && (
-            <div className="p-3.5 rounded-xl bg-[#FFE5E8] border border-[#C43D4B]/20 text-[#A82F42] dark:bg-[#492831] dark:text-[#FFADB7] text-xs font-medium">
+            <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#EF4444]/30 text-[#991B1B] dark:bg-[#3B1820] dark:text-[#FCA5A5] text-xs font-medium">
               {errorMessage}
             </div>
           )}
@@ -133,10 +150,10 @@ function AdminLoginForm() {
               variant="admin-primary"
               size="lg"
               isLoading={isLoading}
-              className="w-full font-bold"
+              className="w-full font-display font-bold"
               leftIcon={<LogIn className="w-4 h-4" />}
             >
-              Masuk ke Dashboard
+              Masuk ke Studio Admin
             </Button>
           </div>
         </form>
@@ -147,20 +164,28 @@ function AdminLoginForm() {
 
 export default function SecretLoginPage() {
   return (
-    <div className="admin-font min-h-screen flex items-center justify-center p-4 bg-[#F7F5FF] dark:bg-[#171421] text-[#39324E] dark:text-[#F7F3FF] transition-colors relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F4F1EA] dark:bg-[#0B0B0F] text-[#121212] dark:text-[#F2F2EE] ink-grid-bg transition-colors relative overflow-hidden">
+      {/* Signal Lime Ambient Glow */}
       <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#D8CFFF]/40 dark:bg-[#352D4A]/30 blur-[100px] pointer-events-none -z-10"
+        className="absolute -top-24 right-1/4 w-[420px] h-[420px] rounded-full opacity-35 dark:opacity-25 blur-[120px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #C8FF3D 0%, transparent 70%)' }}
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-[#DDF7EC]/30 dark:bg-[#1D3B32]/20 blur-[100px] pointer-events-none -z-10"
+        className="absolute -bottom-24 left-1/4 w-[360px] h-[360px] rounded-full opacity-20 dark:opacity-15 blur-[110px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #2B5400 0%, transparent 70%)' }}
         aria-hidden="true"
       />
 
-      <Suspense fallback={<div className="text-sm font-medium">Memuat form login...</div>}>
+      <Suspense
+        fallback={
+          <div className="font-mono-tech text-xs text-[#5B5954] dark:text-[#8C8C99]">
+            Loading auth portal...
+          </div>
+        }
+      >
         <AdminLoginForm />
       </Suspense>
     </div>
   );
 }
-

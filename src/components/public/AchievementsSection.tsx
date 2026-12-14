@@ -1,10 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Achievement } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { SafeImage } from '@/components/ui/SafeImage';
-import { StickyHorizontalRail } from '@/components/ui/StickyHorizontalRail';
+import {
+  StickyHorizontalRail,
+  HorizontalRailCard,
+} from '@/components/ui/StickyHorizontalRail';
 import { Award, Calendar, ShieldCheck, Maximize2, X } from 'lucide-react';
 
 interface AchievementsSectionProps {
@@ -18,6 +22,7 @@ export function AchievementsSection({
   title = 'Certificates & Awards',
   subtitle = 'Credentials & Honors',
 }: AchievementsSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const visibleItems = (achievements || []).filter((a) => a.is_visible !== false);
   const [lightboxItem, setLightboxItem] = useState<Achievement | null>(null);
 
@@ -34,27 +39,52 @@ export function AchievementsSection({
     </div>
   );
 
+  const ambientBackground = (
+    <>
+      <motion.svg
+        aria-hidden="true"
+        viewBox="0 0 260 260"
+        animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+        transition={{ duration: 54, repeat: Infinity, ease: 'linear' }}
+        className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 text-[var(--pub-accent-text)] opacity-[0.08] dark:opacity-[0.12]"
+      >
+        <circle cx="130" cy="130" r="110" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 10" />
+        <circle cx="130" cy="130" r="75" fill="none" stroke="currentColor" strokeWidth="1" />
+        <polygon points="130,30 155,105 230,130 155,155 130,230 105,155 30,130 105,105" fill="none" stroke="currentColor" strokeWidth="0.9" />
+      </motion.svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-10 right-10 w-[380px] h-[300px] rounded-full blur-[120px] opacity-45"
+        style={{
+          background: 'radial-gradient(circle, var(--pub-accent-soft) 0%, transparent 72%)',
+        }}
+      />
+    </>
+  );
+
   return (
     <>
       <StickyHorizontalRail
         id="achievements"
         header={header}
+        bgClassName="bg-[var(--sec-achievements-bg)]"
+        ambientBackground={ambientBackground}
         measureKey={visibleItems.length}
       >
         {visibleItems.map((item, idx) => (
-          <div
+          <HorizontalRailCard
             key={`${item.id}-${idx}`}
-            className="snap-start shrink-0 w-[82vw] sm:w-[360px] lg:w-[400px]"
+            className="snap-start shrink-0 w-[86vw] sm:w-[460px] lg:w-[540px]"
           >
-            <SpotlightCard className="h-full p-4 flex flex-col justify-between gap-3 hover:-translate-y-1">
-              <div className="space-y-3">
-                {/* Certificate Photo Showcase */}
-                <div className="group/cert relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[var(--pub-border-strong)] bg-[var(--pub-surface-soft)]">
+            <SpotlightCard className="h-full p-4 sm:p-5 flex flex-col justify-between gap-3.5 hover:-translate-y-1">
+              <div className="space-y-3.5">
+                {/* Wide Certificate Photo Showcase */}
+                <div className="group/cert relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-[var(--pub-border-strong)] bg-[var(--pub-surface-soft)]">
                   <SafeImage
                     src={item.image_path}
                     alt={`Certificate: ${item.title}`}
                     fill
-                    sizes="(max-width: 768px) 82vw, 400px"
+                    sizes="(max-width: 768px) 86vw, 540px"
                     fallbackLabel={item.title}
                     className="object-cover transition-transform duration-500 group-hover/cert:scale-[1.03]"
                   />
@@ -63,7 +93,7 @@ export function AchievementsSection({
                       type="button"
                       onClick={() => setLightboxItem(item)}
                       aria-label={`Zoom certificate photo for ${item.title}`}
-                      className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0B0F]/80 hover:bg-[#0B0B0F] text-[#F2F2EE] font-mono-tech text-[10px] backdrop-blur-xs border border-white/15 transition-colors cursor-pointer"
+                      className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0B0F]/80 hover:bg-[#0B0B0F] text-[#F2F2EE] font-mono-tech text-[10px] backdrop-blur-xs border border-white/15 transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3 text-[#C8FF3D]" />
                       <span>View Photo</span>
@@ -90,13 +120,13 @@ export function AchievementsSection({
 
                 {/* Title, Organizer, Description */}
                 <div className="space-y-1">
-                  <h3 className="font-display text-base sm:text-lg font-extrabold leading-snug text-[var(--pub-text)] line-clamp-2">
+                  <h3 className="font-display text-lg sm:text-xl font-extrabold leading-snug text-[var(--pub-text)] line-clamp-2">
                     {item.title}
                   </h3>
-                  <p className="font-mono-tech text-[11px] font-semibold text-[var(--pub-accent-text)] truncate">
+                  <p className="font-mono-tech text-xs font-semibold text-[var(--pub-accent-text)] truncate">
                     {item.organizer}
                   </p>
-                  <p className="text-xs text-[var(--pub-text-secondary)] leading-relaxed line-clamp-2 pt-0.5">
+                  <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed line-clamp-2 pt-0.5">
                     {item.description}
                   </p>
                 </div>
@@ -115,7 +145,7 @@ export function AchievementsSection({
                 )}
               </div>
             </SpotlightCard>
-          </div>
+          </HorizontalRailCard>
         ))}
       </StickyHorizontalRail>
 

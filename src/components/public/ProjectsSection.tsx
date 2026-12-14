@@ -1,10 +1,14 @@
 'use client';
 
 import React, { useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Project } from '@/types/database';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
-import { StickyHorizontalRail } from '@/components/ui/StickyHorizontalRail';
+import {
+  StickyHorizontalRail,
+  HorizontalRailCard,
+} from '@/components/ui/StickyHorizontalRail';
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -17,6 +21,8 @@ export function ProjectsSection({
   title = 'Selected Projects',
   subtitle = 'Case Studies & Builds',
 }: ProjectsSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   const visibleProjects = useMemo(
     () => (projects || []).filter((p) => p.is_visible !== false),
     [projects]
@@ -42,11 +48,27 @@ export function ProjectsSection({
     </div>
   );
 
+  const ambientBackground = (
+    <motion.div
+      aria-hidden="true"
+      animate={
+        prefersReducedMotion
+          ? undefined
+          : { x: [-20, 25, -20], opacity: [0.35, 0.55, 0.35] }
+      }
+      transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      className="pointer-events-none absolute -top-24 left-1/3 w-[520px] h-[360px] rounded-full blur-[120px]"
+      style={{
+        background: 'radial-gradient(circle, var(--pub-accent-soft) 0%, transparent 72%)',
+      }}
+    />
+  );
+
   if (orderedProjects.length === 0) {
     return (
       <section
         id="projects"
-        className="py-16 sm:py-20 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+        className="py-16 sm:py-20 bg-[var(--sec-projects-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {header}
@@ -64,10 +86,12 @@ export function ProjectsSection({
     <StickyHorizontalRail
       id="projects"
       header={header}
+      bgClassName="bg-[var(--sec-projects-bg)]"
+      ambientBackground={ambientBackground}
       measureKey={orderedProjects.length}
     >
       {orderedProjects.map((project, idx) => (
-        <div
+        <HorizontalRailCard
           key={project.id}
           className={
             idx === 0
@@ -80,7 +104,7 @@ export function ProjectsSection({
             index={idx}
             variant={idx === 0 ? 'featured' : 'standard'}
           />
-        </div>
+        </HorizontalRailCard>
       ))}
     </StickyHorizontalRail>
   );

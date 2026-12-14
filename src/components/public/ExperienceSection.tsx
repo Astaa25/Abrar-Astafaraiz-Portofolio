@@ -1,10 +1,14 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Experience } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { SafeImage } from '@/components/ui/SafeImage';
-import { StickyHorizontalRail } from '@/components/ui/StickyHorizontalRail';
+import {
+  StickyHorizontalRail,
+  HorizontalRailCard,
+} from '@/components/ui/StickyHorizontalRail';
 import {
   Building2,
   Calendar,
@@ -145,6 +149,7 @@ export function ExperienceSection({
   title = 'Experience & Leadership',
   subtitle = 'Organizations & Roles',
 }: ExperienceSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [filterType, setFilterType] = useState<'all' | 'current' | string>('all');
   const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
 
@@ -269,14 +274,32 @@ export function ExperienceSection({
     </div>
   );
 
+  const ambientBackground = (
+    <motion.div
+      aria-hidden="true"
+      animate={
+        prefersReducedMotion
+          ? undefined
+          : { y: [-12, 16, -12], opacity: [0.32, 0.5, 0.32] }
+      }
+      transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+      className="pointer-events-none absolute -bottom-24 right-1/4 w-[480px] h-[340px] rounded-full blur-[120px]"
+      style={{
+        background: 'radial-gradient(circle, var(--pub-accent-soft) 0%, transparent 70%)',
+      }}
+    />
+  );
+
   return (
     <StickyHorizontalRail
       id="experience"
       header={header}
+      bgClassName="bg-[var(--sec-experience-bg)]"
+      ambientBackground={ambientBackground}
       measureKey={`${filterType}-${sortDirection}-${processedExperiences.length}`}
     >
       {processedExperiences.map((exp, idx) => (
-        <div
+        <HorizontalRailCard
           key={exp.id}
           className="snap-start shrink-0 w-[85vw] sm:w-[410px] lg:w-[440px]"
         >
@@ -384,7 +407,7 @@ export function ExperienceSection({
               </div>
             )}
           </SpotlightCard>
-        </div>
+        </HorizontalRailCard>
       ))}
     </StickyHorizontalRail>
   );

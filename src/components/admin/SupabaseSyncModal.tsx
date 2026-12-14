@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Database, CheckCircle2, AlertCircle, RefreshCw, Key, ExternalLink, X, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Database, CheckCircle2, AlertCircle, RefreshCw, Key, ExternalLink, X, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/components/feedback/ToastContext';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -40,7 +40,7 @@ export function SupabaseSyncModal() {
   const [anonKey, setAnonKey] = useState('');
   const [serviceRoleKey, setServiceRoleKey] = useState('');
 
-  const { success, error, info } = useToast();
+  const { success, error } = useToast();
 
   const fetchStatus = async () => {
     setLoading(true);
@@ -59,7 +59,22 @@ export function SupabaseSyncModal() {
   };
 
   useEffect(() => {
-    fetchStatus();
+    let active = true;
+    fetch('/api/admin/supabase')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active) return;
+        setStatus(data);
+        if (!data.configured) {
+          setActiveTab('config');
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to fetch Supabase status', err);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleSyncData = async () => {
@@ -76,7 +91,7 @@ export function SupabaseSyncModal() {
       } else {
         error(data.error || 'Gagal sinkronisasi data.');
       }
-    } catch (err) {
+    } catch {
       error('Gagal menghubungi server untuk sinkronisasi.');
     } finally {
       setSyncing(false);
@@ -130,7 +145,7 @@ export function SupabaseSyncModal() {
             ? 'bg-[#EBFDF3] text-[#1E7E45] border-[#B9E9C9] dark:bg-[#133221] dark:text-[#75D89A] dark:border-[#1E5434]'
             : status?.configured
             ? 'bg-[#FFF9E6] text-[#A66C00] border-[#FCE299] dark:bg-[#34270C] dark:text-[#FDD663] dark:border-[#523F16]'
-            : 'bg-[#EDE8FF] text-[#7966D9] border-[#DDD5FA] dark:bg-[#2A2140] dark:text-[#B7A7FF] dark:border-[#403561]'
+            : 'bg-[#2B5400]/10 text-[#2B5400] border-[#2B5400]/25 dark:bg-[#C8FF3D]/12 dark:text-[#C8FF3D] dark:border-[#C8FF3D]/25'
         }`}
         title="Status Koneksi Database Supabase"
       >
@@ -148,7 +163,7 @@ export function SupabaseSyncModal() {
               ? 'bg-[#1E7E45] animate-pulse'
               : status?.configured
               ? 'bg-[#F2994A]'
-              : 'bg-[#7966D9]'
+              : 'bg-[#2B5400] dark:bg-[#C8FF3D]'
           }`}
         />
       </button>
@@ -156,18 +171,18 @@ export function SupabaseSyncModal() {
       {/* Modal Overlay */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-[#211D2D] border border-[#E6E0F1] dark:border-[#3B334D] shadow-2xl p-6 sm:p-7 space-y-5">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] shadow-2xl p-6 sm:p-7 space-y-5">
             {/* Modal Header */}
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#EDE8FF] dark:bg-[#352D4A] text-[#7966D9] dark:text-[#B7A7FF] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-[#2B5400]/10 dark:bg-[#C8FF3D]/15 text-[#2B5400] dark:text-[#C8FF3D] flex items-center justify-center">
                   <Database className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#39324E] dark:text-[#F7F3FF]">
+                  <h3 className="font-display text-base font-bold text-[#121212] dark:text-[#F2F2EE]">
                     Koneksi Database Supabase
                   </h3>
-                  <p className="text-xs text-[#706981] dark:text-[#A096B5]">
+                  <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
                     Sinkronisasi data portofolio langsung ke PostgreSQL Cloud
                   </p>
                 </div>
@@ -175,21 +190,21 @@ export function SupabaseSyncModal() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-xl text-[#706981] hover:bg-[#F0EDFA] dark:text-[#A096B5] dark:hover:bg-[#2D263D] transition-colors"
+                className="p-1.5 rounded-xl text-[#5B5954] hover:bg-[#EAE5D9] dark:text-[#8C8C99] dark:hover:bg-[#1C1C26] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tab Switcher */}
-            <div className="flex rounded-2xl bg-[#F4F1FA] dark:bg-[#1A1624] p-1 gap-1 text-xs font-semibold">
+            <div className="flex rounded-2xl bg-[#F4F1EA] dark:bg-[#0B0B0F] p-1 gap-1 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setActiveTab('status')}
                 className={`flex-1 py-1.5 rounded-xl transition-all ${
                   activeTab === 'status'
-                    ? 'bg-white dark:bg-[#2B243B] text-[#7966D9] dark:text-[#B7A7FF] shadow-xs'
-                    : 'text-[#706981] dark:text-[#A096B5]'
+                    ? 'bg-white dark:bg-[#1C1C26] text-[#2B5400] dark:text-[#C8FF3D] shadow-xs'
+                    : 'text-[#5B5954] dark:text-[#8C8C99]'
                 }`}
               >
                 Status & Sinkronisasi
@@ -199,8 +214,8 @@ export function SupabaseSyncModal() {
                 onClick={() => setActiveTab('config')}
                 className={`flex-1 py-1.5 rounded-xl transition-all ${
                   activeTab === 'config'
-                    ? 'bg-white dark:bg-[#2B243B] text-[#7966D9] dark:text-[#B7A7FF] shadow-xs'
-                    : 'text-[#706981] dark:text-[#A096B5]'
+                    ? 'bg-white dark:bg-[#1C1C26] text-[#2B5400] dark:text-[#C8FF3D] shadow-xs'
+                    : 'text-[#5B5954] dark:text-[#8C8C99]'
                 }`}
               >
                 Pengaturan Kunci API

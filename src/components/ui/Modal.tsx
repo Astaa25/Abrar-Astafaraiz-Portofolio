@@ -23,7 +23,10 @@ export function Modal({
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (isOpen) {
@@ -76,17 +79,17 @@ export function Modal({
       <div
         ref={modalRef}
         className={cn(
-          'relative w-full rounded-2xl bg-white shadow-2xl border border-[#E6E7F0] dark:bg-[#1B1C2A] dark:border-[#353449] overflow-hidden z-10 animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]',
+          'relative w-full rounded-2xl bg-white shadow-2xl border border-[#DCD6C8] dark:bg-[#14141B] dark:border-[#2B2B38] overflow-hidden z-10 animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]',
           maxWidthStyles[maxWidth],
           className
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6E7F0] dark:border-[#353449]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#DCD6C8] dark:border-[#2B2B38]">
           {title ? (
             <h3
               id="modal-title"
-              className="text-lg font-bold text-[#20233A] dark:text-[#F5F3FF]"
+              className="font-display text-lg font-bold text-[#121212] dark:text-[#F2F2EE]"
             >
               {title}
             </h3>
@@ -97,7 +100,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="rounded-lg p-1.5 text-[#62647A] hover:bg-[#F0F0FA] hover:text-[#20233A] transition-colors dark:text-[#C4C2D8] dark:hover:bg-[#25243A] dark:hover:text-[#F5F3FF] cursor-pointer"
+            className="rounded-lg p-1.5 text-[#5B5954] hover:bg-[#EAE5D9] hover:text-[#121212] transition-colors dark:text-[#B7B7C2] dark:hover:bg-[#1C1C26] dark:hover:text-[#F2F2EE] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

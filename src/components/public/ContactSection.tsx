@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { SocialLink, ContactInfoSettings } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Mail, ArrowUpRight, MapPin, Copy, Check, Send } from 'lucide-react';
@@ -22,6 +22,18 @@ export function ContactSection({
 }: ContactSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
+
+  const orbX = useMotionValue(0);
+  const orbY = useMotionValue(0);
+  const smoothOrbX = useSpring(orbX, { stiffness: 75, damping: 24 });
+  const smoothOrbY = useSpring(orbY, { stiffness: 75, damping: 24 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    orbX.set(((e.clientX - rect.left) / rect.width - 0.5) * 70);
+    orbY.set(((e.clientY - rect.top) / rect.height - 0.5) * 45);
+  };
 
   const getIcon = (name: string) => {
     switch (name.toLowerCase()) {
@@ -52,9 +64,31 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)]"
+      onMouseMove={handleMouseMove}
+      className="relative py-20 sm:py-24 bg-[var(--sec-contact-bg)] text-[var(--pub-text)] overflow-hidden transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Interactive Cursor-Tracking Signal Orb + Concentric Radar Rings */}
+      <motion.div
+        aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { x: smoothOrbX, y: smoothOrbY }}
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full blur-[130px] opacity-45"
+      >
+        <div
+          className="w-full h-full rounded-full"
+          style={{
+            background: 'radial-gradient(circle, var(--pub-accent-soft) 0%, transparent 70%)',
+          }}
+        />
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { scale: [1, 1.07, 1], opacity: [0.16, 0.28, 0.16] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -right-24 -bottom-24 w-80 h-80 rounded-full border border-dashed border-[var(--pub-accent-text)]/35"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

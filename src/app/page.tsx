@@ -69,7 +69,11 @@ export default async function HomePage() {
       <main>
         {/* Hero Section */}
         {getSectionMeta('hero')?.is_visible !== false && (
-          <HeroSection profile={content.profile} projects={content.projects} />
+          <HeroSection
+            profile={content.profile}
+            projects={content.projects}
+            coverPhotos={content.settings?.appearance?.cover_photos}
+          />
         )}
 
         {/* About Section */}
@@ -79,6 +83,7 @@ export default async function HomePage() {
             title={getSectionMeta('about')?.title}
             subtitle={getSectionMeta('about')?.subtitle}
             highlights={content.settings?.about_highlights}
+            funFacts={content.settings?.appearance?.fun_facts}
             cmsStats={{
               projectsCount: content.projects.filter((p) => p.is_visible !== false).length,
               skillsCount: content.skills.filter((s) => s.is_visible !== false).length,

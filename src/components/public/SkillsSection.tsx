@@ -181,9 +181,32 @@ export function SkillsSection({
   return (
     <section
       id="skills"
-      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+      className="relative py-20 sm:py-24 bg-[var(--sec-skills-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-hidden transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Dot-Matrix Technical Pattern & Floating Signal Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(var(--pub-border-strong) 1px, transparent 1px)',
+          backgroundSize: '26px 26px',
+        }}
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { x: [0, 30, 0], y: [0, -20, 0] }
+        }
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -bottom-24 right-10 w-[420px] h-[420px] rounded-full blur-[120px] opacity-60"
+        style={{
+          background: 'radial-gradient(circle, var(--pub-accent-soft) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header + Controls */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}

@@ -13,7 +13,7 @@
       "primary_cta_target": "#projects",
       "secondary_cta_label": "Get in Touch",
       "secondary_cta_target": "#contact",
-      "updated_at": "2026-12-14T18:02:32.452Z"
+      "updated_at": "2026-12-14T18:27:06.971Z"
     },
     "skills": [
       {
@@ -1207,8 +1207,8 @@
         "sort_order": 1,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T18:02:32.452Z",
-        "published_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
+        "published_at": "2026-12-14T18:26:59.600Z",
         "images": [
           {
             "id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868-img-1",
@@ -1217,7 +1217,7 @@
             "alt_text": "GenBI Komisariat PNL — Halaman Utama & Maskot Resmi GIBI",
             "caption": "Official GenBI Komisariat PNL landing page featuring the interactive GIBI mascot.",
             "sort_order": 1,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868-img-2",
@@ -1226,7 +1226,7 @@
             "alt_text": "GenBI Komisariat PNL — Struktur Organisasi Keseluruhan",
             "caption": "Interactive organizational structure covering official advisors, Executive Board (BPH), and 5 divisions.",
             "sort_order": 2,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868-img-3",
@@ -1235,7 +1235,7 @@
             "alt_text": "GenBI Komisariat PNL — Institusi Pembina & Kontak Resmi",
             "caption": "Institutional partners section (Politeknik Negeri Lhokseumawe & KPwBI Lhokseumawe) and contact directory.",
             "sort_order": 3,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           }
         ]
       },
@@ -1265,8 +1265,8 @@
         "sort_order": 2,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T18:02:32.452Z",
-        "published_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
+        "published_at": "2026-12-14T18:26:59.600Z",
         "images": [
           {
             "id": "037d3030-d5c2-49bd-a132-792130404af8-img-1",
@@ -1275,7 +1275,7 @@
             "alt_text": "Desa Kabut — Layar Utama Mode Satu Device & Mode Online Convex",
             "caption": "Desa Kabut home screen with Single-Device mode (5–25 players), Convex Online Mode, and 20-Role Guide.",
             "sort_order": 1,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "037d3030-d5c2-49bd-a132-792130404af8-img-2",
@@ -1284,7 +1284,7 @@
             "alt_text": "Desa Kabut — Mengenal & Cara Main dengan Voice Tutor",
             "caption": "Interactive game handbook covering factions (Villagers, Werewolves, Neutrals) and Voice Tutor.",
             "sort_order": 2,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "037d3030-d5c2-49bd-a132-792130404af8-img-3",
@@ -1293,7 +1293,7 @@
             "alt_text": "Desa Kabut — Katalog Lengkap Panduan 20 Peran",
             "caption": "Complete 20-role catalog with search, faction filters, win conditions, and role scoring.",
             "sort_order": 3,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "037d3030-d5c2-49bd-a132-792130404af8-img-4",
@@ -1302,7 +1302,7 @@
             "alt_text": "Desa Kabut — Fase Pagi & Kabar Duka",
             "caption": "Morning phase screen displaying overnight events, player status, and automatic voice narration.",
             "sort_order": 4,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "037d3030-d5c2-49bd-a132-792130404af8-img-5",
@@ -1311,7 +1311,7 @@
             "alt_text": "Desa Kabut — Layar Akhir & Pembukaan Semua Peran",
             "caption": "End-of-game reveal screen showcasing winners, role scores, and full identity breakdown.",
             "sort_order": 5,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           }
         ]
       },
@@ -1339,8 +1339,8 @@
         "sort_order": 3,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
-        "published_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
+        "published_at": "2026-12-14T18:26:59.600Z",
         "images": [
           {
             "id": "87168c39-3698-421f-96c4-3a6cb01b3f72-img-1",
@@ -1349,7 +1349,7 @@
             "alt_text": "BICHAMP — Modal Tantangan Vault Matematika ke Biner",
             "caption": "Vault 09 challenge modal featuring live math expression parsing and binary input keypad.",
             "sort_order": 1,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "87168c39-3698-421f-96c4-3a6cb01b3f72-img-2",
@@ -1358,7 +1358,7 @@
             "alt_text": "BICHAMP — 40-Vault Live Territory-Capture Battle Grid",
             "caption": "Live 40-vault territory-capture arena grid with 4-team scoreboard and countdown timer.",
             "sort_order": 2,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "87168c39-3698-421f-96c4-3a6cb01b3f72-img-3",
@@ -1367,7 +1367,7 @@
             "alt_text": "BICHAMP — Final Result Podium & Statistik Pertandingan",
             "caption": "Final podium screen with 1st–3rd rankings, tiebreaker calculation, and match statistics.",
             "sort_order": 3,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           }
         ]
       },
@@ -1394,7 +1394,7 @@
         "sort_order": 4,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -1421,7 +1421,7 @@
         "sort_order": 5,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -1448,7 +1448,7 @@
         "sort_order": 6,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -1475,7 +1475,7 @@
         "sort_order": 7,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -1502,7 +1502,7 @@
         "sort_order": 8,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -1529,7 +1529,7 @@
         "sort_order": 9,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       }
@@ -1547,8 +1547,8 @@
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "22fe8392-b631-41cb-a83e-fd245a2c95ce",
@@ -1562,8 +1562,8 @@
         "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "afc336bd-cee8-4a76-ace3-af5ddfd23d36",
@@ -1577,8 +1577,8 @@
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
     "experiences": [
@@ -1599,8 +1599,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "71967dc1-e0c9-49ca-9edf-2c7adc2ee0d7",
@@ -1619,8 +1619,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "85f3bf84-e429-49c7-81c9-1af065ccd648",
@@ -1639,8 +1639,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "c84dbf09-a26c-4467-ba04-1e5f80959aba",
@@ -1659,8 +1659,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
@@ -1679,8 +1679,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "29cfb7c2-cc8c-4bd7-8143-dbe403f37f4f",
@@ -1699,8 +1699,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "044a91d3-f57f-4e6f-a579-6369199de88f",
@@ -1719,8 +1719,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
     "socialLinks": [
@@ -1779,7 +1779,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 1,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "2747baf6-38ad-4a91-8b84-1f8c65a85c75",
@@ -1790,7 +1790,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 2,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "57167d25-d600-4754-92bc-c7d44f74dbe7",
@@ -1801,7 +1801,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 3,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "27ac89f4-aa6b-4317-bf1a-0a174a2f0b40",
@@ -1812,7 +1812,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 4,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "7fd79506-ab10-43a4-b476-40be31b3fb3d",
@@ -1823,7 +1823,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 5,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "5644de26-003f-4352-b10c-f1487c4fa630",
@@ -1834,7 +1834,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 6,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "f1ebe8cc-28a9-4006-b98d-9fcb32848609",
@@ -1845,10 +1845,10 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 7,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-14T18:11:38.118Z",
+    "lastUpdated": "2026-12-14T18:37:02.546Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -1858,7 +1858,56 @@
         "site_logo_url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/branding/brand-logo-cream-v2.png",
         "site_logo_initials": "AA",
         "site_logo_shape": "rounded",
-        "favicon_url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/branding/brand-logo-cream-v2.svg"
+        "favicon_url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/branding/brand-logo-cream-v2.svg",
+        "cover_photos": [
+          {
+            "id": "cover-1",
+            "url": "/images/abrar-campus.jpeg",
+            "caption": "Campus & Leadership"
+          },
+          {
+            "id": "cover-2",
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
+            "caption": "Abrar Astafaraiz"
+          },
+          {
+            "id": "cover-3",
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
+            "caption": "Informatics & Code"
+          }
+        ],
+        "fun_facts": [
+          {
+            "id": "ff-1",
+            "tag": "01 · Builder Habit",
+            "title": "I turn organization headaches into custom web apps",
+            "body": "Instead of juggling spreadsheets for campus organizations, I usually end up building full portals with QR attendance, e-voting, and automated .xlsx exports."
+          },
+          {
+            "id": "ff-2",
+            "tag": "02 · Game Craft",
+            "title": "I love building multiplayer & arena games from scratch",
+            "body": "From a 20-role Indonesian Werewolf game with a procedural Web Audio synth (Desa Kabut) to a 40-vault binary math arena in Flutter (BICHAMP)."
+          },
+          {
+            "id": "ff-3",
+            "tag": "03 · Dual Hat",
+            "title": "Code by night, student organization leadership by day",
+            "body": "Balancing Informatics Engineering coursework with roles across GenBI Komisariat PNL, HIMATIK, KOMIT, and IECLOP keeps both technical and leadership muscles sharp."
+          },
+          {
+            "id": "ff-4",
+            "tag": "04 · Shortcut Nerd",
+            "title": "Keyboard-first workflow everywhere",
+            "body": "If a web app has a Ctrl+K command palette, I will probably use it more than the navbar—which is exactly why this portfolio has one too."
+          },
+          {
+            "id": "ff-5",
+            "tag": "05 · Clean Systems",
+            "title": "Obsessed with clean schemas & subtle micro-interactions",
+            "body": "Good software feels effortless on the surface only because the database schema, security rules, and UI motion are carefully engineered underneath."
+          }
+        ]
       },
       "seo": {
         "site_title": "Abrar Astafaraiz | Personal Website",
@@ -1918,7 +1967,7 @@
       "primary_cta_target": "#projects",
       "secondary_cta_label": "Get in Touch",
       "secondary_cta_target": "#contact",
-      "updated_at": "2026-12-14T18:02:32.452Z"
+      "updated_at": "2026-12-14T18:27:06.971Z"
     },
     "skills": [
       {
@@ -3112,8 +3161,8 @@
         "sort_order": 1,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T18:02:32.452Z",
-        "published_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
+        "published_at": "2026-12-14T18:26:59.600Z",
         "images": [
           {
             "id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41-img-1",
@@ -3122,7 +3171,7 @@
             "alt_text": "GenBI Komisariat PNL — Halaman Utama & Maskot Resmi GIBI",
             "caption": "Official GenBI Komisariat PNL landing page featuring the interactive GIBI mascot.",
             "sort_order": 1,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41-img-2",
@@ -3131,7 +3180,7 @@
             "alt_text": "GenBI Komisariat PNL — Struktur Organisasi Keseluruhan",
             "caption": "Interactive organizational structure covering official advisors, Executive Board (BPH), and 5 divisions.",
             "sort_order": 2,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41-img-3",
@@ -3140,7 +3189,7 @@
             "alt_text": "GenBI Komisariat PNL — Institusi Pembina & Kontak Resmi",
             "caption": "Institutional partners section (Politeknik Negeri Lhokseumawe & KPwBI Lhokseumawe) and contact directory.",
             "sort_order": 3,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           }
         ]
       },
@@ -3170,8 +3219,8 @@
         "sort_order": 2,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T18:02:32.452Z",
-        "published_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
+        "published_at": "2026-12-14T18:26:59.600Z",
         "images": [
           {
             "id": "9bcc72a5-9edb-4286-9526-25243fb31da3-img-1",
@@ -3180,7 +3229,7 @@
             "alt_text": "Desa Kabut — Layar Utama Mode Satu Device & Mode Online Convex",
             "caption": "Desa Kabut home screen with Single-Device mode (5–25 players), Convex Online Mode, and 20-Role Guide.",
             "sort_order": 1,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "9bcc72a5-9edb-4286-9526-25243fb31da3-img-2",
@@ -3189,7 +3238,7 @@
             "alt_text": "Desa Kabut — Mengenal & Cara Main dengan Voice Tutor",
             "caption": "Interactive game handbook covering factions (Villagers, Werewolves, Neutrals) and Voice Tutor.",
             "sort_order": 2,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "9bcc72a5-9edb-4286-9526-25243fb31da3-img-3",
@@ -3198,7 +3247,7 @@
             "alt_text": "Desa Kabut — Katalog Lengkap Panduan 20 Peran",
             "caption": "Complete 20-role catalog with search, faction filters, win conditions, and role scoring.",
             "sort_order": 3,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "9bcc72a5-9edb-4286-9526-25243fb31da3-img-4",
@@ -3207,7 +3256,7 @@
             "alt_text": "Desa Kabut — Fase Pagi & Kabar Duka",
             "caption": "Morning phase screen displaying overnight events, player status, and automatic voice narration.",
             "sort_order": 4,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "9bcc72a5-9edb-4286-9526-25243fb31da3-img-5",
@@ -3216,7 +3265,7 @@
             "alt_text": "Desa Kabut — Layar Akhir & Pembukaan Semua Peran",
             "caption": "End-of-game reveal screen showcasing winners, role scores, and full identity breakdown.",
             "sort_order": 5,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           }
         ]
       },
@@ -3244,8 +3293,8 @@
         "sort_order": 3,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
-        "published_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
+        "published_at": "2026-12-14T18:26:59.600Z",
         "images": [
           {
             "id": "87168c39-3698-421f-96c4-3a6cb01b3f72-img-1",
@@ -3254,7 +3303,7 @@
             "alt_text": "BICHAMP — Modal Tantangan Vault Matematika ke Biner",
             "caption": "Vault 09 challenge modal featuring live math expression parsing and binary input keypad.",
             "sort_order": 1,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "87168c39-3698-421f-96c4-3a6cb01b3f72-img-2",
@@ -3263,7 +3312,7 @@
             "alt_text": "BICHAMP — 40-Vault Live Territory-Capture Battle Grid",
             "caption": "Live 40-vault territory-capture arena grid with 4-team scoreboard and countdown timer.",
             "sort_order": 2,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           },
           {
             "id": "87168c39-3698-421f-96c4-3a6cb01b3f72-img-3",
@@ -3272,7 +3321,7 @@
             "alt_text": "BICHAMP — Final Result Podium & Statistik Pertandingan",
             "caption": "Final podium screen with 1st–3rd rankings, tiebreaker calculation, and match statistics.",
             "sort_order": 3,
-            "created_at": "2026-12-14T17:38:23.531Z"
+            "created_at": "2026-12-14T18:26:59.600Z"
           }
         ]
       },
@@ -3299,7 +3348,7 @@
         "sort_order": 4,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -3326,7 +3375,7 @@
         "sort_order": 5,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -3353,7 +3402,7 @@
         "sort_order": 6,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -3380,7 +3429,7 @@
         "sort_order": 7,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -3407,7 +3456,7 @@
         "sort_order": 8,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       },
@@ -3434,7 +3483,7 @@
         "sort_order": 9,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:27:06.971Z",
         "published_at": null,
         "images": []
       }
@@ -3452,8 +3501,8 @@
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "22fe8392-b631-41cb-a83e-fd245a2c95ce",
@@ -3467,8 +3516,8 @@
         "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "afc336bd-cee8-4a76-ace3-af5ddfd23d36",
@@ -3482,8 +3531,8 @@
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
     "experiences": [
@@ -3504,8 +3553,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "71967dc1-e0c9-49ca-9edf-2c7adc2ee0d7",
@@ -3524,8 +3573,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "85f3bf84-e429-49c7-81c9-1af065ccd648",
@@ -3544,8 +3593,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "c84dbf09-a26c-4467-ba04-1e5f80959aba",
@@ -3564,8 +3613,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
@@ -3584,8 +3633,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "29cfb7c2-cc8c-4bd7-8143-dbe403f37f4f",
@@ -3604,8 +3653,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "044a91d3-f57f-4e6f-a579-6369199de88f",
@@ -3624,8 +3673,8 @@
         "is_visible": true,
         "publication_status": "published",
         "logo_path": null,
-        "created_at": "2026-12-14T18:02:32.452Z",
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "created_at": "2026-12-14T18:27:06.971Z",
+        "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
     "socialLinks": [
@@ -3684,7 +3733,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 1,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "2747baf6-38ad-4a91-8b84-1f8c65a85c75",
@@ -3695,7 +3744,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 2,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "57167d25-d600-4754-92bc-c7d44f74dbe7",
@@ -3706,7 +3755,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 3,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "27ac89f4-aa6b-4317-bf1a-0a174a2f0b40",
@@ -3717,7 +3766,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 4,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "7fd79506-ab10-43a4-b476-40be31b3fb3d",
@@ -3728,7 +3777,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 5,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "5644de26-003f-4352-b10c-f1487c4fa630",
@@ -3739,7 +3788,7 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 6,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       },
       {
         "id": "f1ebe8cc-28a9-4006-b98d-9fcb32848609",
@@ -3750,10 +3799,10 @@
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 7,
-        "updated_at": "2026-12-14T18:02:32.452Z"
+        "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-14T18:11:38.118Z",
+    "lastUpdated": "2026-12-14T18:37:02.546Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -3763,7 +3812,56 @@
         "site_logo_url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/branding/brand-logo-cream-v2.png",
         "site_logo_initials": "AA",
         "site_logo_shape": "rounded",
-        "favicon_url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/branding/brand-logo-cream-v2.svg"
+        "favicon_url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/branding/brand-logo-cream-v2.svg",
+        "cover_photos": [
+          {
+            "id": "cover-1",
+            "url": "/images/abrar-campus.jpeg",
+            "caption": "Campus & Leadership"
+          },
+          {
+            "id": "cover-2",
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
+            "caption": "Abrar Astafaraiz"
+          },
+          {
+            "id": "cover-3",
+            "url": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
+            "caption": "Informatics & Code"
+          }
+        ],
+        "fun_facts": [
+          {
+            "id": "ff-1",
+            "tag": "01 · Builder Habit",
+            "title": "I turn organization headaches into custom web apps",
+            "body": "Instead of juggling spreadsheets for campus organizations, I usually end up building full portals with QR attendance, e-voting, and automated .xlsx exports."
+          },
+          {
+            "id": "ff-2",
+            "tag": "02 · Game Craft",
+            "title": "I love building multiplayer & arena games from scratch",
+            "body": "From a 20-role Indonesian Werewolf game with a procedural Web Audio synth (Desa Kabut) to a 40-vault binary math arena in Flutter (BICHAMP)."
+          },
+          {
+            "id": "ff-3",
+            "tag": "03 · Dual Hat",
+            "title": "Code by night, student organization leadership by day",
+            "body": "Balancing Informatics Engineering coursework with roles across GenBI Komisariat PNL, HIMATIK, KOMIT, and IECLOP keeps both technical and leadership muscles sharp."
+          },
+          {
+            "id": "ff-4",
+            "tag": "04 · Shortcut Nerd",
+            "title": "Keyboard-first workflow everywhere",
+            "body": "If a web app has a Ctrl+K command palette, I will probably use it more than the navbar—which is exactly why this portfolio has one too."
+          },
+          {
+            "id": "ff-5",
+            "tag": "05 · Clean Systems",
+            "title": "Obsessed with clean schemas & subtle micro-interactions",
+            "body": "Good software feels effortless on the surface only because the database schema, security rules, and UI motion are carefully engineered underneath."
+          }
+        ]
       },
       "seo": {
         "site_title": "Abrar Astafaraiz | Personal Website",

@@ -2,47 +2,155 @@
 
 import React, { useState, useEffect } from 'react';
 import { DataService } from '@/services/data-service';
-import { Profile } from '@/types/database';
+import { AppearanceSettings, CoverPhotoItem, Profile } from '@/types/database';
 import { useToast } from '@/components/feedback/ToastContext';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Button } from '@/components/ui/Button';
 import { ImageUploadField } from '@/components/ui/ImageUploadField';
-import { Save, User, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Save, User, Sparkles, Image as ImageIcon, Images } from 'lucide-react';
+
+function buildDefaultCoverPhotos(profileImage?: string | null, displayName?: string): CoverPhotoItem[] {
+  return [
+    {
+      id: 'cover-1',
+      url: '/images/abrar-campus.jpeg',
+      caption: 'Campus & Leadership',
+    },
+    {
+      id: 'cover-2',
+      url: profileImage || '/images/abrar-campus.jpeg',
+      caption: displayName || 'Abrar Astafaraiz',
+    },
+    {
+      id: 'cover-3',
+      url: profileImage || '/images/abrar-campus.jpeg',
+      caption: 'Informatics & Code',
+    },
+  ];
+}
 
 export default function AdminProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [appearance, setAppearance] = useState<AppearanceSettings | null>(null);
+  const [coverPhotos, setCoverPhotos] = useState<CoverPhotoItem[]>([]);
   const [isSaving, setIsSaving] = useState(false);
+  const [isSavingCovers, setIsSavingCovers] = useState(false);
   const { success, error } = useToast();
 
   useEffect(() => {
     async function init() {
+      let loadedProfile: Profile | null = null;
       try {
         const res = await fetch('/api/profile', { cache: 'no-store' });
         if (res.ok) {
           const remoteProfile = await res.json();
           if (remoteProfile && remoteProfile.display_name) {
+            loadedProfile = remoteProfile;
             setProfile(remoteProfile);
             DataService.updateDraftProfile(remoteProfile);
-            return;
           }
         }
       } catch (err) {
         console.warn('Failed to fetch from /api/profile directly:', err);
       }
-      const live = await DataService.syncWithServer();
-      setProfile(live.draft.profile);
+
+      if (!loadedProfile) {
+        const live = await DataService.syncWithServer();
+        loadedProfile = live.draft.profile;
+        setProfile(loadedProfile);
+      }
+
+      // Load appearance settings for 3 Cover Portrait Photos
+      let loadedAppearance: AppearanceSettings | null = null;
+      try {
+        const setRes = await fetch('/api/settings', { cache: 'no-store' });
+        if (setRes.ok) {
+          const setData = await setRes.json();
+          if (setData?.appearance) {
+            loadedAppearance = setData.appearance;
+          }
+        }
+      } catch {
+        // fallback below
+      }
+
+      if (!loadedAppearance) {
+        loadedAppearance = DataService.getDraftSettings().appearance;
+      }
+
+      setAppearance(loadedAppearance);
+
+      const defaults = buildDefaultCoverPhotos(
+        loadedProfile?.profile_image_path,
+        loadedProfile?.display_name
+      );
+      const savedCovers = loadedAppearance?.cover_photos;
+      if (Array.isArray(savedCovers) && savedCovers.length > 0) {
+        const merged = [0, 1, 2].map((i) => savedCovers[i] || defaults[i]);
+        setCoverPhotos(merged);
+      } else {
+        setCoverPhotos(defaults);
+      }
     }
     init();
   }, []);
 
   if (!profile) return null;
 
+  const persistCoverPhotos = async (nextPhotos: CoverPhotoItem[], silentToast = false) => {
+    setIsSavingCovers(true);
+    try {
+      const baseAppearance: AppearanceSettings =
+        appearance || DataService.getDraftSettings().appearance;
+      const updatedAppearance: AppearanceSettings = {
+        ...baseAppearance,
+        cover_photos: nextPhotos,
+      };
+
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appearance: updatedAppearance }),
+      });
+
+      if (!res.ok) {
+        throw new Error('Gagal menyimpan 3 foto cover ke server');
+      }
+
+      setAppearance(updatedAppearance);
+      DataService.updateDraftSettings('appearance', updatedAppearance);
+      if (!silentToast) {
+        success('3 Foto Cover depan berhasil disimpan dan langsung live!');
+      }
+    } catch (err) {
+      console.error('Error saving cover photos:', err);
+      error(err instanceof Error ? err.message : 'Gagal menyimpan 3 foto cover.');
+    } finally {
+      setIsSavingCovers(false);
+    }
+  };
+
+  const handleCoverPhotoUrlChange = (idx: number, url: string) => {
+    const updated = coverPhotos.map((item, i) =>
+      i === idx ? { ...item, url } : item
+    );
+    setCoverPhotos(updated);
+    if (url) {
+      persistCoverPhotos(updated);
+    }
+  };
+
+  const handleCoverCaptionChange = (idx: number, caption: string) => {
+    setCoverPhotos((prev) =>
+      prev.map((item, i) => (i === idx ? { ...item, caption } : item))
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
     try {
-      // 1. Direct real-time save to Supabase via dedicated /api/profile route
       const res = await fetch('/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -54,10 +162,10 @@ export default function AdminProfilePage() {
         throw new Error(resData.error || 'Gagal menyimpan profil ke server');
       }
 
-      // 2. Also keep client DataService store synchronized
       DataService.updateDraftProfile(profile);
+      await persistCoverPhotos(coverPhotos, true);
 
-      success('Perubahan profil dan foto berhasil disimpan dan langsung live di database!');
+      success('Perubahan profil & 3 foto cover berhasil disimpan dan langsung live!');
     } catch (err) {
       console.error('Error saving profile:', err);
       error(err instanceof Error ? err.message : 'Gagal menyimpan profil.');
@@ -80,7 +188,7 @@ export default function AdminProfilePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Gagal menyimpan foto ke database');
       DataService.updateDraftProfile(updated);
-      success('Foto profil baru berhasil disimpan langsung ke database!');
+      success('Foto profil utama berhasil disimpan langsung ke database!');
     } catch (err) {
       console.error('Error auto-saving photo:', err);
       error(err instanceof Error ? err.message : 'Gagal menyimpan foto profil.');
@@ -93,21 +201,21 @@ export default function AdminProfilePage() {
     <div className="space-y-6 max-w-4xl">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-extrabold text-[#39324E] dark:text-[#F7F3FF]">
-          Profil & Tampilan Hero
+        <h2 className="font-display text-2xl font-extrabold text-[#121212] dark:text-[#F2F2EE]">
+          Profil &amp; Tampilan Hero Cover
         </h2>
-        <p className="text-xs text-[#706981] dark:text-[#A096B5] mt-1">
-          Kelola informasi identitas utama, foto profil, dan teks pengantar yang tampil di website publik.
+        <p className="text-xs text-[#5B5954] dark:text-[#8C8C99] mt-1">
+          Kelola identitas utama, foto profil, 3 kartu foto bergandeng di halaman cover depan, dan tombol CTA.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Identity Information Box */}
-        <div className="rounded-3xl bg-white dark:bg-[#211D2D] border border-[#E6E0F1] dark:border-[#3B334D] p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#E6E0F1] dark:border-[#3B334D]">
-            <User className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />
-            <h3 className="font-bold text-sm text-[#39324E] dark:text-[#F7F3FF]">
-              Informasi Identitas & Headline
+        <div className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DCD6C8] dark:border-[#252532]">
+            <User className="w-5 h-5 text-[#2B5400] dark:text-[#C8FF3D]" />
+            <h3 className="font-display font-bold text-sm text-[#121212] dark:text-[#F2F2EE]">
+              Informasi Identitas &amp; Headline
             </h3>
           </div>
 
@@ -143,28 +251,95 @@ export default function AdminProfilePage() {
           />
         </div>
 
-        {/* Visual Images Box */}
-        <div className="rounded-3xl bg-white dark:bg-[#211D2D] border border-[#E6E0F1] dark:border-[#3B334D] p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E6E0F1] dark:border-[#3B334D]">
+        {/* 3 Cover Portrait Cards Box */}
+        <div
+          id="cover-photos"
+          className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-6 sm:p-8 shadow-xs space-y-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DCD6C8] dark:border-[#252532]">
             <div className="flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />
-              <h3 className="font-bold text-sm text-[#39324E] dark:text-[#F7F3FF]">
-                Foto Profil Utama (Hero Section)
+              <Images className="w-5 h-5 text-[#2B5400] dark:text-[#C8FF3D]" />
+              <div>
+                <h3 className="font-display font-bold text-sm text-[#121212] dark:text-[#F2F2EE]">
+                  3 Kartu Foto Cover Depan (Interactive Fanned Deck)
+                </h3>
+                <p className="text-[11px] text-[#5B5954] dark:text-[#8C8C99]">
+                  Tiga foto bergandeng di halaman Cover awal yang bisa diklik pengunjung. Kartu #02 tampil paling depan secara default.
+                </p>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant="admin-primary"
+              size="sm"
+              isLoading={isSavingCovers}
+              onClick={() => persistCoverPhotos(coverPhotos)}
+              leftIcon={<Save className="w-3.5 h-3.5" />}
+              className="text-xs font-display font-bold"
+            >
+              Simpan 3 Foto Cover
+            </Button>
+          </div>
+
+          <div className="space-y-5">
+            {coverPhotos.map((item, idx) => (
+              <div
+                key={item.id || idx}
+                className="p-4 sm:p-5 rounded-2xl bg-[#F4F1EA] dark:bg-[#0B0B0F] border border-[#DCD6C8] dark:border-[#252532] space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold text-[#2B5400] dark:text-[#C8FF3D]">
+                    <span>CARD 0{idx + 1}</span>
+                    {idx === 1 && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#C8FF3D] text-[#0B0B0F] text-[10px]">
+                        Default Front
+                      </span>
+                    )}
+                  </span>
+                </div>
+
+                <Input
+                  label={`Caption / Label Kartu 0${idx + 1}`}
+                  value={item.caption}
+                  onChange={(e) => handleCoverCaptionChange(idx, e.target.value)}
+                  placeholder="Contoh: Campus & Leadership"
+                />
+
+                <ImageUploadField
+                  label={`Foto Kartu 0${idx + 1}`}
+                  value={item.url || ''}
+                  onChange={(url) => handleCoverPhotoUrlChange(idx, url)}
+                  folder="profile"
+                  helperText="Rasio vertikal/potret (3:4) paling ideal. Foto langsung tersimpan saat diunggah."
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Main Profile Avatar Box */}
+        <div className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCD6C8] dark:border-[#252532]">
+            <div className="flex items-center gap-2">
+              <ImageIcon className="w-5 h-5 text-[#2B5400] dark:text-[#C8FF3D]" />
+              <h3 className="font-display font-bold text-sm text-[#121212] dark:text-[#F2F2EE]">
+                Foto Profil Utama (Cadangan &amp; Metadata)
               </h3>
             </div>
             {profile.profile_image_path && (
-              <span className="text-[11px] font-semibold text-[#177A56] dark:text-[#65D6A6] bg-[#DDF7F0] dark:bg-[#1D3B32] px-2.5 py-0.5 rounded-full">
+              <span className="font-mono-tech text-[10px] font-bold text-[#166534] dark:text-[#4ADE80] bg-[#DCFCE7] dark:bg-[#142B1E] px-2.5 py-0.5 rounded-full">
                 Tersimpan
               </span>
             )}
           </div>
 
           <ImageUploadField
-            label="Foto Profil Anda"
+            label="Foto Profil Utama"
             value={profile.profile_image_path || ''}
             onChange={handlePhotoUpdate}
             folder="profile"
-            helperText="Unggah foto formal/semi-formal Anda. Foto otomatis tersimpan langsung ke database begitu diunggah."
+            helperText="Foto utama akun Anda (digunakan sebagai fallback apabila kartu cover kosong)."
           />
 
           <div className="flex justify-end pt-1">
@@ -183,10 +358,10 @@ export default function AdminProfilePage() {
         </div>
 
         {/* CTAs Configuration */}
-        <div className="rounded-3xl bg-white dark:bg-[#211D2D] border border-[#E6E0F1] dark:border-[#3B334D] p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#E6E0F1] dark:border-[#3B334D]">
-            <Sparkles className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />
-            <h3 className="font-bold text-sm text-[#39324E] dark:text-[#F7F3FF]">
+        <div className="rounded-3xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DCD6C8] dark:border-[#252532]">
+            <Sparkles className="w-5 h-5 text-[#2B5400] dark:text-[#C8FF3D]" />
+            <h3 className="font-display font-bold text-sm text-[#121212] dark:text-[#F2F2EE]">
               Tombol Call to Action (CTA) Hero
             </h3>
           </div>
@@ -232,9 +407,9 @@ export default function AdminProfilePage() {
             size="lg"
             isLoading={isSaving}
             leftIcon={<Save className="w-4 h-4" />}
-            className="font-bold px-6"
+            className="font-display font-bold px-6"
           >
-            Simpan Perubahan Profil (Draft)
+            Simpan Semua Perubahan Profil &amp; Cover
           </Button>
         </div>
       </form>
