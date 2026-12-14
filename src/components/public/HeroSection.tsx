@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import {
   motion,
@@ -13,14 +13,14 @@ import {
 import { Profile, Project } from '@/types/database';
 import { SafeImage } from '@/components/ui/SafeImage';
 import {
+  ArrowDown,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   FolderGit2,
   Mail,
-  Wifi,
-  BatteryFull,
-  Signal,
+  Code2,
+  MapPin,
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -28,31 +28,42 @@ interface HeroSectionProps {
   projects?: Project[];
 }
 
+function subscribeDesktopMedia(callback: () => void) {
+  const mql = window.matchMedia('(min-width: 1024px)');
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia('(min-width: 1024px)').matches;
+}
+
 export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopMedia,
+    getDesktopSnapshot,
+    () => false
+  );
 
   const showcaseProjects = projects.filter((p) => p.is_visible !== false);
   const totalSlides = showcaseProjects.length;
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: showcaseRef,
     offset: ['start start', 'end end'],
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (totalSlides <= 1) return;
-    // Map scroll progress 0..1 cleanly to slide index 0..(totalSlides - 1)
+    if (!isDesktop || prefersReducedMotion || totalSlides <= 1) return;
     const idx = Math.min(totalSlides - 1, Math.max(0, Math.floor(latest * totalSlides)));
     setActiveIndex((prev) => (prev === idx ? prev : idx));
   });
 
-  // Subtle hardware motion on desktop (disabled under prefers-reduced-motion)
-  const phoneRotateY = useTransform(scrollYProgress, [0, 0.5, 1], [-5, 0, 5]);
-  const phoneY = useTransform(scrollYProgress, [0, 1], [8, -8]);
-  const progressBarScaleX = useTransform(scrollYProgress, [0, 1], [0.12, 1]);
-
+  const progressBarScaleX = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const enableStickyStage = isDesktop && !prefersReducedMotion && totalSlides > 1;
   const currentProject = showcaseProjects[activeIndex] || null;
 
   const handlePrev = () => {
@@ -65,72 +76,71 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
     setActiveIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
   };
 
-  // Dynamic scroll height on desktop proportional to number of projects (capped for smooth pacing)
-  const desktopTrackClass =
-    totalSlides >= 4 ? 'lg:min-h-[220vh]' : totalSlides >= 2 ? 'lg:min-h-[165vh]' : 'lg:min-h-screen';
-
   return (
-    <section
-      id="hero"
-      ref={containerRef}
-      className={`relative bg-[var(--pub-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] ${desktopTrackClass}`}
-    >
-      {/* Subtle radial signal wash */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60 dark:opacity-100"
-        style={{
-          background:
-            'radial-gradient(60% 55% at 72% 18%, var(--pub-accent-soft) 0%, transparent 72%)',
-        }}
-        aria-hidden="true"
-      />
+    <>
+      {/* ===================================================================== */}
+      {/* PAGE 1: PERSONAL COVER (Full Viewport — Foto & Identitas Personal)    */}
+      {/* ===================================================================== */}
+      <section
+        id="hero"
+        className="relative min-h-screen flex items-center bg-[var(--pub-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] pt-24 pb-16 overflow-hidden"
+      >
+        {/* Subtle radial signal wash */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-60 dark:opacity-100"
+          style={{
+            background:
+              'radial-gradient(55% 50% at 74% 25%, var(--pub-accent-soft) 0%, transparent 72%)',
+          }}
+          aria-hidden="true"
+        />
 
-      <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center pt-24 pb-16 lg:py-24">
+        {/* Giant Edge-to-Edge Translucent Name Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 -bottom-3 sm:-bottom-6 lg:-bottom-8 flex justify-center overflow-hidden z-0"
+        >
+          <span className="font-display font-extrabold lowercase tracking-[-0.045em] leading-[0.82] whitespace-nowrap text-[16vw] sm:text-[13.5vw] lg:text-[11.5vw] text-[#121212]/[0.06] dark:text-[#F2F2EE]/[0.075]">
+            {profile.display_name}
+          </span>
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* LEFT COLUMN: Editorial Identity & Copy */}
+            {/* LEFT: Personal Intro, Name, Headline, Bio, CTAs */}
             <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6">
-              {/* Compact Identity Pill + Main Display Title */}
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[var(--pub-border-strong)] bg-[var(--pub-surface-soft)] shrink-0">
-                    <SafeImage
-                      src={profile.profile_image_path}
-                      alt={profile.display_name}
-                      fill
-                      sizes="44px"
-                      priority
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="leading-tight">
-                    <p className="font-display font-bold text-sm text-[var(--pub-text)]">
-                      {profile.display_name}
-                    </p>
-                    <p className="font-mono-tech text-[11px] text-[var(--pub-accent-text)] font-medium">
-                      {profile.headline}
-                    </p>
-                  </div>
-                </div>
-
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold tracking-[-0.03em] leading-[1.04] text-[var(--pub-text)]">
-                  Merancang sistem web yang{' '}
-                  <span className="inline-block px-2 py-0.5 rounded-xl bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]">
-                    tajam
-                  </span>{' '}
-                  &amp; siap produksi.
-                </h1>
-
-                <p className="text-base sm:text-lg text-[var(--pub-text-secondary)] max-w-xl leading-relaxed">
-                  {profile.short_bio}
+              <div className="space-y-3">
+                <p className="font-mono-tech text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+                  {profile.headline}
                 </p>
+
+                <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.03em] leading-[1.02] text-[var(--pub-text)]">
+                  {profile.display_name}
+                  <span className="text-[var(--pub-accent-text)]">.</span>
+                </h1>
               </div>
 
-              {/* Primary & Secondary CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <p className="text-base sm:text-lg text-[var(--pub-text-secondary)] max-w-xl leading-relaxed">
+                {profile.short_bio}
+              </p>
+
+              {/* Personal Metadata Pills */}
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-tech text-[var(--pub-text-secondary)]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
+                  <Code2 className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  <span>Teknik Informatika</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
+                  <MapPin className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  <span>Indonesia</span>
+                </span>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={profile.primary_cta_target || '#projects'}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-sm bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] transition-colors cursor-pointer"
                 >
                   <FolderGit2 className="w-4 h-4" aria-hidden="true" />
                   <span>{profile.primary_cta_label || 'Lihat Proyek'}</span>
@@ -138,230 +148,288 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
 
                 <a
                   href={profile.secondary_cta_target || '#contact'}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-sm bg-[var(--pub-surface)] hover:bg-[var(--pub-surface-soft)] text-[var(--pub-text)] border border-[var(--pub-border-strong)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-[var(--pub-surface)] hover:bg-[var(--pub-surface-soft)] text-[var(--pub-text)] border border-[var(--pub-border-strong)] transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>{profile.secondary_cta_label || 'Hubungi Saya'}</span>
                 </a>
               </div>
-
-              {/* Scroll-Synced Project Readout Bar */}
-              {totalSlides > 0 && currentProject && (
-                <div className="w-full max-w-xl pt-4 border-t border-[var(--pub-border)] space-y-3">
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--pub-text-muted)] block">
-                        Now Previewing • {String(activeIndex + 1).padStart(2, '0')} /{' '}
-                        {String(totalSlides).padStart(2, '0')}
-                      </span>
-                      <Link
-                        href={`/projects/${currentProject.slug}`}
-                        className="group inline-flex items-center gap-1.5 font-display font-bold text-sm sm:text-base text-[var(--pub-text)] hover:text-[var(--pub-accent-text)] transition-colors truncate max-w-full"
-                      >
-                        <span className="truncate">{currentProject.title}</span>
-                        <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </Link>
-                    </div>
-
-                    {totalSlides > 1 && (
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={handlePrev}
-                          aria-label="Proyek sebelumnya di Pocket Lab"
-                          className="w-8 h-8 rounded-lg border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
-                        >
-                          <ChevronLeft className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleNext}
-                          aria-label="Proyek berikutnya di Pocket Lab"
-                          className="w-8 h-8 rounded-lg border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
-                        >
-                          <ChevronRight className="w-4 h-4" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Desktop Scroll Progress Track */}
-                  <div className="hidden lg:block h-1 w-full rounded-full bg-[var(--pub-surface-soft)] overflow-hidden">
-                    <motion.div
-                      className="h-full origin-left bg-[var(--pub-accent-text)]"
-                      style={prefersReducedMotion ? { scaleX: (activeIndex + 1) / totalSlides } : { scaleX: progressBarScaleX }}
-                    />
-                  </div>
-                </div>
-              )}
             </div>
 
-            {/* RIGHT COLUMN: Pocket Lab CSS/SVG Phone Mockup */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <motion.div
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { rotateY: phoneRotateY, y: phoneY, perspective: 1000 }
-                }
-                className="relative w-[276px] sm:w-[308px] lg:w-[324px] select-none"
-              >
-                {/* Hardware Chassis */}
-                <div className="relative rounded-[2.6rem] p-[10px] bg-[#16161D] dark:bg-[#1E1E28] border border-[#343444] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]">
-                  {/* Side Hardware Buttons (SVG/CSS detail) */}
-                  <div
-                    className="absolute -left-[3px] top-24 w-[3px] h-9 rounded-l-sm bg-[#2E2E3C]"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute -left-[3px] top-36 w-[3px] h-14 rounded-l-sm bg-[#2E2E3C]"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute -right-[3px] top-28 w-[3px] h-16 rounded-r-sm bg-[#2E2E3C]"
-                    aria-hidden="true"
-                  />
+            {/* RIGHT: Personal Editorial Portrait Card */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[340px] sm:max-w-[380px]">
+                {/* Crisp Offset Accent Frame */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-2.5 rounded-[2rem] border border-[var(--pub-border)] pointer-events-none"
+                />
 
-                  {/* Inner Screen Glass */}
-                  <div className="relative rounded-[2.05rem] overflow-hidden bg-[#0E0E14] text-[#F2F2EE] aspect-[9/17.5] flex flex-col border border-white/10">
-                    {/* Status Bar + Dynamic Island */}
-                    <div className="relative z-20 flex items-center justify-between px-5 pt-3 pb-2 text-[10px] font-mono-tech text-[#F2F2EE]/80">
-                      <span>09:41</span>
-                      <div
-                        className="w-20 h-5 rounded-full bg-black border border-white/10 flex items-center justify-end px-2"
-                        aria-hidden="true"
-                      >
-                        <span className="w-2 h-2 rounded-full bg-[#1C2A3A] ring-1 ring-white/15" />
+                <div className="relative rounded-3xl bg-[var(--pub-surface)] border border-[var(--pub-border-strong)] p-3.5 shadow-2xl overflow-hidden">
+                  {/* Large Personal Portrait Photo */}
+                  <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[var(--pub-surface-soft)] border border-[var(--pub-border)]">
+                    <SafeImage
+                      src={profile.profile_image_path}
+                      alt={profile.display_name}
+                      fill
+                      sizes="(max-width: 640px) 340px, 380px"
+                      priority
+                      className="object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+
+                    {/* Bottom Name Overlay inside Portrait */}
+                    <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2 text-[#F2F2EE]">
+                      <div>
+                        <p className="font-display font-extrabold text-lg leading-tight">
+                          {profile.display_name}
+                        </p>
+                        <p className="font-mono-tech text-[11px] text-[#C8FF3D] mt-0.5">
+                          Full-Stack Developer
+                        </p>
                       </div>
-                      <div className="flex items-center gap-1" aria-hidden="true">
-                        <Signal className="w-3 h-3" />
-                        <Wifi className="w-3 h-3" />
-                        <BatteryFull className="w-3.5 h-3.5 text-[#C8FF3D]" />
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs border border-white/15 font-mono-tech text-[10px] text-[#F2F2EE]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF3D] animate-pulse" />
+                        Online
+                      </span>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                    {/* Screen Viewport Content */}
-                    <div className="relative flex-1 flex flex-col justify-between p-3.5 overflow-hidden">
-                      <AnimatePresence mode="wait">
-                        {currentProject ? (
+          {/* Scroll Cue to Page 2 Showcase */}
+          {totalSlides > 0 && (
+            <div className="mt-10 lg:mt-14 flex justify-center">
+              <a
+                href="#showcase"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] font-mono-tech text-[11px] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors"
+              >
+                <span>Gulir untuk pratinjau proyek</span>
+                <ArrowDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)] animate-bounce" />
+              </a>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* PAGE 2: FULL-SCREEN WIDESCREEN DEVICE SHOWCASE (Scroll-Driven)        */}
+      {/* ===================================================================== */}
+      {totalSlides > 0 && currentProject && (
+        <section
+          id="showcase"
+          ref={showcaseRef}
+          style={
+            enableStickyStage
+              ? { height: `calc(100vh + ${(totalSlides - 1) * 45}vh)` }
+              : undefined
+          }
+          className="relative bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+        >
+          <div
+            className={
+              enableStickyStage
+                ? 'sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16 pb-6'
+                : 'py-16 sm:py-20'
+            }
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col gap-5">
+              {/* Top Bar: Active Project Counter + Controls */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="font-mono-tech text-xs font-bold uppercase tracking-[0.16em] text-[var(--pub-accent-text)] shrink-0">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                  </span>
+                  <span className="text-[var(--pub-border-strong)]" aria-hidden="true">/</span>
+                  <h2 className="font-display font-extrabold text-lg sm:text-2xl text-[var(--pub-text)] truncate">
+                    {currentProject.title}
+                  </h2>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href={`/projects/${currentProject.slug}`}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-xs transition-colors"
+                  >
+                    <span>Studi Kasus</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+
+                  {totalSlides > 1 && (
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Proyek sebelumnya"
+                        className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Proyek berikutnya"
+                        className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Scroll Progress Rail */}
+              {enableStickyStage && (
+                <div className="h-1 w-full rounded-full bg-[var(--pub-surface-soft)] overflow-hidden">
+                  <motion.div
+                    className="h-full origin-left bg-[var(--pub-accent-text)]"
+                    style={{ scaleX: progressBarScaleX }}
+                  />
+                </div>
+              )}
+
+              {/* Widescreen Laptop / Desktop Frame (16:9 Uncropped!) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                {/* Device Screen (8 cols on desktop — true 16:9 widescreen!) */}
+                <div className="lg:col-span-8">
+                  <div className="relative mx-auto w-full">
+                    {/* Laptop Lid Bezel */}
+                    <div className="rounded-t-2xl sm:rounded-t-3xl rounded-b-xl bg-[#14141B] border-2 border-[#2D2D3A] p-2 sm:p-3 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.5)]">
+                      {/* Top Browser / Window Chrome Strip */}
+                      <div className="flex items-center justify-between px-2 pb-2 mb-1.5 border-b border-white/10">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                        </div>
+
+                        <div className="px-3 py-0.5 rounded-md bg-white/5 border border-white/10 font-mono-tech text-[10px] text-[#B4B4C2] truncate max-w-[220px] sm:max-w-xs">
+                          /projects/{currentProject.slug}
+                        </div>
+
+                        <span className="font-mono-tech text-[10px] text-[#C8FF3D]">
+                          {currentProject.year}
+                        </span>
+                      </div>
+
+                      {/* True 16:9 Uncropped Screen Viewport */}
+                      <div className="relative aspect-video w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#0B0B0F]">
+                        <AnimatePresence mode="wait">
                           <motion.div
                             key={currentProject.id}
-                            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -14 }}
-                            transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: 'easeOut' }}
-                            className="flex-1 flex flex-col justify-between gap-3"
+                            exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+                            transition={{
+                              duration: prefersReducedMotion ? 0 : 0.25,
+                              ease: 'easeOut',
+                            }}
+                            className="absolute inset-0"
                           >
-                            {/* Mini App Top Bar */}
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#C8FF3D]/15 text-[#C8FF3D] border border-[#C8FF3D]/30 truncate">
-                                {currentProject.category}
-                              </span>
-                              <span className="font-mono-tech text-[10px] text-[#9A9AA8]">
-                                {currentProject.year}
-                              </span>
-                            </div>
-
-                            {/* Cover Frame */}
                             <Link
                               href={`/projects/${currentProject.slug}`}
-                              className="group relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/12 bg-[#16161F] block"
+                              className="group block relative w-full h-full"
+                              aria-label={`Buka studi kasus ${currentProject.title}`}
                             >
                               <SafeImage
                                 src={currentProject.cover_image_path}
                                 alt={currentProject.title}
                                 fill
-                                sizes="(max-width: 640px) 260px, 300px"
+                                sizes="(max-width: 1024px) 100vw, 66vw"
                                 priority={activeIndex === 0}
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                className="object-contain bg-[#0B0B0F] transition-transform duration-500 group-hover:scale-[1.015]"
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                              <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-mono-tech text-[#C8FF3D] border border-white/15">
-                                Case Study
-                                <ArrowUpRight className="w-3 h-3" />
-                              </span>
-                            </Link>
-
-                            {/* Project Info inside phone */}
-                            <div className="space-y-2">
-                              <h2 className="font-display font-bold text-base leading-snug text-[#F2F2EE] line-clamp-2">
-                                {currentProject.title}
-                              </h2>
-                              <p className="text-[11px] leading-relaxed text-[#B4B4C0] line-clamp-2">
-                                {currentProject.short_description}
-                              </p>
-
-                              {/* Mini tech chips */}
-                              <div className="flex flex-wrap gap-1 pt-0.5">
-                                {currentProject.technologies.slice(0, 3).map((tech, idx) => (
-                                  <span
-                                    key={idx}
-                                    className="font-mono-tech text-[10px] px-2 py-0.5 rounded-md bg-white/8 text-[#E2E2EA] border border-white/10"
-                                  >
-                                    {tech}
-                                  </span>
-                                ))}
-                                {currentProject.technologies.length > 3 && (
-                                  <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-md text-[#9A9AA8]">
-                                    +{currentProject.technologies.length - 3}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Phone Footer Action */}
-                            <Link
-                              href={`/projects/${currentProject.slug}`}
-                              className="w-full py-2.5 px-3 rounded-xl bg-[#C8FF3D] hover:bg-[#D6FF6B] text-[#0B0B0F] font-display font-bold text-xs flex items-center justify-between transition-colors"
-                            >
-                              <span>Buka Studi Kasus</span>
-                              <ArrowUpRight className="w-4 h-4" />
                             </Link>
                           </motion.div>
-                        ) : (
-                          <div className="flex-1 flex flex-col items-center justify-center text-center p-4 space-y-2">
-                            <span className="font-mono-tech text-xs text-[#C8FF3D]">POCKET LAB</span>
-                            <p className="text-xs text-[#A0A0AE]">
-                              Belum ada proyek aktif yang dipublikasikan.
-                            </p>
-                          </div>
-                        )}
-                      </AnimatePresence>
+                        </AnimatePresence>
+                      </div>
                     </div>
 
-                    {/* Home Indicator Bar */}
-                    <div className="pb-2 pt-1 flex justify-center" aria-hidden="true">
-                      <div className="w-24 h-1 rounded-full bg-white/30" />
+                    {/* Sleek Laptop Chin / Base Lip */}
+                    <div
+                      aria-hidden="true"
+                      className="mx-auto w-[92%] h-2.5 sm:h-3 rounded-b-2xl bg-gradient-to-b from-[#2A2A36] to-[#1A1A23] border-x border-b border-[#3A3A4A] flex items-center justify-center"
+                    >
+                      <div className="w-16 h-1 rounded-full bg-white/15" />
                     </div>
                   </div>
                 </div>
 
-                {/* Slide Selector Dots */}
-                {totalSlides > 1 && (
-                  <div className="mt-4 flex items-center justify-center gap-1.5">
-                    {showcaseProjects.map((proj, idx) => {
-                      const isActive = idx === activeIndex;
-                      return (
-                        <button
-                          key={proj.id}
-                          type="button"
-                          onClick={() => setActiveIndex(idx)}
-                          aria-label={`Tampilkan ${proj.title} di Pocket Lab`}
-                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                            isActive
-                              ? 'w-7 bg-[var(--pub-accent-text)]'
-                              : 'w-2 bg-[var(--pub-border-strong)] hover:bg-[var(--pub-text-muted)]'
-                          }`}
-                        />
-                      );
-                    })}
+                {/* Right Project Context & Selector Panel (4 cols) */}
+                <div className="lg:col-span-4 flex flex-col justify-between gap-4">
+                  <div className="rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border)] p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25 text-[var(--pub-accent-text)] font-bold uppercase">
+                        {currentProject.category}
+                      </span>
+                      <span className="text-[var(--pub-text-muted)]">{currentProject.year}</span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-display font-extrabold text-xl leading-snug text-[var(--pub-text)]">
+                        {currentProject.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed line-clamp-4">
+                        {currentProject.short_description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {currentProject.technologies.slice(0, 6).map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="font-mono-tech text-[10px] px-2 py-0.5 rounded-md bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {currentProject.technologies.length > 6 && (
+                        <span className="font-mono-tech text-[10px] px-1.5 py-0.5 text-[var(--pub-text-muted)]">
+                          +{currentProject.technologies.length - 6}
+                        </span>
+                      )}
+                    </div>
+
+                    <Link
+                      href={`/projects/${currentProject.slug}`}
+                      className="w-full py-2.5 px-4 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-xs flex items-center justify-between transition-colors"
+                    >
+                      <span>Buka Studi Kasus Lengkap</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
                   </div>
-                )}
-              </motion.div>
+
+                  {/* Quick Project Switcher Dots / Pills */}
+                  {totalSlides > 1 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {showcaseProjects.map((proj, idx) => {
+                        const isActive = idx === activeIndex;
+                        return (
+                          <button
+                            key={proj.id}
+                            type="button"
+                            onClick={() => setActiveIndex(idx)}
+                            aria-label={`Tampilkan ${proj.title}`}
+                            className={`px-2.5 py-1 rounded-lg font-mono-tech text-[11px] font-semibold border transition-colors cursor-pointer ${
+                              isActive
+                                ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] border-transparent'
+                                : 'bg-[var(--pub-surface)] text-[var(--pub-text-muted)] border-[var(--pub-border)] hover:text-[var(--pub-text)]'
+                            }`}
+                          >
+                            {String(idx + 1).padStart(2, '0')}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   );
 }
