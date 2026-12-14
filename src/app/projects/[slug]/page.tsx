@@ -1,9 +1,12 @@
 import React from 'react';
+import fs from 'fs';
+import path from 'path';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { ServerDataService } from '@/services/server-data-service';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { Project, ProjectImage } from '@/types/database';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -108,10 +111,44 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
 
   const { problemText, solutionText, outcomeText } = deriveCaseStudyBlocks(project);
 
+  // Resolve gallery images from CMS project -> Supabase project_images -> local snapshot fallback
+  let resolvedImages: ProjectImage[] = project.images ? [...project.images] : [];
+
+  if (resolvedImages.length === 0) {
+    try {
+      const supabase = createAdminClient();
+      if (supabase) {
+        const { data: dbImages } = await supabase
+          .from('project_images')
+          .select('*')
+          .eq('project_id', project.id)
+          .order('sort_order', { ascending: true });
+        if (dbImages && dbImages.length > 0) {
+          resolvedImages = dbImages as ProjectImage[];
+        }
+      }
+    } catch {}
+  }
+
+  if (resolvedImages.length === 0) {
+    try {
+      const filePath = path.join(process.cwd(), 'data', 'published-content.json');
+      if (fs.existsSync(filePath)) {
+        const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        const localMatch = (parsed?.published?.projects || []).find(
+          (p: Project) => p.slug === project.slug
+        );
+        if (localMatch?.images && localMatch.images.length > 0) {
+          resolvedImages = localMatch.images as ProjectImage[];
+        }
+      }
+    } catch {}
+  }
+
   // Build gallery array ensuring cover image is always included alongside CMS gallery images
   const galleryImages: ProjectImage[] = [];
-  if (project.images && project.images.length > 0) {
-    const hasCover = project.images.some((img) => img.storage_path === project.cover_image_path);
+  if (resolvedImages.length > 0) {
+    const hasCover = resolvedImages.some((img) => img.storage_path === project.cover_image_path);
     if (!hasCover && project.cover_image_path) {
       galleryImages.push({
         id: `${project.id}-cover`,
@@ -123,7 +160,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
         created_at: project.created_at,
       });
     }
-    galleryImages.push(...project.images);
+    galleryImages.push(...resolvedImages);
   } else if (project.cover_image_path) {
     galleryImages.push({
       id: `${project.id}-cover`,
