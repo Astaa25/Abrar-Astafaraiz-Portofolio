@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SocialLink, ContactInfoSettings } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Mail, ArrowUpRight, MapPin, Copy, Check, Send } from 'lucide-react';
@@ -16,9 +17,10 @@ interface ContactSectionProps {
 export function ContactSection({
   socialLinks,
   contactInfo,
-  title = 'Hubungi Saya',
-  subtitle = 'Contact & Direct Channels',
+  title = 'Get in Touch',
+  subtitle = 'Direct Contact & Socials',
 }: ContactSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
   const getIcon = (name: string) => {
@@ -53,8 +55,13 @@ export function ContactSection({
       className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+        >
           <div className="space-y-2">
             <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
               06 // {subtitle}
@@ -64,47 +71,58 @@ export function ContactSection({
             </h2>
           </div>
           <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
-            Terbuka untuk kolaborasi proyek, diskusi arsitektur, &amp; peluang teknis.
+            Open for engineering collaborations, product builds, &amp; technical discussions.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Contact Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          {/* Primary Pitch Bento Box (7 cols) */}
-          <SpotlightCard className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Direct Channel</span>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Direct Channel</span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[var(--pub-text)]">
+                  {contactInfo.cta_heading || "Let's Build Something Meaningful."}
+                </h3>
+
+                <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed max-w-xl">
+                  {contactInfo.cta_subtext ||
+                    'Open to software engineering collaborations, web development projects, or connecting with fellow builders.'}
+                </p>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[var(--pub-text)]">
-                {contactInfo.cta_heading || 'Mari Bangun Sesuatu yang Berdampak.'}
-              </h3>
+              <div className="pt-4 border-t border-[var(--pub-border)] flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[var(--pub-text-muted)]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-[var(--pub-text)]">
+                  <MapPin className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  {contactInfo.location || 'Indonesia'}
+                </span>
+                <span className="px-3 py-1.5 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
+                  WIB (UTC+7)
+                </span>
+              </div>
+            </SpotlightCard>
+          </motion.div>
 
-              <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed max-w-xl">
-                {contactInfo.cta_subtext ||
-                  'Jika Anda ingin berdiskusi seputar rekayasa perangkat lunak, menanyakan proyek, atau ingin berkolaborasi, silakan hubungi saya langsung melalui saluran di samping.'}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--pub-border)] flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[var(--pub-text-muted)]">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-[var(--pub-text)]">
-                <MapPin className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                {contactInfo.location || 'Indonesia'}
-              </span>
-              <span className="px-3 py-1.5 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
-                WIB (UTC+7)
-              </span>
-            </div>
-          </SpotlightCard>
-
-          {/* Signal Lime Email Action Bento Box (5 cols) */}
-          <div className="lg:col-span-5 rounded-2xl p-6 sm:p-8 bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex flex-col justify-between gap-6 border border-black/10">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-5 rounded-2xl p-6 sm:p-8 bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex flex-col justify-between gap-6 border border-black/10"
+          >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider opacity-80">
-                  Email Langsung
+                  Direct Email
                 </span>
                 <button
                   type="button"
@@ -114,12 +132,12 @@ export function ContactSection({
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
-                      <span>Tersalin</span>
+                      <span>Copied</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Salin</span>
+                      <span>Copy</span>
                     </>
                   )}
                 </button>
@@ -136,16 +154,22 @@ export function ContactSection({
             >
               <span className="inline-flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#C8FF3D]" aria-hidden="true" />
-                <span>Kirim Email Sekarang</span>
+                <span>Send Email Now</span>
               </span>
               <ArrowUpRight className="w-4 h-4 text-[#C8FF3D]" />
             </a>
-          </div>
+          </motion.div>
 
-          {/* Social Channel Bento Tiles */}
-          {socialLinks.map((s) => (
-            <div key={s.id} className="lg:col-span-3 sm:col-span-6">
-              <SpotlightCard className="h-full">
+          {socialLinks.map((s, idx) => (
+            <motion.div
+              key={s.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              className="lg:col-span-3 sm:col-span-6"
+            >
+              <SpotlightCard className="h-full hover:-translate-y-1">
                 <a
                   href={s.url}
                   target="_blank"
@@ -168,7 +192,7 @@ export function ContactSection({
                   </div>
                 </a>
               </SpotlightCard>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

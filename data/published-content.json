@@ -3,17 +3,17 @@
     "profile": {
       "id": "a0000000-0000-0000-0000-000000000001",
       "display_name": "Abrar Astafaraiz",
-      "headline": "Full-Stack Developer | Web & Software Development",
-      "short_bio": "Mahasiswa Teknik Informatika dengan dedikasi tinggi dalam rekayasa perangkat lunak, pengembangan web modern, dan arsitektur database.",
-      "about_content": "Halo! Saya Abrar Astafaraiz, mahasiswa Teknik Informatika dengan dedikasi tinggi dalam software engineering dan modern web development.",
+      "headline": "Full-Stack Developer · Web & Software Engineering",
+      "short_bio": "Informatics Engineering student focused on building fast, scalable web applications, clean database architectures, and thoughtful interactive digital experiences.",
+      "about_content": "Hi! I'm Abrar Astafaraiz, an Informatics Engineering student passionate about software engineering and modern full-stack web development. I design and build reliable, well-structured applications—from relational schemas and APIs to sharp, accessible user interfaces.",
       "profile_image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
       "hero_image_path": "/images/hero-visual.webp",
       "tagline": "Building Digital Experiences Through Code.",
-      "primary_cta_label": "Lihat Proyek",
+      "primary_cta_label": "Explore Projects",
       "primary_cta_target": "#projects",
-      "secondary_cta_label": "Hubungi Saya",
+      "secondary_cta_label": "Get in Touch",
       "secondary_cta_target": "#contact",
-      "updated_at": "2026-10-20T05:56:00.540Z"
+      "updated_at": "2026-12-14T18:02:32.452Z"
     },
     "skills": [
       {
@@ -1186,8 +1186,8 @@
         "id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868",
         "title": "GenBI Komisariat PNL — Official Web Portal & Organization CMS",
         "slug": "genbi-komisariat-pnl",
-        "short_description": "Full-stack web portal and custom CMS built for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe with RBAC, dynamic form builder, anti-duplicate e-voting, and real-time QR attendance.",
-        "full_description": "Full-stack web portal and custom CMS built for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe.\n\nFeatures a responsive public site, role-based admin dashboard (RBAC) with Tiptap editor, dynamic form builder with response analytics, anonymous anti-duplicate e-voting, and real-time QR attendance tracking with cross-session matrix reports and formatted .xlsx exports.\n\nDirancang untuk memusatkan publikasi resmi, struktur kepengurusan, literasi ekonomi digital, serta operasional organisasi GenBI Komisariat PNL secara transparan dan terintegrasi.",
+        "short_description": "Full-stack web portal and custom CMS for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe with RBAC, dynamic form builder, anti-duplicate e-voting, and real-time QR attendance.",
+        "full_description": "Full-stack web portal and custom CMS built for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe.\n\nFeatures a responsive public site, role-based admin dashboard (RBAC) with Tiptap editor, dynamic form builder with response analytics, anonymous anti-duplicate e-voting, and real-time QR attendance tracking with cross-session matrix reports and formatted .xlsx exports.\n\nCentralizes official announcements, organizational hierarchy, digital literacy publications, and operational workflows into one unified, transparent platform.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
@@ -1207,7 +1207,7 @@
         "sort_order": 1,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:02:32.452Z",
         "published_at": "2026-12-14T17:38:23.531Z",
         "images": [
           {
@@ -1215,7 +1215,7 @@
             "project_id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868",
             "storage_path": "/images/projects/genbi-pnl-cover.jpg",
             "alt_text": "GenBI Komisariat PNL — Halaman Utama & Maskot Resmi GIBI",
-            "caption": "Halaman utama portal resmi GenBI Komisariat PNL beserta maskot interaktif GIBI.",
+            "caption": "Official GenBI Komisariat PNL landing page featuring the interactive GIBI mascot.",
             "sort_order": 1,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1224,7 +1224,7 @@
             "project_id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868",
             "storage_path": "/images/projects/genbi-pnl-struktur.jpg",
             "alt_text": "GenBI Komisariat PNL — Struktur Organisasi Keseluruhan",
-            "caption": "Bagan interaktif struktur organisasi: Pembina KPwBI & PNL, BPH Inti, dan 5 divisi strategis.",
+            "caption": "Interactive organizational structure covering official advisors, Executive Board (BPH), and 5 divisions.",
             "sort_order": 2,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1233,7 +1233,7 @@
             "project_id": "8b3a7fd2-22fb-4e20-b6e2-0f4e49c1b868",
             "storage_path": "/images/projects/genbi-pnl-footer.jpg",
             "alt_text": "GenBI Komisariat PNL — Institusi Pembina & Kontak Resmi",
-            "caption": "Bagian institusi pembina (Politeknik Negeri Lhokseumawe & KPwBI Lhokseumawe) dan layanan kontak resmi.",
+            "caption": "Institutional partners section (Politeknik Negeri Lhokseumawe & KPwBI Lhokseumawe) and contact directory.",
             "sort_order": 3,
             "created_at": "2026-12-14T17:38:23.531Z"
           }
@@ -1244,7 +1244,7 @@
         "title": "DESA KABUT — Real-Time Multiplayer & Pass-and-Play Social Deduction Game",
         "slug": "desa-kabut",
         "short_description": "Web-based Indonesian Werewolf social deduction game built with React, TypeScript, and Convex supporting synchronized room-code online multiplayer and single-device play across 20 playable roles.",
-        "full_description": "Web-based Indonesian Werewolf social deduction game built with React, TypeScript, and Convex that supports both synchronized room-code online multiplayer and single-device play across 20 playable roles.\n\nFeatures a deterministic game and role-scoring engine, zero-leakage server-sanitized room views with private pack chat, an anti-metagaming synchronized night timeline with custom character avatars and 3D cause-specific death cinematics, plus a dual-voice Indonesian studio narrator paired with a procedural Web Audio API sound synthesizer.\n\nMenghadirkan pengalaman bermain Werewolf khas Indonesia yang imersif baik untuk nongkrong satu perangkat (5–25 pemain) maupun sesi online lintas perangkat secara real-time.",
+        "full_description": "Web-based Indonesian Werewolf social deduction game built with React, TypeScript, and Convex that supports both synchronized room-code online multiplayer and single-device play across 20 playable roles.\n\nFeatures a deterministic game and role-scoring engine, zero-leakage server-sanitized room views with private pack chat, an anti-metagaming synchronized night timeline with custom character avatars and 3D cause-specific death cinematics, plus a dual-voice Indonesian studio narrator paired with a procedural Web Audio API sound synthesizer.\n\nDelivers an immersive social deduction experience whether played offline on a single device (5–25 players) or online across devices in real time.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
@@ -1265,7 +1265,7 @@
         "sort_order": 2,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:02:32.452Z",
         "published_at": "2026-12-14T17:38:23.531Z",
         "images": [
           {
@@ -1273,7 +1273,7 @@
             "project_id": "037d3030-d5c2-49bd-a132-792130404af8",
             "storage_path": "/images/projects/desa-kabut-cover.jpg",
             "alt_text": "Desa Kabut — Layar Utama Mode Satu Device & Mode Online Convex",
-            "caption": "Layar utama Desa Kabut dengan pilihan Main Satu Device (5–25 pemain), Mode Online Convex, dan Panduan 20 Peran.",
+            "caption": "Desa Kabut home screen with Single-Device mode (5–25 players), Convex Online Mode, and 20-Role Guide.",
             "sort_order": 1,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1282,7 +1282,7 @@
             "project_id": "037d3030-d5c2-49bd-a132-792130404af8",
             "storage_path": "/images/projects/desa-kabut-guide.jpg",
             "alt_text": "Desa Kabut — Mengenal & Cara Main dengan Voice Tutor",
-            "caption": "Panduan interaktif konsep permainan, 3 kubu (Tim Warga, Werewolf, Netral), dan Voice Tutor narator Bahasa Indonesia.",
+            "caption": "Interactive game handbook covering factions (Villagers, Werewolves, Neutrals) and Voice Tutor.",
             "sort_order": 2,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1291,7 +1291,7 @@
             "project_id": "037d3030-d5c2-49bd-a132-792130404af8",
             "storage_path": "/images/projects/desa-kabut-roles.jpg",
             "alt_text": "Desa Kabut — Katalog Lengkap Panduan 20 Peran",
-            "caption": "Katalog 20 peran lengkap dengan pencarian, filter kubu, syarat menang, dan sistem skor peran.",
+            "caption": "Complete 20-role catalog with search, faction filters, win conditions, and role scoring.",
             "sort_order": 3,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1300,7 +1300,7 @@
             "project_id": "037d3030-d5c2-49bd-a132-792130404af8",
             "storage_path": "/images/projects/desa-kabut-morning.jpg",
             "alt_text": "Desa Kabut — Fase Pagi & Kabar Duka",
-            "caption": "Fase Pagi menampilkan narasi kejadian malam, status warga hidup/gugur, dan pemutar suara otomatis.",
+            "caption": "Morning phase screen displaying overnight events, player status, and automatic voice narration.",
             "sort_order": 4,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1309,7 +1309,7 @@
             "project_id": "037d3030-d5c2-49bd-a132-792130404af8",
             "storage_path": "/images/projects/desa-kabut-victory.jpg",
             "alt_text": "Desa Kabut — Layar Akhir & Pembukaan Semua Peran",
-            "caption": "Layar akhir permainan dengan rekap pemenang, poin tiap peran, dan pembukaan identitas seluruh pemain.",
+            "caption": "End-of-game reveal screen showcasing winners, role scores, and full identity breakdown.",
             "sort_order": 5,
             "created_at": "2026-12-14T17:38:23.531Z"
           }
@@ -1320,7 +1320,7 @@
         "title": "BICHAMP — Interactive Math & Binary Battle Arena",
         "slug": "bichamp-tournament-platform",
         "short_description": "Cross-platform educational game built with Flutter transforming math arithmetic and binary conversion into a competitive 40-vault territory-capture arena for up to 4 teams.",
-        "full_description": "Cross-platform educational game built with Flutter that transforms math arithmetic and binary conversion into a competitive territory-capture arena for up to 4 teams.\n\nFeatures a custom recursive-descent math-to-binary parser, role-based admin dashboard with session codes, a 40-vault live battle grid with tiebreaker ranking, a lightweight Web Audio API synthesizer, and bulk .xlsx question imports with match report exports.\n\nMenggabungkan ketangkasan berhitung aritmetika dan konversi bilangan biner ke dalam format kompetisi beregu real-time yang seru dan edukatif.",
+        "full_description": "Cross-platform educational game built with Flutter that transforms math arithmetic and binary conversion into a competitive territory-capture arena for up to 4 teams.\n\nFeatures a custom recursive-descent math-to-binary parser, role-based admin dashboard with session codes, a 40-vault live battle grid with tiebreaker ranking, a lightweight Web Audio API synthesizer, and bulk .xlsx question imports with match report exports.\n\nTurns arithmetic speed and binary conversion mastery into a fast-paced, team-based competitive arena.",
         "year": "2025",
         "category": "Software Development",
         "technologies": [
@@ -1339,7 +1339,7 @@
         "sort_order": 3,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:02:32.452Z",
         "published_at": "2026-12-14T17:38:23.531Z",
         "images": [
           {
@@ -1347,7 +1347,7 @@
             "project_id": "87168c39-3698-421f-96c4-3a6cb01b3f72",
             "storage_path": "/images/projects/bichamp-vault-modal.png",
             "alt_text": "BICHAMP — Modal Tantangan Vault Matematika ke Biner",
-            "caption": "Modal tantangan Vault dengan ekspresi matematika real-time, pemilih tim penjawab, dan keypad input biner.",
+            "caption": "Vault 09 challenge modal featuring live math expression parsing and binary input keypad.",
             "sort_order": 1,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1356,7 +1356,7 @@
             "project_id": "87168c39-3698-421f-96c4-3a6cb01b3f72",
             "storage_path": "/images/projects/bichamp-battle-grid.png",
             "alt_text": "BICHAMP — 40-Vault Live Territory-Capture Battle Grid",
-            "caption": "Papan arena 40-vault live untuk 4 tim lengkap dengan timer pertandingan dan papan skor langsung.",
+            "caption": "Live 40-vault territory-capture arena grid with 4-team scoreboard and countdown timer.",
             "sort_order": 2,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -1365,7 +1365,7 @@
             "project_id": "87168c39-3698-421f-96c4-3a6cb01b3f72",
             "storage_path": "/images/projects/bichamp-podium.png",
             "alt_text": "BICHAMP — Final Result Podium & Statistik Pertandingan",
-            "caption": "Layar hasil akhir dengan podium juara 1–3, tiebreaker ranking, dan statistik pertandingan.",
+            "caption": "Final podium screen with 1st–3rd rankings, tiebreaker calculation, and match statistics.",
             "sort_order": 3,
             "created_at": "2026-12-14T17:38:23.531Z"
           }
@@ -1375,8 +1375,8 @@
         "id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
         "title": "Personal Portfolio & Content Management System",
         "slug": "personal-portfolio-cms",
-        "short_description": "Website portofolio dinamis dengan dashboard CMS terpadu berbasis Next.js App Router dan Supabase.",
-        "full_description": "Platform portofolio digital komprehensif yang dirancang untuk menampilkan profil, keterampilan, pengalaman, dan proyek secara elegan dengan visual Aurora Violet. Dilengkapi dengan dashboard admin Lavender Studio untuk mengelola seluruh konten secara dinamis tanpa perlu redeploy kode. Sistem mendukung workflow draft, preview privat, publikasi berversi, optimasi gambar, dan Row Level Security.",
+        "short_description": "Full-stack personal portfolio paired with a custom CMS supporting draft/preview/publish workflows, independent public & admin themes, and Supabase PostgreSQL + Storage sync.",
+        "full_description": "Designed to eliminate manual code edits whenever portfolio content grows—combining a high-craft public showcase with a private multi-module CMS.\n\nBuilt with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Supabase (PostgreSQL, Auth, Storage, and Row Level Security) featuring draft/preview/publish versioning, activity audit logs, and resilient fallback storage.\n\nEnables instant content updates across projects, skills, certificates, experiences, and SEO metadata directly from the browser.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
@@ -1394,15 +1394,16 @@
         "sort_order": 4,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "5331ca5b-e0a1-4114-a84f-c3aa21533a8c",
-        "title": "Sistem Kasir Restoran Berbasis Web",
+        "title": "Web-Based Restaurant POS & Cashier System",
         "slug": "sistem-kasir-restoran",
-        "short_description": "Aplikasi Point of Sale (POS) restoran dengan pencatatan transaksi real-time, manajemen meja, dan laporan keuangan.",
-        "full_description": "Sistem Point of Sale web modern yang mengotomatisasi proses pemesanan menu, pembagian nomor meja, kalkulasi pajak, diskon, cetak struk transaksi, dan pembuatan rekap laporan penjualan harian dan bulanan secara akurat.",
+        "short_description": "Full-stack point-of-sale web platform for restaurant order management, kitchen tracking, digital receipts, and automated daily revenue reporting.",
+        "full_description": "Built to streamline restaurant front-of-house ordering, table billing, and daily financial reconciliation in a single responsive interface.\n\nImplemented fast menu cart management, order status workflows, automated tax/discount calculation, receipt generation, and structured sales reporting backed by relational database tables.\n\nReduces manual calculation errors and speeds up checkout workflows during peak dining hours.",
         "year": "2025",
         "category": "Web Development",
         "technologies": [
@@ -1420,15 +1421,16 @@
         "sort_order": 5,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "92525b50-3f3d-44e2-8cb9-ce4bcd7a2d99",
-        "title": "ASTRACK",
+        "title": "ASTRACK — Digital Asset Tracking & Inventory System",
         "slug": "astrack-asset-tracking",
-        "short_description": "Sistem manajemen pelacakan aset dan inventaris perangkat laboratorium berbasis web.",
-        "full_description": "ASTRACK memfasilitasi pencatatan inventaris perangkat keras, pelacakan histori peminjaman, monitoring status kondisi perangkat, serta penjadwalan pemeliharaan berkala guna mencegah kehilangan aset laboratorium.",
+        "short_description": "Software system for tracking physical assets, maintenance logs, borrowing workflows, and real-time inventory visibility across organizational units.",
+        "full_description": "Created to replace scattered spreadsheets with a centralized, auditable asset and equipment tracking platform.\n\nProvides item lifecycle tagging, check-in/check-out records, condition monitoring, and structured inventory summaries with role-aware access controls.\n\nImproves accountability and accelerates asset audits across teams and laboratories.",
         "year": "2025",
         "category": "Software Development",
         "technologies": [
@@ -1446,15 +1448,16 @@
         "sort_order": 6,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "376a6a04-9897-4e26-a1b7-7a505fa3754e",
-        "title": "MOTOCARE",
+        "title": "MOTOCARE — Motorcycle Service & Maintenance Booking Platform",
         "slug": "motocare-service-booking",
-        "short_description": "Aplikasi web manajemen servis dan pemeliharaan kendaraan bermotor dengan sistem booking jadwal.",
-        "full_description": "MOTOCARE memudahkan pemilik kendaraan dalam mereservasi jadwal servis bengkel, memantau estimasi biaya perbaikan dan sparepart, serta menerima notifikasi pengingat servis rutin berkala.",
+        "short_description": "Web application for scheduling motorcycle maintenance, managing service queues, and tracking workshop repair history online.",
+        "full_description": "Developed to help riders book workshop maintenance slots without waiting in manual queues while giving service technicians a structured job list.\n\nIncludes online booking scheduling, service package selection, customer vehicle history, and workshop status tracking powered by React, PHP, and MySQL.\n\nDelivers a smoother customer experience and clearer workshop queue visibility.",
         "year": "2024",
         "category": "Web Development",
         "technologies": [
@@ -1472,15 +1475,16 @@
         "sort_order": 7,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "3fbf1073-613f-40c7-89e1-4f582ae1b54e",
-        "title": "Sistem Absensi Digital Expo Wisuda Jurusan TIK",
+        "title": "TIK Graduation Expo Digital Attendance System",
         "slug": "absensi-expo-wisuda-tik",
-        "short_description": "Sistem presensi cepat menggunakan QR Code dan verifikasi digital untuk pengunjung Expo Wisuda.",
-        "full_description": "Sistem presensi digital yang dirancang untuk menangani lonjakan ribuan pengunjung acara Expo Wisuda TIK secara cepat. Menggunakan pemindaian barcode/QR Code terenkripsi untuk meminimalkan antrean dan menyediakan rekapitulasi data demografi pengunjung secara instan.",
+        "short_description": "Fast QR-code check-in and digital verification web platform built for the Information & Computer Technology Department Graduation Expo.",
+        "full_description": "Built to handle high-volume visitor check-ins smoothly during the ICT Department Graduation Expo.\n\nLeverages instant QR code scanning, duplicate check-in prevention, and real-time attendance dashboards powered by JavaScript, HTML5, and Node.js.\n\nEliminated paper sign-in bottlenecks and provided instant attendance summaries for event organizers.",
         "year": "2024",
         "category": "Web Development",
         "technologies": [
@@ -1498,15 +1502,16 @@
         "sort_order": 8,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "15b7f8e0-0f20-4330-a408-e6299a18b171",
-        "title": "Sistem Absensi dan Monitoring Aktivitas Santri",
+        "title": "Student Attendance & Activity Monitoring Platform",
         "slug": "absensi-monitoring-santri",
-        "short_description": "Platform pencatatan kehadiran, kedisiplinan, dan laporan perkembangan santri berbasis web.",
-        "full_description": "Aplikasi pemantauan santri yang mengintegrasikan pencatatan kehadiran salat berjamaah, kegiatan halaqah tahfiz, serta catatan kepribadian dan perizinan pulang. Informasi dapat diakses pengurus dan wali santri secara transparan.",
+        "short_description": "Web-based platform for recording daily attendance, discipline milestones, and structured student development reports.",
+        "full_description": "Designed to modernize daily student attendance recording and activity monitoring for educational supervisors and administrators.\n\nBuilt with PHP, Laravel, and MySQL featuring structured attendance logs, behavioral notes, and exportable progress summaries.\n\nMakes student progress tracking faster, more transparent, and easier to review periodically.",
         "year": "2024",
         "category": "Web Development",
         "technologies": [
@@ -1524,220 +1529,198 @@
         "sort_order": 9,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       }
     ],
     "achievements": [
       {
         "id": "6b3fd4ec-3eca-4b8d-91a9-632a6abe84ee",
-        "title": "Juara 1 Software Development Competition",
-        "organizer": "Himpunan Mahasiswa Teknik Informatika",
+        "title": "1st Place — Software Development Competition",
+        "organizer": "Informatics Engineering Student Association",
         "achievement_date": "2025",
-        "description": "Meraih peringkat pertama dalam kompetisi perancangan dan implementasi solusi perangkat lunak inovatif tingkat mahasiswa.",
+        "description": "Awarded 1st Place for designing and building an end-to-end software solution recognized for technical architecture, usability, and real-world impact.",
         "image_path": "/images/achievements/cert-competition.webp",
-        "verification_url": "https://certificate.verification.url/sample1",
+        "verification_url": null,
         "category": "Award",
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "22fe8392-b631-41cb-a83e-fd245a2c95ce",
-        "title": "Juara 1 Software Development Competition",
-        "organizer": "Himpunan Mahasiswa Teknik Informatika",
+        "title": "Certified Web Developer: Modern Frontend & Backend",
+        "organizer": "Dicoding Academy Indonesia",
         "achievement_date": "2025",
-        "description": "Meraih peringkat pertama dalam kompetisi perancangan dan implementasi solusi perangkat lunak inovatif tingkat mahasiswa.",
-        "image_path": "/images/achievements/cert-competition.webp",
-        "verification_url": "https://certificate.verification.url/sample1",
-        "category": "Award",
-        "sort_order": 1,
+        "description": "Completed intensive web engineering certification covering modern frontend architecture, RESTful backend APIs, clean code practices, and deployment.",
+        "image_path": "/images/achievements/cert-dicoding.webp",
+        "verification_url": null,
+        "category": "Certification",
+        "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "afc336bd-cee8-4a76-ace3-af5ddfd23d36",
-        "title": "Certified Web Developer: Modern Frontend & Backend",
-        "organizer": "Dicoding Academy Indonesia",
-        "achievement_date": "2025",
-        "description": "Sertifikasi kompetensi pengembangan aplikasi web berskala enterprise menggunakan JavaScript, Next.js, dan RESTful architecture.",
-        "image_path": "/images/achievements/cert-dicoding.webp",
-        "verification_url": "https://www.dicoding.com/certificates/sample",
-        "category": "Certification",
-        "sort_order": 2,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
-      },
-      {
-        "id": "602b2055-b250-43c7-9f7e-50bbf6bdc197",
-        "title": "Certified Web Developer: Modern Frontend & Backend",
-        "organizer": "Dicoding Academy Indonesia",
-        "achievement_date": "2025",
-        "description": "Sertifikasi kompetensi pengembangan aplikasi web berskala enterprise menggunakan JavaScript, Next.js, dan RESTful architecture.",
-        "image_path": "/images/achievements/cert-dicoding.webp",
-        "verification_url": "https://www.dicoding.com/certificates/sample",
-        "category": "Certification",
-        "sort_order": 2,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
-      },
-      {
-        "id": "5bc6d963-ed2a-4b7e-adc8-b9a95d5d9422",
         "title": "Database Engineering & Cloud Foundations",
         "organizer": "Cisco Networking Academy",
         "achievement_date": "2024",
-        "description": "Kompetensi perancangan skema relasional, optimasi query SQL, serta konfigurasi keamanan data dan basis komputasi awan.",
+        "description": "Earned foundational credentials in relational database modeling, SQL query optimization, networking essentials, and cloud infrastructure concepts.",
         "image_path": "/images/achievements/cert-cisco.webp",
-        "verification_url": "https://cisco.credential.net/sample",
+        "verification_url": null,
         "category": "Certification",
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
-      },
-      {
-        "id": "7f6c953e-0ba0-4e7e-ba3c-9d3ead1e2830",
-        "title": "Database Engineering & Cloud Foundations",
-        "organizer": "Cisco Networking Academy",
-        "achievement_date": "2024",
-        "description": "Kompetensi perancangan skema relasional, optimasi query SQL, serta konfigurasi keamanan data dan basis komputasi awan.",
-        "image_path": "/images/achievements/cert-cisco.webp",
-        "verification_url": "https://cisco.credential.net/sample",
-        "category": "Certification",
-        "sort_order": 3,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       }
     ],
     "experiences": [
       {
         "id": "32153a3a-6a30-4fbc-bb75-6944e4b56411",
-        "position": "Sekretaris Departemen Komunikasi dan Informasi (KOMINFO)",
-        "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
-        "start_date": "Januari 2026",
+        "position": "General Secretary",
+        "organization": "Generasi Baru Indonesia (GenBI) Komisariat PNL",
+        "start_date": "May 2026",
         "end_date": null,
         "is_current": true,
-        "description": "Mengkoordinasikan perencanaan konten, jadwal publikasi, dan pembagian tugas tim media sosial. Mendukung pengelolaan informasi, dokumentasi kegiatan, serta konsistensi branding HIMATIK di berbagai platform digital.",
+        "description": "Lead executive administration, official correspondence, cross-division coordination, and digital organizational governance for the Bank Indonesia Scholarship community at Politeknik Negeri Lhokseumawe.",
         "responsibilities": [
-          "Mengkoordinasikan perencanaan konten dan jadwal publikasi tim media sosial",
-          "Mendukung pengelolaan informasi dan konsistensi branding HIMATIK di platform digital"
+          "Manage official organizational records, meeting minutes, and formal correspondence with KPw Bank Indonesia Lhokseumawe and campus leadership.",
+          "Coordinate workflow, timelines, and program reporting across all five strategic divisions.",
+          "Architected and maintain the official GenBI Komisariat PNL web portal, RBAC CMS, e-voting, and QR attendance system."
         ],
-        "logo_path": null,
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.988+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "71967dc1-e0c9-49ca-9edf-2c7adc2ee0d7",
-        "position": "Anggota Departemen Komunikasi dan Informasi (KOMINFO)",
+        "position": "Secretary of Communication & Information Department (KOMINFO)",
         "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
-        "start_date": "Juni 2025",
-        "end_date": "Januari 2026",
-        "is_current": false,
-        "description": "Mengkoordinasikan perencanaan konten, jadwal publikasi, dan pembagian tugas tim media sosial. Mendukung pengelolaan informasi, dokumentasi kegiatan, serta konsistensi branding HIMATIK di berbagai platform digital.",
+        "start_date": "January 2026",
+        "end_date": null,
+        "is_current": true,
+        "description": "Oversee departmental documentation, editorial schedules, and digital communication workflows within HIMATIK PNL to keep student announcements and public branding structured and consistent.",
         "responsibilities": [
-          "Mengkoordinasikan perencanaan konten dan jadwal publikasi tim media sosial",
-          "Mendukung pengelolaan informasi dan konsistensi branding HIMATIK di platform digital"
+          "Coordinate publication calendars, creative briefs, and official correspondence for the KOMINFO department.",
+          "Document departmental meetings, program evaluations, and creative asset archives.",
+          "Support digital campaigns, event coverage, and student community information channels."
         ],
-        "logo_path": null,
-        "sort_order": 1,
+        "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.988+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "85f3bf84-e429-49c7-81c9-1af065ccd648",
-        "position": "Sekretaris Divisi Education",
+        "position": "Secretary of Education Division",
         "organization": "Komunitas Mahasiswa IT (KOMIT)",
-        "start_date": "Desember 2025",
+        "start_date": "December 2025",
         "end_date": null,
         "is_current": true,
-        "description": "Berkontribusi dalam pelaksanaan kegiatan pengajaran dan edukasi di bidang informatika.\nMembantu menyiapkan materi pembelajaran serta mengoordinasikan kebutuhan kegiatan pengajaran.\nMengelola administrasi, dokumentasi, dan pencatatan kegiatan Divisi Education.",
-        "responsibilities": [],
-        "logo_path": null,
-        "sort_order": 1,
+        "description": "Coordinate administrative planning, workshop schedules, and learning material documentation for KOMIT’s technical education programs and student peer-learning sessions.",
+        "responsibilities": [
+          "Plan and document technical study sessions, coding workshops, and curriculum roadmaps.",
+          "Track participant attendance, feedback reports, and mentor coordination.",
+          "Maintain structured internal guides and learning archives for community members."
+        ],
+        "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.988+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "c84dbf09-a26c-4467-ba04-1e5f80959aba",
-        "position": "Anggota Divisi Education",
-        "organization": "Komunitas Mahasiswa IT (KOMIT)",
-        "start_date": "Mei 2025",
-        "end_date": "Desember 2025",
-        "is_current": false,
-        "description": "q",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
-        "sort_order": 4,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
-      },
-      {
-        "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
         "position": "Member Internship of Regeneration Division",
         "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
         "start_date": "September 2026",
-        "end_date": "Oktober 2026",
+        "end_date": "October 2026",
         "is_current": false,
-        "description": "q",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
+        "description": "Completed an internship in the Regeneration Division focusing on new member onboarding, talent engagement, and structured regeneration activities within the campus English club.",
+        "responsibilities": [
+          "Assisted in designing and facilitating orientation sessions for prospective club members.",
+          "Supported member engagement tracking and mentoring activities during the regeneration period.",
+          "Collaborated with division officers to prepare event rundowns and post-event evaluations."
+        ],
+        "sort_order": 4,
+        "is_visible": true,
+        "publication_status": "published",
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
+      },
+      {
+        "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
+        "position": "Member Internship of Infocom Division",
+        "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
+        "start_date": "July 2026",
+        "end_date": "August 2026",
+        "is_current": false,
+        "description": "Contributed to the Information & Communication (Infocom) Division internship, supporting visual storytelling, digital announcements, and event documentation for IECLOP.",
+        "responsibilities": [
+          "Produced promotional graphics and social media updates for club programs and English practice sessions.",
+          "Captured and organized photo/video documentation for internal and public events.",
+          "Assisted in maintaining consistent visual branding across digital communication channels."
+        ],
         "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "29cfb7c2-cc8c-4bd7-8143-dbe403f37f4f",
-        "position": "Member Internship of Infocom Division",
-        "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
-        "start_date": "Juli 2026",
-        "end_date": "Agustus 2026",
+        "position": "Member of Communication & Information Department (KOMINFO)",
+        "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
+        "start_date": "June 2025",
+        "end_date": "January 2026",
         "is_current": false,
-        "description": "q",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
+        "description": "Active staff member in the KOMINFO department contributing to campus digital media, event documentation, and public information distribution for the Informatics & Computer student association.",
+        "responsibilities": [
+          "Designed event posters, informational feeds, and visual announcements for student activities.",
+          "Handled live documentation and publication coverage for departmental seminars and ceremonies.",
+          "Collaborated across divisions to ensure timely and accurate information delivery."
+        ],
         "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "044a91d3-f57f-4e6f-a579-6369199de88f",
-        "position": "Sekretaris Umum",
-        "organization": "Generasi Baru Indonesia (GenBI) Komisariat PNL",
-        "start_date": "Mei 2026",
-        "end_date": null,
-        "is_current": true,
-        "description": "Mengelola administrasi organisasi, termasuk surat-menyurat, pendataan anggota, dan dokumentasi kegiatan.\nMembantu koordinasi antarbidang serta memastikan penyampaian informasi organisasi berjalan dengan baik.\nMendukung penyusunan agenda, pencatatan hasil rapat, dan pemantauan pelaksanaan program kerja.",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
+        "position": "Member of Education Division",
+        "organization": "Komunitas Mahasiswa IT (KOMIT)",
+        "start_date": "May 2025",
+        "end_date": "December 2025",
+        "is_current": false,
+        "description": "Contributed to KOMIT’s Education Division by helping organize student tech sharing sessions, programming practice groups, and collaborative software development discussions.",
+        "responsibilities": [
+          "Supported preparation of hands-on coding exercises and workshop technical setups.",
+          "Assisted fellow students during web development and programming fundamentals clinics.",
+          "Helped curate technical references and project-based learning resources for the community."
+        ],
         "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       }
     ],
     "socialLinks": [
@@ -1790,82 +1773,82 @@
       {
         "id": "b75d19b5-5bdc-4383-a4ec-3c7bbeb434c5",
         "section_key": "hero",
-        "title": "Beranda",
-        "subtitle": "Pengantar Singkat",
+        "title": "Home",
+        "subtitle": "Introduction",
         "nav_label": "Home",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 1,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "2747baf6-38ad-4a91-8b84-1f8c65a85c75",
         "section_key": "about",
-        "title": "Tentang Saya",
-        "subtitle": "Latar Belakang & Profil Singkat",
+        "title": "About Me",
+        "subtitle": "Background & Profile",
         "nav_label": "About",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 2,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "57167d25-d600-4754-92bc-c7d44f74dbe7",
         "section_key": "skills",
-        "title": "Keahlian & Teknologi",
-        "subtitle": "Teknologi & Tools yang Dikuasai",
+        "title": "Skills & Tech Stack",
+        "subtitle": "Technologies & Tools",
         "nav_label": "Skills",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 3,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "27ac89f4-aa6b-4317-bf1a-0a174a2f0b40",
         "section_key": "projects",
-        "title": "Proyek Pilihan",
-        "subtitle": "Karya & Proyek Terpilih",
+        "title": "Selected Projects",
+        "subtitle": "Case Studies & Builds",
         "nav_label": "Projects",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 4,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "7fd79506-ab10-43a4-b476-40be31b3fb3d",
         "section_key": "achievements",
-        "title": "Sertifikat & Pencapaian",
-        "subtitle": "Sertifikasi & Lisensi",
-        "nav_label": "Achievements",
+        "title": "Certificates & Awards",
+        "subtitle": "Credentials & Honors",
+        "nav_label": "Certificates",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 5,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "5644de26-003f-4352-b10c-f1487c4fa630",
         "section_key": "experience",
-        "title": "Pengalaman & Organisasi",
-        "subtitle": "Riwayat Kerja & Organisasi",
+        "title": "Experience & Leadership",
+        "subtitle": "Organizations & Roles",
         "nav_label": "Experience",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 6,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "f1ebe8cc-28a9-4006-b98d-9fcb32848609",
         "section_key": "contact",
-        "title": "Hubungi Saya",
-        "subtitle": "Informasi Kontak & Media Sosial",
+        "title": "Get in Touch",
+        "subtitle": "Direct Contact & Socials",
         "nav_label": "Contact",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 7,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       }
     ],
-    "lastUpdated": "2026-12-14T17:57:01.303Z",
+    "lastUpdated": "2026-12-14T18:02:32.452Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -1888,35 +1871,35 @@
       },
       "contact_info": {
         "email": "astaabrar@gmail.com",
-        "location": "Indonesia",
-        "cta_heading": "Hubungi Saya Langsung",
-        "cta_subtext": "Ingin bertanya seputar proyek, mendiskusikan peluang kerja sama, atau sekadar bertukar pengalaman? Anda bisa langsung menghubungi saya lewat kontak di bawah.",
-        "footer_text": "© 2026 Abrar Astafaraiz. All rights reserved. Crafted with Next.js & Supabase."
+        "location": "Lhokseumawe, Indonesia",
+        "cta_heading": "Let's Build Something Meaningful.",
+        "cta_subtext": "Open to software engineering collaborations, web development projects, technical discussions, or connecting with fellow builders.",
+        "footer_text": "© 2026 Abrar Astafaraiz. All rights reserved."
       },
       "about_highlights": [
         {
           "id": "ah-1",
           "icon_name": "GraduationCap",
-          "title": "Pendidikan Akademik",
-          "description": "Mahasiswa Teknik Informatika dengan pemahaman teori komputasi, algoritma, dan rekayasa perangkat lunak."
+          "title": "Academic Foundation",
+          "description": "Informatics Engineering student grounded in algorithms, computer networks, and structured software engineering."
         },
         {
           "id": "ah-2",
           "icon_name": "Terminal",
-          "title": "Software & Web Engineering",
-          "description": "Berpengalaman membangun aplikasi full-stack modern dengan TypeScript, React, Next.js, dan RESTful API."
+          "title": "Full-Stack Engineering",
+          "description": "Shipping end-to-end web and cross-platform apps with Next.js, React, TypeScript, Flutter, and real-time backends."
         },
         {
           "id": "ah-3",
           "icon_name": "Database",
-          "title": "Manajemen Data & Keamanan",
-          "description": "Perancangan skema relasional, optimasi query PostgreSQL/MySQL, serta integrasi Supabase Auth & RLS."
+          "title": "Data & Security",
+          "description": "Designing normalized PostgreSQL schemas, Row Level Security policies, Supabase Auth, and resilient API workflows."
         },
         {
           "id": "ah-4",
           "icon_name": "Sparkles",
-          "title": "Desain & Pengalaman Pengguna",
-          "description": "Mengutamakan kejelasan hierarki visual, aksesibilitas, responsivitas, dan interaksi yang halus."
+          "title": "Interactive Craft",
+          "description": "Focused on crisp visual hierarchy, tactile motion, accessibility, and fast performance across desktop and mobile."
         }
       ]
     }
@@ -1925,17 +1908,17 @@
     "profile": {
       "id": "a0000000-0000-0000-0000-000000000001",
       "display_name": "Abrar Astafaraiz",
-      "headline": "Full-Stack Developer | Web & Software Development",
-      "short_bio": "Mahasiswa Teknik Informatika dengan dedikasi tinggi dalam rekayasa perangkat lunak, pengembangan web modern, dan arsitektur database.",
-      "about_content": "Halo! Saya Abrar Astafaraiz, mahasiswa Teknik Informatika dengan dedikasi tinggi dalam software engineering dan modern web development.",
+      "headline": "Full-Stack Developer · Web & Software Engineering",
+      "short_bio": "Informatics Engineering student focused on building fast, scalable web applications, clean database architectures, and thoughtful interactive digital experiences.",
+      "about_content": "Hi! I'm Abrar Astafaraiz, an Informatics Engineering student passionate about software engineering and modern full-stack web development. I design and build reliable, well-structured applications—from relational schemas and APIs to sharp, accessible user interfaces.",
       "profile_image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/profile/1792460002927-avatar.jpeg",
       "hero_image_path": "/images/hero-visual.webp",
       "tagline": "Building Digital Experiences Through Code.",
-      "primary_cta_label": "Lihat Proyek",
+      "primary_cta_label": "Explore Projects",
       "primary_cta_target": "#projects",
-      "secondary_cta_label": "Hubungi Saya",
+      "secondary_cta_label": "Get in Touch",
       "secondary_cta_target": "#contact",
-      "updated_at": "2026-10-20T05:56:00.540Z"
+      "updated_at": "2026-12-14T18:02:32.452Z"
     },
     "skills": [
       {
@@ -3108,8 +3091,8 @@
         "id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41",
         "title": "GenBI Komisariat PNL — Official Web Portal & Organization CMS",
         "slug": "genbi-komisariat-pnl",
-        "short_description": "Full-stack web portal and custom CMS built for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe with RBAC, dynamic form builder, anti-duplicate e-voting, and real-time QR attendance.",
-        "full_description": "Full-stack web portal and custom CMS built for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe.\n\nFeatures a responsive public site, role-based admin dashboard (RBAC) with Tiptap editor, dynamic form builder with response analytics, anonymous anti-duplicate e-voting, and real-time QR attendance tracking with cross-session matrix reports and formatted .xlsx exports.\n\nDirancang untuk memusatkan publikasi resmi, struktur kepengurusan, literasi ekonomi digital, serta operasional organisasi GenBI Komisariat PNL secara transparan dan terintegrasi.",
+        "short_description": "Full-stack web portal and custom CMS for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe with RBAC, dynamic form builder, anti-duplicate e-voting, and real-time QR attendance.",
+        "full_description": "Full-stack web portal and custom CMS built for the Bank Indonesia Scholarship community (GenBI) at Politeknik Negeri Lhokseumawe.\n\nFeatures a responsive public site, role-based admin dashboard (RBAC) with Tiptap editor, dynamic form builder with response analytics, anonymous anti-duplicate e-voting, and real-time QR attendance tracking with cross-session matrix reports and formatted .xlsx exports.\n\nCentralizes official announcements, organizational hierarchy, digital literacy publications, and operational workflows into one unified, transparent platform.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
@@ -3129,7 +3112,7 @@
         "sort_order": 1,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:02:32.452Z",
         "published_at": "2026-12-14T17:38:23.531Z",
         "images": [
           {
@@ -3137,7 +3120,7 @@
             "project_id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41",
             "storage_path": "/images/projects/genbi-pnl-cover.jpg",
             "alt_text": "GenBI Komisariat PNL — Halaman Utama & Maskot Resmi GIBI",
-            "caption": "Halaman utama portal resmi GenBI Komisariat PNL beserta maskot interaktif GIBI.",
+            "caption": "Official GenBI Komisariat PNL landing page featuring the interactive GIBI mascot.",
             "sort_order": 1,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3146,7 +3129,7 @@
             "project_id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41",
             "storage_path": "/images/projects/genbi-pnl-struktur.jpg",
             "alt_text": "GenBI Komisariat PNL — Struktur Organisasi Keseluruhan",
-            "caption": "Bagan interaktif struktur organisasi: Pembina KPwBI & PNL, BPH Inti, dan 5 divisi strategis.",
+            "caption": "Interactive organizational structure covering official advisors, Executive Board (BPH), and 5 divisions.",
             "sort_order": 2,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3155,7 +3138,7 @@
             "project_id": "cfcbb453-b3e0-49d9-b18f-f30ce3f9ff41",
             "storage_path": "/images/projects/genbi-pnl-footer.jpg",
             "alt_text": "GenBI Komisariat PNL — Institusi Pembina & Kontak Resmi",
-            "caption": "Bagian institusi pembina (Politeknik Negeri Lhokseumawe & KPwBI Lhokseumawe) dan layanan kontak resmi.",
+            "caption": "Institutional partners section (Politeknik Negeri Lhokseumawe & KPwBI Lhokseumawe) and contact directory.",
             "sort_order": 3,
             "created_at": "2026-12-14T17:38:23.531Z"
           }
@@ -3166,7 +3149,7 @@
         "title": "DESA KABUT — Real-Time Multiplayer & Pass-and-Play Social Deduction Game",
         "slug": "desa-kabut",
         "short_description": "Web-based Indonesian Werewolf social deduction game built with React, TypeScript, and Convex supporting synchronized room-code online multiplayer and single-device play across 20 playable roles.",
-        "full_description": "Web-based Indonesian Werewolf social deduction game built with React, TypeScript, and Convex that supports both synchronized room-code online multiplayer and single-device play across 20 playable roles.\n\nFeatures a deterministic game and role-scoring engine, zero-leakage server-sanitized room views with private pack chat, an anti-metagaming synchronized night timeline with custom character avatars and 3D cause-specific death cinematics, plus a dual-voice Indonesian studio narrator paired with a procedural Web Audio API sound synthesizer.\n\nMenghadirkan pengalaman bermain Werewolf khas Indonesia yang imersif baik untuk nongkrong satu perangkat (5–25 pemain) maupun sesi online lintas perangkat secara real-time.",
+        "full_description": "Web-based Indonesian Werewolf social deduction game built with React, TypeScript, and Convex that supports both synchronized room-code online multiplayer and single-device play across 20 playable roles.\n\nFeatures a deterministic game and role-scoring engine, zero-leakage server-sanitized room views with private pack chat, an anti-metagaming synchronized night timeline with custom character avatars and 3D cause-specific death cinematics, plus a dual-voice Indonesian studio narrator paired with a procedural Web Audio API sound synthesizer.\n\nDelivers an immersive social deduction experience whether played offline on a single device (5–25 players) or online across devices in real time.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
@@ -3187,7 +3170,7 @@
         "sort_order": 2,
         "publication_status": "published",
         "created_at": "2026-12-14T17:38:23.531Z",
-        "updated_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:02:32.452Z",
         "published_at": "2026-12-14T17:38:23.531Z",
         "images": [
           {
@@ -3195,7 +3178,7 @@
             "project_id": "9bcc72a5-9edb-4286-9526-25243fb31da3",
             "storage_path": "/images/projects/desa-kabut-cover.jpg",
             "alt_text": "Desa Kabut — Layar Utama Mode Satu Device & Mode Online Convex",
-            "caption": "Layar utama Desa Kabut dengan pilihan Main Satu Device (5–25 pemain), Mode Online Convex, dan Panduan 20 Peran.",
+            "caption": "Desa Kabut home screen with Single-Device mode (5–25 players), Convex Online Mode, and 20-Role Guide.",
             "sort_order": 1,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3204,7 +3187,7 @@
             "project_id": "9bcc72a5-9edb-4286-9526-25243fb31da3",
             "storage_path": "/images/projects/desa-kabut-guide.jpg",
             "alt_text": "Desa Kabut — Mengenal & Cara Main dengan Voice Tutor",
-            "caption": "Panduan interaktif konsep permainan, 3 kubu (Tim Warga, Werewolf, Netral), dan Voice Tutor narator Bahasa Indonesia.",
+            "caption": "Interactive game handbook covering factions (Villagers, Werewolves, Neutrals) and Voice Tutor.",
             "sort_order": 2,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3213,7 +3196,7 @@
             "project_id": "9bcc72a5-9edb-4286-9526-25243fb31da3",
             "storage_path": "/images/projects/desa-kabut-roles.jpg",
             "alt_text": "Desa Kabut — Katalog Lengkap Panduan 20 Peran",
-            "caption": "Katalog 20 peran lengkap dengan pencarian, filter kubu, syarat menang, dan sistem skor peran.",
+            "caption": "Complete 20-role catalog with search, faction filters, win conditions, and role scoring.",
             "sort_order": 3,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3222,7 +3205,7 @@
             "project_id": "9bcc72a5-9edb-4286-9526-25243fb31da3",
             "storage_path": "/images/projects/desa-kabut-morning.jpg",
             "alt_text": "Desa Kabut — Fase Pagi & Kabar Duka",
-            "caption": "Fase Pagi menampilkan narasi kejadian malam, status warga hidup/gugur, dan pemutar suara otomatis.",
+            "caption": "Morning phase screen displaying overnight events, player status, and automatic voice narration.",
             "sort_order": 4,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3231,7 +3214,7 @@
             "project_id": "9bcc72a5-9edb-4286-9526-25243fb31da3",
             "storage_path": "/images/projects/desa-kabut-victory.jpg",
             "alt_text": "Desa Kabut — Layar Akhir & Pembukaan Semua Peran",
-            "caption": "Layar akhir permainan dengan rekap pemenang, poin tiap peran, dan pembukaan identitas seluruh pemain.",
+            "caption": "End-of-game reveal screen showcasing winners, role scores, and full identity breakdown.",
             "sort_order": 5,
             "created_at": "2026-12-14T17:38:23.531Z"
           }
@@ -3242,7 +3225,7 @@
         "title": "BICHAMP — Interactive Math & Binary Battle Arena",
         "slug": "bichamp-tournament-platform",
         "short_description": "Cross-platform educational game built with Flutter transforming math arithmetic and binary conversion into a competitive 40-vault territory-capture arena for up to 4 teams.",
-        "full_description": "Cross-platform educational game built with Flutter that transforms math arithmetic and binary conversion into a competitive territory-capture arena for up to 4 teams.\n\nFeatures a custom recursive-descent math-to-binary parser, role-based admin dashboard with session codes, a 40-vault live battle grid with tiebreaker ranking, a lightweight Web Audio API synthesizer, and bulk .xlsx question imports with match report exports.\n\nMenggabungkan ketangkasan berhitung aritmetika dan konversi bilangan biner ke dalam format kompetisi beregu real-time yang seru dan edukatif.",
+        "full_description": "Cross-platform educational game built with Flutter that transforms math arithmetic and binary conversion into a competitive territory-capture arena for up to 4 teams.\n\nFeatures a custom recursive-descent math-to-binary parser, role-based admin dashboard with session codes, a 40-vault live battle grid with tiebreaker ranking, a lightweight Web Audio API synthesizer, and bulk .xlsx question imports with match report exports.\n\nTurns arithmetic speed and binary conversion mastery into a fast-paced, team-based competitive arena.",
         "year": "2025",
         "category": "Software Development",
         "technologies": [
@@ -3261,7 +3244,7 @@
         "sort_order": 3,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-14T17:38:23.531Z",
+        "updated_at": "2026-12-14T18:02:32.452Z",
         "published_at": "2026-12-14T17:38:23.531Z",
         "images": [
           {
@@ -3269,7 +3252,7 @@
             "project_id": "87168c39-3698-421f-96c4-3a6cb01b3f72",
             "storage_path": "/images/projects/bichamp-vault-modal.png",
             "alt_text": "BICHAMP — Modal Tantangan Vault Matematika ke Biner",
-            "caption": "Modal tantangan Vault dengan ekspresi matematika real-time, pemilih tim penjawab, dan keypad input biner.",
+            "caption": "Vault 09 challenge modal featuring live math expression parsing and binary input keypad.",
             "sort_order": 1,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3278,7 +3261,7 @@
             "project_id": "87168c39-3698-421f-96c4-3a6cb01b3f72",
             "storage_path": "/images/projects/bichamp-battle-grid.png",
             "alt_text": "BICHAMP — 40-Vault Live Territory-Capture Battle Grid",
-            "caption": "Papan arena 40-vault live untuk 4 tim lengkap dengan timer pertandingan dan papan skor langsung.",
+            "caption": "Live 40-vault territory-capture arena grid with 4-team scoreboard and countdown timer.",
             "sort_order": 2,
             "created_at": "2026-12-14T17:38:23.531Z"
           },
@@ -3287,7 +3270,7 @@
             "project_id": "87168c39-3698-421f-96c4-3a6cb01b3f72",
             "storage_path": "/images/projects/bichamp-podium.png",
             "alt_text": "BICHAMP — Final Result Podium & Statistik Pertandingan",
-            "caption": "Layar hasil akhir dengan podium juara 1–3, tiebreaker ranking, dan statistik pertandingan.",
+            "caption": "Final podium screen with 1st–3rd rankings, tiebreaker calculation, and match statistics.",
             "sort_order": 3,
             "created_at": "2026-12-14T17:38:23.531Z"
           }
@@ -3297,8 +3280,8 @@
         "id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
         "title": "Personal Portfolio & Content Management System",
         "slug": "personal-portfolio-cms",
-        "short_description": "Website portofolio dinamis dengan dashboard CMS terpadu berbasis Next.js App Router dan Supabase.",
-        "full_description": "Platform portofolio digital komprehensif yang dirancang untuk menampilkan profil, keterampilan, pengalaman, dan proyek secara elegan dengan visual Aurora Violet. Dilengkapi dengan dashboard admin Lavender Studio untuk mengelola seluruh konten secara dinamis tanpa perlu redeploy kode. Sistem mendukung workflow draft, preview privat, publikasi berversi, optimasi gambar, dan Row Level Security.",
+        "short_description": "Full-stack personal portfolio paired with a custom CMS supporting draft/preview/publish workflows, independent public & admin themes, and Supabase PostgreSQL + Storage sync.",
+        "full_description": "Designed to eliminate manual code edits whenever portfolio content grows—combining a high-craft public showcase with a private multi-module CMS.\n\nBuilt with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Supabase (PostgreSQL, Auth, Storage, and Row Level Security) featuring draft/preview/publish versioning, activity audit logs, and resilient fallback storage.\n\nEnables instant content updates across projects, skills, certificates, experiences, and SEO metadata directly from the browser.",
         "year": "2026",
         "category": "Web Development",
         "technologies": [
@@ -3316,15 +3299,16 @@
         "sort_order": 4,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "5331ca5b-e0a1-4114-a84f-c3aa21533a8c",
-        "title": "Sistem Kasir Restoran Berbasis Web",
+        "title": "Web-Based Restaurant POS & Cashier System",
         "slug": "sistem-kasir-restoran",
-        "short_description": "Aplikasi Point of Sale (POS) restoran dengan pencatatan transaksi real-time, manajemen meja, dan laporan keuangan.",
-        "full_description": "Sistem Point of Sale web modern yang mengotomatisasi proses pemesanan menu, pembagian nomor meja, kalkulasi pajak, diskon, cetak struk transaksi, dan pembuatan rekap laporan penjualan harian dan bulanan secara akurat.",
+        "short_description": "Full-stack point-of-sale web platform for restaurant order management, kitchen tracking, digital receipts, and automated daily revenue reporting.",
+        "full_description": "Built to streamline restaurant front-of-house ordering, table billing, and daily financial reconciliation in a single responsive interface.\n\nImplemented fast menu cart management, order status workflows, automated tax/discount calculation, receipt generation, and structured sales reporting backed by relational database tables.\n\nReduces manual calculation errors and speeds up checkout workflows during peak dining hours.",
         "year": "2025",
         "category": "Web Development",
         "technologies": [
@@ -3342,15 +3326,16 @@
         "sort_order": 5,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "92525b50-3f3d-44e2-8cb9-ce4bcd7a2d99",
-        "title": "ASTRACK",
+        "title": "ASTRACK — Digital Asset Tracking & Inventory System",
         "slug": "astrack-asset-tracking",
-        "short_description": "Sistem manajemen pelacakan aset dan inventaris perangkat laboratorium berbasis web.",
-        "full_description": "ASTRACK memfasilitasi pencatatan inventaris perangkat keras, pelacakan histori peminjaman, monitoring status kondisi perangkat, serta penjadwalan pemeliharaan berkala guna mencegah kehilangan aset laboratorium.",
+        "short_description": "Software system for tracking physical assets, maintenance logs, borrowing workflows, and real-time inventory visibility across organizational units.",
+        "full_description": "Created to replace scattered spreadsheets with a centralized, auditable asset and equipment tracking platform.\n\nProvides item lifecycle tagging, check-in/check-out records, condition monitoring, and structured inventory summaries with role-aware access controls.\n\nImproves accountability and accelerates asset audits across teams and laboratories.",
         "year": "2025",
         "category": "Software Development",
         "technologies": [
@@ -3368,15 +3353,16 @@
         "sort_order": 6,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "376a6a04-9897-4e26-a1b7-7a505fa3754e",
-        "title": "MOTOCARE",
+        "title": "MOTOCARE — Motorcycle Service & Maintenance Booking Platform",
         "slug": "motocare-service-booking",
-        "short_description": "Aplikasi web manajemen servis dan pemeliharaan kendaraan bermotor dengan sistem booking jadwal.",
-        "full_description": "MOTOCARE memudahkan pemilik kendaraan dalam mereservasi jadwal servis bengkel, memantau estimasi biaya perbaikan dan sparepart, serta menerima notifikasi pengingat servis rutin berkala.",
+        "short_description": "Web application for scheduling motorcycle maintenance, managing service queues, and tracking workshop repair history online.",
+        "full_description": "Developed to help riders book workshop maintenance slots without waiting in manual queues while giving service technicians a structured job list.\n\nIncludes online booking scheduling, service package selection, customer vehicle history, and workshop status tracking powered by React, PHP, and MySQL.\n\nDelivers a smoother customer experience and clearer workshop queue visibility.",
         "year": "2024",
         "category": "Web Development",
         "technologies": [
@@ -3394,15 +3380,16 @@
         "sort_order": 7,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "3fbf1073-613f-40c7-89e1-4f582ae1b54e",
-        "title": "Sistem Absensi Digital Expo Wisuda Jurusan TIK",
+        "title": "TIK Graduation Expo Digital Attendance System",
         "slug": "absensi-expo-wisuda-tik",
-        "short_description": "Sistem presensi cepat menggunakan QR Code dan verifikasi digital untuk pengunjung Expo Wisuda.",
-        "full_description": "Sistem presensi digital yang dirancang untuk menangani lonjakan ribuan pengunjung acara Expo Wisuda TIK secara cepat. Menggunakan pemindaian barcode/QR Code terenkripsi untuk meminimalkan antrean dan menyediakan rekapitulasi data demografi pengunjung secara instan.",
+        "short_description": "Fast QR-code check-in and digital verification web platform built for the Information & Computer Technology Department Graduation Expo.",
+        "full_description": "Built to handle high-volume visitor check-ins smoothly during the ICT Department Graduation Expo.\n\nLeverages instant QR code scanning, duplicate check-in prevention, and real-time attendance dashboards powered by JavaScript, HTML5, and Node.js.\n\nEliminated paper sign-in bottlenecks and provided instant attendance summaries for event organizers.",
         "year": "2024",
         "category": "Web Development",
         "technologies": [
@@ -3420,15 +3407,16 @@
         "sort_order": 8,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       },
       {
         "id": "15b7f8e0-0f20-4330-a408-e6299a18b171",
-        "title": "Sistem Absensi dan Monitoring Aktivitas Santri",
+        "title": "Student Attendance & Activity Monitoring Platform",
         "slug": "absensi-monitoring-santri",
-        "short_description": "Platform pencatatan kehadiran, kedisiplinan, dan laporan perkembangan santri berbasis web.",
-        "full_description": "Aplikasi pemantauan santri yang mengintegrasikan pencatatan kehadiran salat berjamaah, kegiatan halaqah tahfiz, serta catatan kepribadian dan perizinan pulang. Informasi dapat diakses pengurus dan wali santri secara transparan.",
+        "short_description": "Web-based platform for recording daily attendance, discipline milestones, and structured student development reports.",
+        "full_description": "Designed to modernize daily student attendance recording and activity monitoring for educational supervisors and administrators.\n\nBuilt with PHP, Laravel, and MySQL featuring structured attendance logs, behavioral notes, and exportable progress summaries.\n\nMakes student progress tracking faster, more transparent, and easier to review periodically.",
         "year": "2024",
         "category": "Web Development",
         "technologies": [
@@ -3446,220 +3434,198 @@
         "sort_order": 9,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-10-19T04:55:16.999+00:00",
-        "published_at": null
+        "updated_at": "2026-12-14T18:02:32.452Z",
+        "published_at": null,
+        "images": []
       }
     ],
     "achievements": [
       {
         "id": "6b3fd4ec-3eca-4b8d-91a9-632a6abe84ee",
-        "title": "Juara 1 Software Development Competition",
-        "organizer": "Himpunan Mahasiswa Teknik Informatika",
+        "title": "1st Place — Software Development Competition",
+        "organizer": "Informatics Engineering Student Association",
         "achievement_date": "2025",
-        "description": "Meraih peringkat pertama dalam kompetisi perancangan dan implementasi solusi perangkat lunak inovatif tingkat mahasiswa.",
+        "description": "Awarded 1st Place for designing and building an end-to-end software solution recognized for technical architecture, usability, and real-world impact.",
         "image_path": "/images/achievements/cert-competition.webp",
-        "verification_url": "https://certificate.verification.url/sample1",
+        "verification_url": null,
         "category": "Award",
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "22fe8392-b631-41cb-a83e-fd245a2c95ce",
-        "title": "Juara 1 Software Development Competition",
-        "organizer": "Himpunan Mahasiswa Teknik Informatika",
+        "title": "Certified Web Developer: Modern Frontend & Backend",
+        "organizer": "Dicoding Academy Indonesia",
         "achievement_date": "2025",
-        "description": "Meraih peringkat pertama dalam kompetisi perancangan dan implementasi solusi perangkat lunak inovatif tingkat mahasiswa.",
-        "image_path": "/images/achievements/cert-competition.webp",
-        "verification_url": "https://certificate.verification.url/sample1",
-        "category": "Award",
-        "sort_order": 1,
+        "description": "Completed intensive web engineering certification covering modern frontend architecture, RESTful backend APIs, clean code practices, and deployment.",
+        "image_path": "/images/achievements/cert-dicoding.webp",
+        "verification_url": null,
+        "category": "Certification",
+        "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "afc336bd-cee8-4a76-ace3-af5ddfd23d36",
-        "title": "Certified Web Developer: Modern Frontend & Backend",
-        "organizer": "Dicoding Academy Indonesia",
-        "achievement_date": "2025",
-        "description": "Sertifikasi kompetensi pengembangan aplikasi web berskala enterprise menggunakan JavaScript, Next.js, dan RESTful architecture.",
-        "image_path": "/images/achievements/cert-dicoding.webp",
-        "verification_url": "https://www.dicoding.com/certificates/sample",
-        "category": "Certification",
-        "sort_order": 2,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
-      },
-      {
-        "id": "602b2055-b250-43c7-9f7e-50bbf6bdc197",
-        "title": "Certified Web Developer: Modern Frontend & Backend",
-        "organizer": "Dicoding Academy Indonesia",
-        "achievement_date": "2025",
-        "description": "Sertifikasi kompetensi pengembangan aplikasi web berskala enterprise menggunakan JavaScript, Next.js, dan RESTful architecture.",
-        "image_path": "/images/achievements/cert-dicoding.webp",
-        "verification_url": "https://www.dicoding.com/certificates/sample",
-        "category": "Certification",
-        "sort_order": 2,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
-      },
-      {
-        "id": "5bc6d963-ed2a-4b7e-adc8-b9a95d5d9422",
         "title": "Database Engineering & Cloud Foundations",
         "organizer": "Cisco Networking Academy",
         "achievement_date": "2024",
-        "description": "Kompetensi perancangan skema relasional, optimasi query SQL, serta konfigurasi keamanan data dan basis komputasi awan.",
+        "description": "Earned foundational credentials in relational database modeling, SQL query optimization, networking essentials, and cloud infrastructure concepts.",
         "image_path": "/images/achievements/cert-cisco.webp",
-        "verification_url": "https://cisco.credential.net/sample",
+        "verification_url": null,
         "category": "Certification",
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
-      },
-      {
-        "id": "7f6c953e-0ba0-4e7e-ba3c-9d3ead1e2830",
-        "title": "Database Engineering & Cloud Foundations",
-        "organizer": "Cisco Networking Academy",
-        "achievement_date": "2024",
-        "description": "Kompetensi perancangan skema relasional, optimasi query SQL, serta konfigurasi keamanan data dan basis komputasi awan.",
-        "image_path": "/images/achievements/cert-cisco.webp",
-        "verification_url": "https://cisco.credential.net/sample",
-        "category": "Certification",
-        "sort_order": 3,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:17.611611+00:00",
-        "updated_at": "2026-10-19T04:55:17.487+00:00"
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       }
     ],
     "experiences": [
       {
         "id": "32153a3a-6a30-4fbc-bb75-6944e4b56411",
-        "position": "Sekretaris Departemen Komunikasi dan Informasi (KOMINFO)",
-        "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
-        "start_date": "Januari 2026",
+        "position": "General Secretary",
+        "organization": "Generasi Baru Indonesia (GenBI) Komisariat PNL",
+        "start_date": "May 2026",
         "end_date": null,
         "is_current": true,
-        "description": "Mengkoordinasikan perencanaan konten, jadwal publikasi, dan pembagian tugas tim media sosial. Mendukung pengelolaan informasi, dokumentasi kegiatan, serta konsistensi branding HIMATIK di berbagai platform digital.",
+        "description": "Lead executive administration, official correspondence, cross-division coordination, and digital organizational governance for the Bank Indonesia Scholarship community at Politeknik Negeri Lhokseumawe.",
         "responsibilities": [
-          "Mengkoordinasikan perencanaan konten dan jadwal publikasi tim media sosial",
-          "Mendukung pengelolaan informasi dan konsistensi branding HIMATIK di platform digital"
+          "Manage official organizational records, meeting minutes, and formal correspondence with KPw Bank Indonesia Lhokseumawe and campus leadership.",
+          "Coordinate workflow, timelines, and program reporting across all five strategic divisions.",
+          "Architected and maintain the official GenBI Komisariat PNL web portal, RBAC CMS, e-voting, and QR attendance system."
         ],
-        "logo_path": null,
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.988+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "71967dc1-e0c9-49ca-9edf-2c7adc2ee0d7",
-        "position": "Anggota Departemen Komunikasi dan Informasi (KOMINFO)",
+        "position": "Secretary of Communication & Information Department (KOMINFO)",
         "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
-        "start_date": "Juni 2025",
-        "end_date": "Januari 2026",
-        "is_current": false,
-        "description": "Mengkoordinasikan perencanaan konten, jadwal publikasi, dan pembagian tugas tim media sosial. Mendukung pengelolaan informasi, dokumentasi kegiatan, serta konsistensi branding HIMATIK di berbagai platform digital.",
+        "start_date": "January 2026",
+        "end_date": null,
+        "is_current": true,
+        "description": "Oversee departmental documentation, editorial schedules, and digital communication workflows within HIMATIK PNL to keep student announcements and public branding structured and consistent.",
         "responsibilities": [
-          "Mengkoordinasikan perencanaan konten dan jadwal publikasi tim media sosial",
-          "Mendukung pengelolaan informasi dan konsistensi branding HIMATIK di platform digital"
+          "Coordinate publication calendars, creative briefs, and official correspondence for the KOMINFO department.",
+          "Document departmental meetings, program evaluations, and creative asset archives.",
+          "Support digital campaigns, event coverage, and student community information channels."
         ],
-        "logo_path": null,
-        "sort_order": 1,
+        "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.988+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "85f3bf84-e429-49c7-81c9-1af065ccd648",
-        "position": "Sekretaris Divisi Education",
+        "position": "Secretary of Education Division",
         "organization": "Komunitas Mahasiswa IT (KOMIT)",
-        "start_date": "Desember 2025",
+        "start_date": "December 2025",
         "end_date": null,
         "is_current": true,
-        "description": "Berkontribusi dalam pelaksanaan kegiatan pengajaran dan edukasi di bidang informatika.\nMembantu menyiapkan materi pembelajaran serta mengoordinasikan kebutuhan kegiatan pengajaran.\nMengelola administrasi, dokumentasi, dan pencatatan kegiatan Divisi Education.",
-        "responsibilities": [],
-        "logo_path": null,
-        "sort_order": 1,
+        "description": "Coordinate administrative planning, workshop schedules, and learning material documentation for KOMIT’s technical education programs and student peer-learning sessions.",
+        "responsibilities": [
+          "Plan and document technical study sessions, coding workshops, and curriculum roadmaps.",
+          "Track participant attendance, feedback reports, and mentor coordination.",
+          "Maintain structured internal guides and learning archives for community members."
+        ],
+        "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.988+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "c84dbf09-a26c-4467-ba04-1e5f80959aba",
-        "position": "Anggota Divisi Education",
-        "organization": "Komunitas Mahasiswa IT (KOMIT)",
-        "start_date": "Mei 2025",
-        "end_date": "Desember 2025",
-        "is_current": false,
-        "description": "q",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
-        "sort_order": 4,
-        "is_visible": true,
-        "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
-      },
-      {
-        "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
         "position": "Member Internship of Regeneration Division",
         "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
         "start_date": "September 2026",
-        "end_date": "Oktober 2026",
+        "end_date": "October 2026",
         "is_current": false,
-        "description": "q",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
+        "description": "Completed an internship in the Regeneration Division focusing on new member onboarding, talent engagement, and structured regeneration activities within the campus English club.",
+        "responsibilities": [
+          "Assisted in designing and facilitating orientation sessions for prospective club members.",
+          "Supported member engagement tracking and mentoring activities during the regeneration period.",
+          "Collaborated with division officers to prepare event rundowns and post-event evaluations."
+        ],
+        "sort_order": 4,
+        "is_visible": true,
+        "publication_status": "published",
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
+      },
+      {
+        "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
+        "position": "Member Internship of Infocom Division",
+        "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
+        "start_date": "July 2026",
+        "end_date": "August 2026",
+        "is_current": false,
+        "description": "Contributed to the Information & Communication (Infocom) Division internship, supporting visual storytelling, digital announcements, and event documentation for IECLOP.",
+        "responsibilities": [
+          "Produced promotional graphics and social media updates for club programs and English practice sessions.",
+          "Captured and organized photo/video documentation for internal and public events.",
+          "Assisted in maintaining consistent visual branding across digital communication channels."
+        ],
         "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "29cfb7c2-cc8c-4bd7-8143-dbe403f37f4f",
-        "position": "Member Internship of Infocom Division",
-        "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
-        "start_date": "Juli 2026",
-        "end_date": "Agustus 2026",
+        "position": "Member of Communication & Information Department (KOMINFO)",
+        "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
+        "start_date": "June 2025",
+        "end_date": "January 2026",
         "is_current": false,
-        "description": "q",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
+        "description": "Active staff member in the KOMINFO department contributing to campus digital media, event documentation, and public information distribution for the Informatics & Computer student association.",
+        "responsibilities": [
+          "Designed event posters, informational feeds, and visual announcements for student activities.",
+          "Handled live documentation and publication coverage for departmental seminars and ceremonies.",
+          "Collaborated across divisions to ensure timely and accurate information delivery."
+        ],
         "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "044a91d3-f57f-4e6f-a579-6369199de88f",
-        "position": "Sekretaris Umum",
-        "organization": "Generasi Baru Indonesia (GenBI) Komisariat PNL",
-        "start_date": "Mei 2026",
-        "end_date": null,
-        "is_current": true,
-        "description": "Mengelola administrasi organisasi, termasuk surat-menyurat, pendataan anggota, dan dokumentasi kegiatan.\nMembantu koordinasi antarbidang serta memastikan penyampaian informasi organisasi berjalan dengan baik.\nMendukung penyusunan agenda, pencatatan hasil rapat, dan pemantauan pelaksanaan program kerja.",
-        "responsibilities": [],
-        "logo_path": "/images/experience/hmti-logo.webp",
+        "position": "Member of Education Division",
+        "organization": "Komunitas Mahasiswa IT (KOMIT)",
+        "start_date": "May 2025",
+        "end_date": "December 2025",
+        "is_current": false,
+        "description": "Contributed to KOMIT’s Education Division by helping organize student tech sharing sessions, programming practice groups, and collaborative software development discussions.",
+        "responsibilities": [
+          "Supported preparation of hands-on coding exercises and workshop technical setups.",
+          "Assisted fellow students during web development and programming fundamentals clinics.",
+          "Helped curate technical references and project-based learning resources for the community."
+        ],
         "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-10-19T04:55:18.53448+00:00",
-        "updated_at": "2026-10-19T04:55:17.989+00:00"
+        "logo_path": null,
+        "created_at": "2026-12-14T18:02:32.452Z",
+        "updated_at": "2026-12-14T18:02:32.452Z"
       }
     ],
     "socialLinks": [
@@ -3712,82 +3678,82 @@
       {
         "id": "b75d19b5-5bdc-4383-a4ec-3c7bbeb434c5",
         "section_key": "hero",
-        "title": "Beranda",
-        "subtitle": "Pengantar Singkat",
+        "title": "Home",
+        "subtitle": "Introduction",
         "nav_label": "Home",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 1,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "2747baf6-38ad-4a91-8b84-1f8c65a85c75",
         "section_key": "about",
-        "title": "Tentang Saya",
-        "subtitle": "Latar Belakang & Profil Singkat",
+        "title": "About Me",
+        "subtitle": "Background & Profile",
         "nav_label": "About",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 2,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "57167d25-d600-4754-92bc-c7d44f74dbe7",
         "section_key": "skills",
-        "title": "Keahlian & Teknologi",
-        "subtitle": "Teknologi & Tools yang Dikuasai",
+        "title": "Skills & Tech Stack",
+        "subtitle": "Technologies & Tools",
         "nav_label": "Skills",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 3,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "27ac89f4-aa6b-4317-bf1a-0a174a2f0b40",
         "section_key": "projects",
-        "title": "Proyek Pilihan",
-        "subtitle": "Karya & Proyek Terpilih",
+        "title": "Selected Projects",
+        "subtitle": "Case Studies & Builds",
         "nav_label": "Projects",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 4,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "7fd79506-ab10-43a4-b476-40be31b3fb3d",
         "section_key": "achievements",
-        "title": "Sertifikat & Pencapaian",
-        "subtitle": "Sertifikasi & Lisensi",
-        "nav_label": "Achievements",
+        "title": "Certificates & Awards",
+        "subtitle": "Credentials & Honors",
+        "nav_label": "Certificates",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 5,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "5644de26-003f-4352-b10c-f1487c4fa630",
         "section_key": "experience",
-        "title": "Pengalaman & Organisasi",
-        "subtitle": "Riwayat Kerja & Organisasi",
+        "title": "Experience & Leadership",
+        "subtitle": "Organizations & Roles",
         "nav_label": "Experience",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 6,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       },
       {
         "id": "f1ebe8cc-28a9-4006-b98d-9fcb32848609",
         "section_key": "contact",
-        "title": "Hubungi Saya",
-        "subtitle": "Informasi Kontak & Media Sosial",
+        "title": "Get in Touch",
+        "subtitle": "Direct Contact & Socials",
         "nav_label": "Contact",
         "is_visible": true,
         "show_in_nav": true,
         "sort_order": 7,
-        "updated_at": "2026-10-19T04:55:14.035+00:00"
+        "updated_at": "2026-12-14T18:02:32.452Z"
       }
     ],
-    "lastUpdated": "2026-12-14T17:57:01.303Z",
+    "lastUpdated": "2026-12-14T18:02:32.452Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -3810,35 +3776,35 @@
       },
       "contact_info": {
         "email": "astaabrar@gmail.com",
-        "location": "Indonesia",
-        "cta_heading": "Hubungi Saya Langsung",
-        "cta_subtext": "Ingin bertanya seputar proyek, mendiskusikan peluang kerja sama, atau sekadar bertukar pengalaman? Anda bisa langsung menghubungi saya lewat kontak di bawah.",
-        "footer_text": "© 2026 Abrar Astafaraiz. All rights reserved. Crafted with Next.js & Supabase."
+        "location": "Lhokseumawe, Indonesia",
+        "cta_heading": "Let's Build Something Meaningful.",
+        "cta_subtext": "Open to software engineering collaborations, web development projects, technical discussions, or connecting with fellow builders.",
+        "footer_text": "© 2026 Abrar Astafaraiz. All rights reserved."
       },
       "about_highlights": [
         {
           "id": "ah-1",
           "icon_name": "GraduationCap",
-          "title": "Pendidikan Akademik",
-          "description": "Mahasiswa Teknik Informatika dengan pemahaman teori komputasi, algoritma, dan rekayasa perangkat lunak."
+          "title": "Academic Foundation",
+          "description": "Informatics Engineering student grounded in algorithms, computer networks, and structured software engineering."
         },
         {
           "id": "ah-2",
           "icon_name": "Terminal",
-          "title": "Software & Web Engineering",
-          "description": "Berpengalaman membangun aplikasi full-stack modern dengan TypeScript, React, Next.js, dan RESTful API."
+          "title": "Full-Stack Engineering",
+          "description": "Shipping end-to-end web and cross-platform apps with Next.js, React, TypeScript, Flutter, and real-time backends."
         },
         {
           "id": "ah-3",
           "icon_name": "Database",
-          "title": "Manajemen Data & Keamanan",
-          "description": "Perancangan skema relasional, optimasi query PostgreSQL/MySQL, serta integrasi Supabase Auth & RLS."
+          "title": "Data & Security",
+          "description": "Designing normalized PostgreSQL schemas, Row Level Security policies, Supabase Auth, and resilient API workflows."
         },
         {
           "id": "ah-4",
           "icon_name": "Sparkles",
-          "title": "Desain & Pengalaman Pengguna",
-          "description": "Mengutamakan kejelasan hierarki visual, aksesibilitas, responsivitas, dan interaksi yang halus."
+          "title": "Interactive Craft",
+          "description": "Focused on crisp visual hierarchy, tactile motion, accessibility, and fast performance across desktop and mobile."
         }
       ]
     }

@@ -24,7 +24,7 @@ interface CommandPaletteProps {
 
 interface CommandItem {
   id: string;
-  group: 'Navigasi Seksi' | 'Studi Kasus Proyek' | 'Tema & Aksi';
+  group: 'Sections' | 'Project Case Studies' | 'Theme & Actions';
   label: string;
   meta?: string;
   keywords: string;
@@ -70,7 +70,7 @@ export function CommandPalette({
 
     const sectionCommands: CommandItem[] = visibleSections.map((sec) => ({
       id: `sec-${sec.section_key}`,
-      group: 'Navigasi Seksi',
+      group: 'Sections',
       label: sec.title || sec.nav_label,
       meta: `#${sec.section_key}`,
       keywords: `${sec.title} ${sec.nav_label} ${sec.subtitle} ${sec.section_key}`.toLowerCase(),
@@ -80,7 +80,7 @@ export function CommandPalette({
 
     const projectCommands: CommandItem[] = visibleProjects.map((proj) => ({
       id: `proj-${proj.id}`,
-      group: 'Studi Kasus Proyek',
+      group: 'Project Case Studies',
       label: proj.title,
       meta: `${proj.year} · ${proj.category}`,
       keywords: `${proj.title} ${proj.category} ${proj.year} ${proj.technologies.join(' ')} ${proj.slug}`.toLowerCase(),
@@ -94,13 +94,13 @@ export function CommandPalette({
     const actionCommands: CommandItem[] = [
       {
         id: 'action-theme',
-        group: 'Tema & Aksi',
+        group: 'Theme & Actions',
         label:
           publicTheme === 'dark'
-            ? 'Beralih ke Mode Terang (Warm Cream)'
-            : 'Beralih ke Mode Gelap (Obsidian Ink)',
+            ? 'Switch to Light Mode (Warm Cream)'
+            : 'Switch to Dark Mode (Obsidian Ink)',
         meta: 'Toggle Theme',
-        keywords: 'tema theme dark light mode gelap terang ink signal'.toLowerCase(),
+        keywords: 'theme dark light mode ink signal'.toLowerCase(),
         icon:
           publicTheme === 'dark' ? (
             <Sun className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />
@@ -114,10 +114,10 @@ export function CommandPalette({
       },
       {
         id: 'action-top',
-        group: 'Tema & Aksi',
-        label: 'Kembali ke Paling Atas',
-        meta: 'Scroll Top',
-        keywords: 'top atas beranda scroll'.toLowerCase(),
+        group: 'Theme & Actions',
+        label: 'Scroll to Top',
+        meta: 'Back to Top',
+        keywords: 'top home scroll'.toLowerCase(),
         icon: <ArrowUp className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />,
         onSelect: () => {
           onClose();
@@ -192,9 +192,9 @@ export function CommandPalette({
   if (!isOpen) return null;
 
   const groups: Array<CommandItem['group']> = [
-    'Navigasi Seksi',
-    'Studi Kasus Proyek',
-    'Tema & Aksi',
+    'Sections',
+    'Project Case Studies',
+    'Theme & Actions',
   ];
 
   let runningFlatIdx = -1;
@@ -203,7 +203,7 @@ export function CommandPalette({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Command Palette Navigasi Cepat"
+      aria-label="Quick Navigation Command Palette"
       className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4"
     >
       {/* Backdrop */}
@@ -226,14 +226,14 @@ export function CommandPalette({
               setQuery(e.target.value);
               setHighlightedIndex(0);
             }}
-            placeholder="Lompat ke seksi, cari proyek, atau ganti tema..."
-            aria-label="Cari perintah atau proyek"
+            placeholder="Jump to section, search projects, or switch theme..."
+            aria-label="Search commands or projects"
             className="flex-1 bg-transparent text-sm text-[var(--pub-text)] placeholder:text-[var(--pub-text-muted)] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup Command Palette"
+            aria-label="Close Command Palette"
             className="p-1 rounded-lg text-[var(--pub-text-muted)] hover:text-[var(--pub-text)] hover:bg-[var(--pub-surface-soft)] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -244,7 +244,7 @@ export function CommandPalette({
         <div className="overflow-y-auto p-2 space-y-3">
           {filteredItems.length === 0 ? (
             <div className="py-10 text-center font-mono-tech text-xs text-[var(--pub-text-muted)]">
-              Tidak ada hasil untuk &ldquo;{query}&rdquo;.
+              No results for &ldquo;{query}&rdquo;.
             </div>
           ) : (
             groups.map((groupName) => {
@@ -305,9 +305,9 @@ export function CommandPalette({
         {/* Footer Shortcuts Legend */}
         <div className="px-4 py-2.5 border-t border-[var(--pub-border)] bg-[var(--pub-surface-elevated)] flex items-center justify-between font-mono-tech text-[10px] text-[var(--pub-text-muted)]">
           <div className="flex items-center gap-3">
-            <span>↑↓ Navigasi</span>
-            <span>↵ Buka</span>
-            <span>ESC Tutup</span>
+            <span>↑↓ Navigate</span>
+            <span>↵ Open</span>
+            <span>ESC Close</span>
           </div>
           <span>Ink &amp; Signal Palette</span>
         </div>

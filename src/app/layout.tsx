@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     description:
       'Personal website of Abrar Astafaraiz, showcasing software development projects, technical skills, experience, and professional achievements.',
     type: 'website',
-    locale: 'id_ID',
+    locale: 'en_US',
     siteName: 'Abrar Astafaraiz Portfolio',
   },
 };
@@ -93,7 +93,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="id"
+      lang="en"
       data-public-theme="dark"
       data-admin-theme="light"
       data-scroll-behavior="smooth"

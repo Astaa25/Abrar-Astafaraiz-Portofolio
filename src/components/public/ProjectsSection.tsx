@@ -14,15 +14,14 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({
   projects,
-  title = 'Proyek Pilihan',
-  subtitle = 'Editorial Case Studies',
+  title = 'Selected Projects',
+  subtitle = 'Case Studies & Builds',
 }: ProjectsSectionProps) {
   const visibleProjects = useMemo(
     () => (projects || []).filter((p) => p.is_visible !== false),
     [projects]
   );
 
-  // Order with 1 featured showcase first, followed by ALL remaining projects
   const orderedProjects = useMemo(() => {
     if (visibleProjects.length === 0) return [];
     const featuredIdx = visibleProjects.findIndex((p) => p.is_featured);
@@ -33,15 +32,13 @@ export function ProjectsSection({
   }, [visibleProjects]);
 
   const header = (
-    <div className="mb-6 sm:mb-8">
-      <div className="space-y-1.5">
-        <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
-          03 // {subtitle}
-        </span>
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
-          {title}
-        </h2>
-      </div>
+    <div className="mb-4 sm:mb-5 space-y-1">
+      <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+        03 // {subtitle}
+      </span>
+      <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--pub-text)]">
+        {title}
+      </h2>
     </div>
   );
 
@@ -49,13 +46,13 @@ export function ProjectsSection({
     return (
       <section
         id="projects"
-        className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+        className="py-16 sm:py-20 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {header}
           <SpotlightCard className="p-12 text-center">
             <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
-              Belum ada proyek yang dipublikasikan.
+              No published projects yet.
             </p>
           </SpotlightCard>
         </div>
@@ -74,8 +71,8 @@ export function ProjectsSection({
           key={project.id}
           className={
             idx === 0
-              ? 'snap-start shrink-0 w-[86vw] sm:w-[580px] lg:w-[700px]'
-              : 'snap-start shrink-0 w-[82vw] sm:w-[350px] lg:w-[390px]'
+              ? 'snap-start shrink-0 w-[86vw] sm:w-[540px] lg:w-[660px]'
+              : 'snap-start shrink-0 w-[80vw] sm:w-[330px] lg:w-[355px]'
           }
         >
           <ProjectCard

@@ -6,6 +6,8 @@ import {
   motion,
   useScroll,
   useTransform,
+  useMotionValue,
+  useSpring,
   useMotionValueEvent,
   useReducedMotion,
   AnimatePresence,
@@ -47,6 +49,61 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
     () => false
   );
 
+  // Interactive cursor parallax for Cover watermark & glow
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 90, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 90, damping: 24 });
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx * 28);
+    mouseY.set(ny * 18);
+  };
+
+  // 3 Linked Fanned Portrait Cards (click any card to bring it front-and-center)
+  const portraitCards = [
+    {
+      id: 'campus',
+      src: '/images/abrar-campus.jpeg',
+      caption: 'Campus & Leadership',
+      tag: '01',
+      filterClass: '',
+    },
+    {
+      id: 'main',
+      src: profile.profile_image_path,
+      caption: profile.display_name,
+      tag: '02',
+      filterClass: '',
+    },
+    {
+      id: 'builder',
+      src:
+        profile.hero_image_path &&
+        !profile.hero_image_path.includes('hero-visual.webp')
+          ? profile.hero_image_path
+          : profile.profile_image_path,
+      caption: 'Informatics & Code',
+      tag: '03',
+      filterClass: 'grayscale contrast-110',
+    },
+  ];
+
+  const [frontCardIndex, setFrontCardIndex] = useState(1);
+  const [deckHovered, setDeckHovered] = useState(false);
+
+  // Compute left / center / right slot position relative to active frontCardIndex
+  const getCardSlot = (idx: number): 'left' | 'center' | 'right' => {
+    if (idx === frontCardIndex) return 'center';
+    if ((frontCardIndex + 2) % 3 === idx) return 'left';
+    return 'right';
+  };
+
+  // Page 2 Widescreen Project Showcase state
   const showcaseProjects = projects.filter((p) => p.is_visible !== false);
   const totalSlides = showcaseProjects.length;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,42 +136,54 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
   return (
     <>
       {/* ===================================================================== */}
-      {/* PAGE 1: PERSONAL COVER (Full Viewport — Foto & Identitas Personal)    */}
+      {/* PAGE 1: PERSONAL COVER (Full Viewport + 3 Linked Interactive Cards)   */}
       {/* ===================================================================== */}
       <section
         id="hero"
+        onMouseMove={handleHeroMouseMove}
         className="relative min-h-screen flex items-center bg-[var(--pub-bg)] text-[var(--pub-text)] ink-grid-bg border-b border-[var(--pub-border)] pt-24 pb-16 overflow-hidden"
       >
-        {/* Subtle radial signal wash */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-60 dark:opacity-100"
-          style={{
-            background:
-              'radial-gradient(55% 50% at 74% 25%, var(--pub-accent-soft) 0%, transparent 72%)',
-          }}
+        {/* Interactive Floating Ambient Signal Glow */}
+        <motion.div
+          style={prefersReducedMotion ? undefined : { x: smoothX, y: smoothY }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[500px] opacity-65 dark:opacity-100"
           aria-hidden="true"
-        />
+        >
+          <div
+            className="w-full h-full"
+            style={{
+              background:
+                'radial-gradient(50% 48% at 72% 28%, var(--pub-accent-soft) 0%, transparent 72%)',
+            }}
+          />
+        </motion.div>
 
-        {/* Giant Edge-to-Edge Translucent Name Watermark */}
-        <div
+        {/* Giant Edge-to-Edge Translucent Name Watermark with Subtle Mouse Parallax */}
+        <motion.div
           aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { x: smoothX }}
           className="pointer-events-none select-none absolute inset-x-0 -bottom-3 sm:-bottom-6 lg:-bottom-8 flex justify-center overflow-hidden z-0"
         >
           <span className="font-display font-extrabold lowercase tracking-[-0.045em] leading-[0.82] whitespace-nowrap text-[16vw] sm:text-[13.5vw] lg:text-[11.5vw] text-[#121212]/[0.06] dark:text-[#F2F2EE]/[0.075]">
             {profile.display_name}
           </span>
-        </div>
+        </motion.div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* LEFT: Personal Intro, Name, Headline, Bio, CTAs */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* LEFT: Kinetic Personal Intro */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 flex flex-col items-start text-left space-y-6"
+            >
               <div className="space-y-3">
                 <p className="font-mono-tech text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
                   {profile.headline}
                 </p>
 
-                <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.03em] leading-[1.02] text-[var(--pub-text)]">
+                <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.2rem] font-extrabold tracking-[-0.03em] leading-[1.02] text-[var(--pub-text)]">
                   {profile.display_name}
                   <span className="text-[var(--pub-accent-text)]">.</span>
                 </h1>
@@ -124,11 +193,11 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                 {profile.short_bio}
               </p>
 
-              {/* Personal Metadata Pills */}
+              {/* Personal Metadata Tags */}
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-tech text-[var(--pub-text-secondary)]">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
                   <Code2 className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                  <span>Teknik Informatika</span>
+                  <span>Informatics Engineering</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)]">
                   <MapPin className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
@@ -138,75 +207,150 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
+                <motion.a
+                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   href={profile.primary_cta_target || '#projects'}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] transition-colors cursor-pointer"
                 >
                   <FolderGit2 className="w-4 h-4" aria-hidden="true" />
-                  <span>{profile.primary_cta_label || 'Lihat Proyek'}</span>
-                </a>
+                  <span>{profile.primary_cta_label || 'Explore Projects'}</span>
+                </motion.a>
 
-                <a
+                <motion.a
+                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   href={profile.secondary_cta_target || '#contact'}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-[var(--pub-surface)] hover:bg-[var(--pub-surface-soft)] text-[var(--pub-text)] border border-[var(--pub-border-strong)] transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>{profile.secondary_cta_label || 'Hubungi Saya'}</span>
-                </a>
+                  <span>{profile.secondary_cta_label || 'Get in Touch'}</span>
+                </motion.a>
               </div>
-            </div>
+            </motion.div>
 
-            {/* RIGHT: Personal Editorial Portrait Card */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[340px] sm:max-w-[380px]">
-                {/* Crisp Offset Accent Frame */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-2.5 rounded-[2rem] border border-[var(--pub-border)] pointer-events-none"
-                />
+            {/* RIGHT: 3 Linked / Fanned Interactive Photo Cards ("3 Kartu Bergandeng") */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 flex flex-col items-center justify-center"
+            >
+              <div
+                onMouseEnter={() => setDeckHovered(true)}
+                onMouseLeave={() => setDeckHovered(false)}
+                className="relative w-full max-w-[460px] h-[340px] sm:h-[395px] flex items-center justify-center"
+              >
+                {portraitCards.map((card, idx) => {
+                  const slot = getCardSlot(idx);
+                  const isCenter = slot === 'center';
+                  const xOffset =
+                    slot === 'left'
+                      ? deckHovered
+                        ? -112
+                        : -84
+                      : slot === 'right'
+                      ? deckHovered
+                        ? 112
+                        : 84
+                      : 0;
+                  const rotateDeg =
+                    slot === 'left'
+                      ? deckHovered
+                        ? -10
+                        : -7
+                      : slot === 'right'
+                      ? deckHovered
+                        ? 10
+                        : 7
+                      : 0;
+                  const yOffset = isCenter ? (deckHovered ? -8 : 0) : 16;
+                  const scaleVal = isCenter ? 1 : 0.86;
 
-                <div className="relative rounded-3xl bg-[var(--pub-surface)] border border-[var(--pub-border-strong)] p-3.5 shadow-2xl overflow-hidden">
-                  {/* Large Personal Portrait Photo */}
-                  <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[var(--pub-surface-soft)] border border-[var(--pub-border)]">
-                    <SafeImage
-                      src={profile.profile_image_path}
-                      alt={profile.display_name}
-                      fill
-                      sizes="(max-width: 640px) 340px, 380px"
-                      priority
-                      className="object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  return (
+                    <motion.button
+                      key={card.id}
+                      type="button"
+                      onClick={() => setFrontCardIndex(idx)}
+                      aria-label={`Bring photo ${card.caption} to front`}
+                      animate={
+                        prefersReducedMotion
+                          ? { x: xOffset, y: yOffset, rotate: rotateDeg, scale: scaleVal }
+                          : { x: xOffset, y: yOffset, rotate: rotateDeg, scale: scaleVal }
+                      }
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 220, damping: 24 }
+                      }
+                      style={{ zIndex: isCenter ? 30 : slot === 'left' ? 15 : 10 }}
+                      className={`absolute w-[205px] sm:w-[245px] aspect-[3/4] rounded-3xl p-2 bg-[var(--pub-surface)] border shadow-2xl text-left cursor-pointer focus:outline-none ${
+                        isCenter
+                          ? 'border-[var(--pub-accent-text)] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]'
+                          : 'border-[var(--pub-border-strong)] opacity-90 hover:opacity-100'
+                      }`}
+                    >
+                      <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[var(--pub-surface-soft)]">
+                        <SafeImage
+                          src={card.src}
+                          alt={card.caption}
+                          fill
+                          sizes="(max-width: 640px) 210px, 250px"
+                          priority={isCenter}
+                          className={`object-cover object-top transition-transform duration-500 ${card.filterClass}`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
-                    {/* Bottom Name Overlay inside Portrait */}
-                    <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2 text-[#F2F2EE]">
-                      <div>
-                        <p className="font-display font-extrabold text-lg leading-tight">
-                          {profile.display_name}
-                        </p>
-                        <p className="font-mono-tech text-[11px] text-[#C8FF3D] mt-0.5">
-                          Full-Stack Developer
-                        </p>
+                        {/* Card Index Badge */}
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-xs border border-white/15 font-mono-tech text-[10px] font-bold text-[#C8FF3D]">
+                          {card.tag}
+                        </span>
+
+                        {/* Card Footer Label */}
+                        <div className="absolute inset-x-0 bottom-0 p-3 text-[#F2F2EE]">
+                          <p className="font-display font-bold text-xs sm:text-sm leading-tight truncate">
+                            {card.caption}
+                          </p>
+                          {isCenter && (
+                            <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] text-[#C8FF3D] mt-0.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF3D] animate-pulse" />
+                              Active
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-xs border border-white/15 font-mono-tech text-[10px] text-[#F2F2EE]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF3D] animate-pulse" />
-                        Online
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                    </motion.button>
+                  );
+                })}
               </div>
-            </div>
+
+              {/* Interactive Card Switcher Pills */}
+              <div className="mt-4 flex items-center gap-2">
+                {portraitCards.map((card, idx) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => setFrontCardIndex(idx)}
+                    aria-label={`Select photo ${card.tag}`}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      frontCardIndex === idx
+                        ? 'w-7 bg-[var(--pub-accent-text)]'
+                        : 'w-2 bg-[var(--pub-border-strong)] hover:bg-[var(--pub-text-muted)]'
+                    }`}
+                  />
+                ))}
+              </div>
+            </motion.div>
           </div>
 
           {/* Scroll Cue to Page 2 Showcase */}
           {totalSlides > 0 && (
-            <div className="mt-10 lg:mt-14 flex justify-center">
+            <div className="mt-8 lg:mt-10 flex justify-center">
               <a
                 href="#showcase"
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] font-mono-tech text-[11px] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors"
               >
-                <span>Gulir untuk pratinjau proyek</span>
+                <span>Scroll to preview projects</span>
                 <ArrowDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)] animate-bounce" />
               </a>
             </div>
@@ -235,7 +379,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                 : 'py-16 sm:py-20'
             }
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col gap-5">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col gap-4">
               {/* Top Bar: Active Project Counter + Controls */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
@@ -253,7 +397,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                     href={`/projects/${currentProject.slug}`}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-xs transition-colors"
                   >
-                    <span>Studi Kasus</span>
+                    <span>Case Study</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
 
@@ -262,7 +406,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                       <button
                         type="button"
                         onClick={handlePrev}
-                        aria-label="Proyek sebelumnya"
+                        aria-label="Previous project"
                         className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -270,7 +414,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                       <button
                         type="button"
                         onClick={handleNext}
-                        aria-label="Proyek berikutnya"
+                        aria-label="Next project"
                         className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -290,14 +434,11 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                 </div>
               )}
 
-              {/* Widescreen Laptop / Desktop Frame (16:9 Uncropped!) */}
+              {/* Widescreen Laptop / Desktop Frame (16:9 Uncropped) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                {/* Device Screen (8 cols on desktop — true 16:9 widescreen!) */}
                 <div className="lg:col-span-8">
                   <div className="relative mx-auto w-full">
-                    {/* Laptop Lid Bezel */}
                     <div className="rounded-t-2xl sm:rounded-t-3xl rounded-b-xl bg-[#14141B] border-2 border-[#2D2D3A] p-2 sm:p-3 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.5)]">
-                      {/* Top Browser / Window Chrome Strip */}
                       <div className="flex items-center justify-between px-2 pb-2 mb-1.5 border-b border-white/10">
                         <div className="flex items-center gap-1.5" aria-hidden="true">
                           <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
@@ -314,7 +455,6 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                         </span>
                       </div>
 
-                      {/* True 16:9 Uncropped Screen Viewport */}
                       <div className="relative aspect-video w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#0B0B0F]">
                         <AnimatePresence mode="wait">
                           <motion.div
@@ -331,7 +471,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                             <Link
                               href={`/projects/${currentProject.slug}`}
                               className="group block relative w-full h-full"
-                              aria-label={`Buka studi kasus ${currentProject.title}`}
+                              aria-label={`Open case study for ${currentProject.title}`}
                             >
                               <SafeImage
                                 src={currentProject.cover_image_path}
@@ -347,7 +487,6 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                       </div>
                     </div>
 
-                    {/* Sleek Laptop Chin / Base Lip */}
                     <div
                       aria-hidden="true"
                       className="mx-auto w-[92%] h-2.5 sm:h-3 rounded-b-2xl bg-gradient-to-b from-[#2A2A36] to-[#1A1A23] border-x border-b border-[#3A3A4A] flex items-center justify-center"
@@ -357,7 +496,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                   </div>
                 </div>
 
-                {/* Right Project Context & Selector Panel (4 cols) */}
+                {/* Right Project Context Panel */}
                 <div className="lg:col-span-4 flex flex-col justify-between gap-4">
                   <div className="rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border)] p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
@@ -396,12 +535,11 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                       href={`/projects/${currentProject.slug}`}
                       className="w-full py-2.5 px-4 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-xs flex items-center justify-between transition-colors"
                     >
-                      <span>Buka Studi Kasus Lengkap</span>
+                      <span>Open Full Case Study</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
                   </div>
 
-                  {/* Quick Project Switcher Dots / Pills */}
                   {totalSlides > 1 && (
                     <div className="flex flex-wrap items-center gap-1.5">
                       {showcaseProjects.map((proj, idx) => {
@@ -411,7 +549,7 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                             key={proj.id}
                             type="button"
                             onClick={() => setActiveIndex(idx)}
-                            aria-label={`Tampilkan ${proj.title}`}
+                            aria-label={`Show ${proj.title}`}
                             className={`px-2.5 py-1 rounded-lg font-mono-tech text-[11px] font-semibold border transition-colors cursor-pointer ${
                               isActive
                                 ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] border-transparent'

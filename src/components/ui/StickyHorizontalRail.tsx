@@ -9,7 +9,6 @@ interface StickyHorizontalRailProps {
   children: React.ReactNode;
   footer?: React.ReactNode;
   className?: string;
-  /** Change this key whenever the item count changes (e.g., filter changes) so overflow recalculates */
   measureKey?: string | number;
 }
 
@@ -91,16 +90,16 @@ export function StickyHorizontalRail({
       <div
         className={
           enableStickyScroll
-            ? 'sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-20 pb-10'
-            : 'py-20 sm:py-24'
+            ? 'sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16 pb-5'
+            : 'py-16 sm:py-20'
         }
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           {header}
 
-          {/* Horizontal Scroll Progress Indicator (Desktop sticky mode) */}
+          {/* Horizontal Scroll Progress Indicator */}
           {enableStickyScroll && (
-            <div className="mb-5 flex items-center gap-3">
+            <div className="mb-3.5 flex items-center gap-3">
               <div className="h-1 flex-1 rounded-full bg-[var(--pub-surface-soft)] overflow-hidden">
                 <motion.div
                   className="h-full origin-left bg-[var(--pub-accent-text)]"
@@ -108,7 +107,7 @@ export function StickyHorizontalRail({
                 />
               </div>
               <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--pub-text-muted)] shrink-0">
-                Scroll ↓ untuk geser →
+                Scroll ↓ to glide →
               </span>
             </div>
           )}
@@ -125,13 +124,13 @@ export function StickyHorizontalRail({
             <motion.div
               ref={trackRef}
               style={enableStickyScroll ? { x } : undefined}
-              className="flex items-stretch gap-5 w-max will-change-transform"
+              className="flex items-stretch gap-4 sm:gap-5 w-max will-change-transform"
             >
               {children}
             </motion.div>
           </div>
 
-          {footer && <div className="mt-5">{footer}</div>}
+          {footer && <div className="mt-4">{footer}</div>}
         </div>
       </div>
     </section>

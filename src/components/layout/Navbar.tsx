@@ -135,7 +135,7 @@ export function Navbar({
             </Link>
 
             {/* Compact Desktop Navigation Links */}
-            <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1">
+            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
               {navItems.map((item) => {
                 const isActive = isHomePage && activeSection === item.section_key;
                 const href = isHomePage ? `#${item.section_key}` : `/#${item.section_key}`;
@@ -166,11 +166,11 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                aria-label="Buka Command Palette (Ctrl+K)"
+                aria-label="Open Command Palette (Ctrl+K)"
                 className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-xs text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                <span className="hidden sm:inline font-mono-tech text-[11px]">Cari</span>
+                <span className="hidden sm:inline font-mono-tech text-[11px]">Search</span>
                 <kbd className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] text-[var(--pub-text-muted)]">
                   ⌘K
                 </kbd>
@@ -180,9 +180,9 @@ export function Navbar({
                 type="button"
                 onClick={togglePublicTheme}
                 aria-label={
-                  publicTheme === 'light' ? 'Beralih ke mode gelap' : 'Beralih ke mode terang'
+                  publicTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
                 }
-                title={publicTheme === 'light' ? 'Mode Gelap' : 'Mode Terang'}
+                title={publicTheme === 'light' ? 'Dark Mode' : 'Light Mode'}
                 className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] flex items-center justify-center transition-colors cursor-pointer"
               >
                 {publicTheme === 'light' ? (
@@ -195,7 +195,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu navigasi'}
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open navigation menu'}
                 className="md:hidden w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] flex items-center justify-center transition-colors cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -231,7 +231,7 @@ export function Navbar({
 
                 <div className="pt-2 mt-1 border-t border-[var(--pub-border)] flex items-center justify-between px-3 py-2">
                   <span className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
-                    Tema: {publicTheme === 'dark' ? 'Ink Dark' : 'Warm Cream'}
+                    Theme: {publicTheme === 'dark' ? 'Ink Dark' : 'Warm Cream'}
                   </span>
                   <button
                     type="button"

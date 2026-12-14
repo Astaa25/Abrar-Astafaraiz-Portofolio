@@ -103,7 +103,7 @@ export function Footer({
             <button
               type="button"
               onClick={scrollToTop}
-              aria-label="Kembali ke atas"
+              aria-label="Back to top"
               className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] hover:bg-[var(--pub-accent-hover)] transition-colors cursor-pointer"
             >
               <ArrowUp className="w-4 h-4" />
@@ -114,7 +114,7 @@ export function Footer({
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--pub-text-muted)]">
           <p>{footerText}</p>
           <p className="font-mono-tech text-[11px] uppercase tracking-wider">
-            Tekan <kbd className="px-1.5 py-0.5 rounded border border-[var(--pub-border)] bg-[var(--pub-surface)] text-[var(--pub-text)]">Ctrl K</kbd> untuk navigasi cepat
+            Press <kbd className="px-1.5 py-0.5 rounded border border-[var(--pub-border)] bg-[var(--pub-surface)] text-[var(--pub-text)]">Ctrl K</kbd> for quick navigation
           </p>
         </div>
       </div>

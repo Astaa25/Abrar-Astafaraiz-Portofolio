@@ -35,8 +35,8 @@ const MONTH_MAP: Record<string, number> = {
 };
 
 const MONTH_NAMES = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 interface ParsedDate {
@@ -48,7 +48,7 @@ interface ParsedDate {
 }
 
 function parseExperienceDate(dateStr?: string | null): ParsedDate {
-  if (!dateStr || dateStr.toLowerCase() === 'sekarang') {
+  if (!dateStr || dateStr.toLowerCase() === 'sekarang' || dateStr.toLowerCase() === 'present') {
     const curYear = new Date().getFullYear();
     const curMonth = new Date().getMonth() + 1;
     return {
@@ -56,7 +56,7 @@ function parseExperienceDate(dateStr?: string | null): ParsedDate {
       year: curYear,
       sortVal: curYear * 12 + curMonth,
       monthName: MONTH_NAMES[curMonth - 1],
-      raw: dateStr || 'Sekarang',
+      raw: dateStr || 'Present',
     };
   }
 
@@ -77,7 +77,7 @@ function parseExperienceDate(dateStr?: string | null): ParsedDate {
     month,
     year,
     sortVal: year * 12 + month,
-    monthName: MONTH_NAMES[month - 1] || 'Januari',
+    monthName: MONTH_NAMES[month - 1] || 'January',
     raw: dateStr,
   };
 }
@@ -86,32 +86,20 @@ function getDurationText(startDate?: string, endDate?: string | null, isCurrent?
   const start = parseExperienceDate(startDate);
   if (!start.sortVal) return null;
 
-  if (isCurrent) {
-    const now = new Date();
-    const currentSort = now.getFullYear() * 12 + (now.getMonth() + 1);
-    const months = Math.max(1, currentSort - start.sortVal + 1);
-    if (months >= 12) {
-      const yrs = Math.floor(months / 12);
-      const rem = months % 12;
-      return rem > 0 ? `${yrs} Thn ${rem} Bln` : `${yrs} Tahun`;
-    }
-    return `${months} Bulan`;
-  }
+  const endVal = isCurrent
+    ? new Date().getFullYear() * 12 + (new Date().getMonth() + 1)
+    : endDate
+    ? parseExperienceDate(endDate).sortVal
+    : 0;
 
-  if (endDate) {
-    const end = parseExperienceDate(endDate);
-    if (end.sortVal && end.sortVal >= start.sortVal) {
-      const months = Math.max(1, end.sortVal - start.sortVal + 1);
-      if (months >= 12) {
-        const yrs = Math.floor(months / 12);
-        const rem = months % 12;
-        return rem > 0 ? `${yrs} Thn ${rem} Bln` : `${yrs} Tahun`;
-      }
-      return `${months} Bulan`;
-    }
+  if (!endVal || endVal < start.sortVal) return null;
+  const months = Math.max(1, endVal - start.sortVal + 1);
+  if (months >= 12) {
+    const yrs = Math.floor(months / 12);
+    const rem = months % 12;
+    return rem > 0 ? `${yrs} yr ${rem} mo` : `${yrs} ${yrs > 1 ? 'yrs' : 'yr'}`;
   }
-
-  return null;
+  return `${months} ${months > 1 ? 'mos' : 'mo'}`;
 }
 
 function getRoleTier(position: string, organization: string) {
@@ -119,43 +107,43 @@ function getRoleTier(position: string, organization: string) {
   const posLower = position.toLowerCase();
 
   if (
+    posLower.includes('general secretary') ||
     posLower.includes('sekretaris umum') ||
-    posLower.includes('ketua umum') ||
+    posLower.includes('president') ||
+    posLower.includes('chair') ||
     posLower.includes('ketua') ||
-    posLower.includes('wakil ketua') ||
-    posLower.includes('bendahara umum')
+    posLower.includes('treasurer')
   ) {
-    return { label: 'BPH Inti', accent: true };
+    return { label: 'Executive Board', accent: true };
   }
   if (
+    posLower.includes('secretary') ||
     posLower.includes('sekretaris') ||
-    posLower.includes('koordinator') ||
-    posLower.includes('kepala') ||
-    posLower.includes('bendahara')
+    posLower.includes('coordinator') ||
+    posLower.includes('head') ||
+    posLower.includes('lead')
   ) {
-    return { label: 'Pengurus Divisi', accent: false };
+    return { label: 'Division Officer', accent: false };
   }
-  if (posLower.includes('internship') || posLower.includes('magang')) {
-    return { label: 'Magang / Internship', accent: false };
+  if (posLower.includes('internship') || posLower.includes('intern') || posLower.includes('magang')) {
+    return { label: 'Internship', accent: false };
   }
   if (
+    combined.includes('high school') ||
     combined.includes('sma') ||
     combined.includes('smk') ||
-    combined.includes('man ') ||
     combined.includes('osis') ||
-    combined.includes('mpk') ||
-    combined.includes('pramuka') ||
-    combined.includes('rohis')
+    combined.includes('mpk')
   ) {
-    return { label: 'Organisasi Sekolah', accent: false };
+    return { label: 'School Org', accent: false };
   }
-  return { label: 'Anggota Aktif', accent: false };
+  return { label: 'Member', accent: false };
 }
 
 export function ExperienceSection({
   experiences,
-  title = 'Pengalaman & Organisasi',
-  subtitle = 'Riwayat Organisasi & Kepemimpinan',
+  title = 'Experience & Leadership',
+  subtitle = 'Organizations & Roles',
 }: ExperienceSectionProps) {
   const [filterType, setFilterType] = useState<'all' | 'current' | string>('all');
   const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
@@ -215,13 +203,13 @@ export function ExperienceSection({
   if (visibleExperiences.length === 0) return null;
 
   const header = (
-    <div className="mb-6 sm:mb-8 space-y-4">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1.5">
+    <div className="mb-4 sm:mb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div className="space-y-1">
           <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
             05 // {subtitle}
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--pub-text)]">
             {title}
           </h2>
         </div>
@@ -231,26 +219,26 @@ export function ExperienceSection({
           <button
             type="button"
             onClick={() => setFilterType('all')}
-            className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
               filterType === 'all'
                 ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
                 : 'bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
             }`}
           >
-            Semua
+            All
           </button>
 
           <button
             type="button"
             onClick={() => setFilterType('current')}
-            className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
               filterType === 'current'
                 ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
                 : 'bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-            Sekarang
+            Current
           </button>
 
           {availableYears.map((yr) => (
@@ -258,7 +246,7 @@ export function ExperienceSection({
               key={yr}
               type="button"
               onClick={() => setFilterType(yr)}
-              className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
                 filterType === yr
                   ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
                   : 'bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
@@ -271,10 +259,10 @@ export function ExperienceSection({
           <button
             type="button"
             onClick={() => setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-mono-tech text-xs font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer"
           >
             <ArrowUpDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
-            <span>{sortDirection === 'desc' ? 'Terbaru' : 'Terlama'}</span>
+            <span>{sortDirection === 'desc' ? 'Newest' : 'Oldest'}</span>
           </button>
         </div>
       </div>
@@ -290,33 +278,33 @@ export function ExperienceSection({
       {processedExperiences.map((exp, idx) => (
         <div
           key={exp.id}
-          className="snap-start shrink-0 w-[86vw] sm:w-[430px] lg:w-[470px]"
+          className="snap-start shrink-0 w-[85vw] sm:w-[410px] lg:w-[440px]"
         >
-          <SpotlightCard className="h-full p-6 sm:p-7 flex flex-col justify-between gap-5 relative">
-            {/* Giant Watermark Year */}
+          <SpotlightCard className="h-full p-5 flex flex-col justify-between gap-4 relative hover:-translate-y-1">
+            {/* Watermark Year */}
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none font-display font-extrabold text-7xl sm:text-8xl leading-none tracking-tighter text-[var(--pub-text)] opacity-[0.045] absolute top-3 right-4"
+              className="pointer-events-none select-none font-display font-extrabold text-6xl sm:text-7xl leading-none tracking-tighter text-[var(--pub-text)] opacity-[0.045] absolute top-3 right-4"
             >
               {exp.startParsed.year}
             </span>
 
-            <div className="space-y-4 relative z-10">
+            <div className="space-y-3 relative z-10">
               {/* Chapter Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] text-[var(--pub-text)]">
+                <span className="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] text-[var(--pub-text)]">
                   CH.{String(idx + 1).padStart(2, '0')}
                 </span>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {exp.is_current && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[10px] font-bold uppercase">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[10px] font-bold uppercase">
                       <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                      Berjalan
+                      Active
                     </span>
                   )}
                   <span
-                    className={`px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-semibold border ${
+                    className={`px-2 py-0.5 rounded-full font-mono-tech text-[10px] font-semibold border ${
                       exp.roleTier.accent
                         ? 'bg-[var(--pub-accent-soft)] text-[var(--pub-accent-text)] border-[var(--pub-accent-text)]/30'
                         : 'bg-[var(--pub-surface-elevated)] text-[var(--pub-text-secondary)] border-[var(--pub-border)]'
@@ -328,13 +316,13 @@ export function ExperienceSection({
               </div>
 
               {/* Period & Duration */}
-              <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[var(--pub-accent-text)] font-semibold">
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                  {exp.start_date} — {exp.is_current ? 'Sekarang' : exp.end_date || 'Selesai'}
+              <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] text-[var(--pub-accent-text)] font-semibold">
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="w-3 h-3" aria-hidden="true" />
+                  {exp.start_date} — {exp.is_current ? 'Present' : exp.end_date || 'Completed'}
                 </span>
                 {exp.duration && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] text-[var(--pub-text-muted)] text-[11px]">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] text-[var(--pub-text-muted)] text-[10px]">
                     <Clock className="w-3 h-3" aria-hidden="true" />
                     {exp.duration}
                   </span>
@@ -342,54 +330,54 @@ export function ExperienceSection({
               </div>
 
               {/* Role & Organization */}
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-2.5">
                 {exp.logo_path && (
-                  <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-[var(--pub-border)] bg-[var(--pub-surface-elevated)] shrink-0">
+                  <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[var(--pub-border)] bg-[var(--pub-surface-elevated)] shrink-0">
                     <SafeImage
                       src={exp.logo_path}
                       alt={exp.organization}
                       fill
-                      sizes="44px"
+                      sizes="40px"
                       className="object-contain p-1"
                     />
                   </div>
                 )}
-                <div className="space-y-1 min-w-0">
-                  <h3 className="font-display text-xl font-extrabold leading-snug text-[var(--pub-text)]">
+                <div className="space-y-0.5 min-w-0">
+                  <h3 className="font-display text-lg font-extrabold leading-snug text-[var(--pub-text)] line-clamp-2">
                     {exp.position}
                   </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-[var(--pub-text-secondary)] flex items-center gap-1.5">
+                  <p className="text-xs font-semibold text-[var(--pub-text-secondary)] flex items-center gap-1.5 line-clamp-1">
                     <Building2 className="w-3.5 h-3.5 text-[var(--pub-accent-text)] shrink-0" aria-hidden="true" />
-                    <span>{exp.organization}</span>
+                    <span className="truncate">{exp.organization}</span>
                   </p>
                 </div>
               </div>
 
               {/* Description */}
-              {exp.description && (
-                <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed whitespace-pre-line line-clamp-4">
+              {exp.description && exp.description.trim().length > 2 && (
+                <p className="text-xs text-[var(--pub-text-secondary)] leading-relaxed line-clamp-3">
                   {exp.description}
                 </p>
               )}
             </div>
 
-            {/* Responsibilities Checklist */}
+            {/* Key Contributions */}
             {exp.responsibilities && exp.responsibilities.length > 0 && (
-              <div className="pt-4 border-t border-[var(--pub-border)] space-y-2 relative z-10">
+              <div className="pt-3 border-t border-[var(--pub-border)] space-y-1.5 relative z-10">
                 <span className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[var(--pub-text-muted)] block">
-                  Kontribusi Utama
+                  Key Contributions
                 </span>
                 <ul className="space-y-1.5">
-                  {exp.responsibilities.slice(0, 4).map((resp, rIdx) => (
+                  {exp.responsibilities.slice(0, 3).map((resp, rIdx) => (
                     <li
                       key={rIdx}
-                      className="flex items-start gap-2 text-xs text-[var(--pub-text-secondary)]"
+                      className="flex items-start gap-2 text-[11px] sm:text-xs text-[var(--pub-text-secondary)]"
                     >
                       <CheckCircle2
                         className="w-3.5 h-3.5 text-[var(--pub-accent-text)] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
-                      <span className="leading-snug">{resp}</span>
+                      <span className="leading-snug line-clamp-2">{resp}</span>
                     </li>
                   ))}
                 </ul>

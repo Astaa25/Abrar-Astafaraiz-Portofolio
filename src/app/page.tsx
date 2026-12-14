@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { ServerDataService } from '@/services/server-data-service';
 import { Navbar } from '@/components/layout/Navbar';
+import { PageLoader } from '@/components/layout/PageLoader';
 import { HeroSection } from '@/components/public/HeroSection';
 import { AboutSection } from '@/components/public/AboutSection';
 import { SkillsSection } from '@/components/public/SkillsSection';
@@ -54,6 +55,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-[var(--pub-bg)] text-[var(--pub-text)] transition-colors selection:bg-[#C8FF3D] selection:text-[#0B0B0F]">
+      <PageLoader />
       {/* Sticky Compact Navbar + Command Palette */}
       <Navbar
         sections={content.sections}

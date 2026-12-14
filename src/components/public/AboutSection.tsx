@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Profile, AboutHighlight } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
-import { formatDate } from '@/lib/utils/formatting';
 import {
   GraduationCap,
   Terminal,
@@ -23,6 +23,8 @@ import {
   Award,
   Briefcase,
   Clock,
+  Shuffle,
+  Lightbulb,
 } from 'lucide-react';
 
 interface LiveCmsStats {
@@ -41,13 +43,59 @@ interface AboutSectionProps {
   cmsStats?: LiveCmsStats;
 }
 
+const FUN_FACTS = [
+  {
+    tag: '01 · Builder Habit',
+    title: 'I turn organization headaches into custom web apps',
+    body: 'Instead of juggling spreadsheets for campus organizations, I usually end up building full portals with QR attendance, e-voting, and automated .xlsx exports.',
+  },
+  {
+    tag: '02 · Game Craft',
+    title: 'I love building multiplayer & arena games from scratch',
+    body: 'From a 20-role Indonesian Werewolf game with a procedural Web Audio synth (Desa Kabut) to a 40-vault binary math arena in Flutter (BICHAMP).',
+  },
+  {
+    tag: '03 · Dual Hat',
+    title: 'Code by night, student organization leadership by day',
+    body: 'Balancing Informatics Engineering coursework with roles across GenBI Komisariat PNL, HIMATIK, KOMIT, and IECLOP keeps both technical and leadership muscles sharp.',
+  },
+  {
+    tag: '04 · Shortcut Nerd',
+    title: 'Keyboard-first workflow everywhere',
+    body: 'If a web app has a Ctrl+K command palette, I will probably use it more than the navbar—which is exactly why this portfolio has one too.',
+  },
+  {
+    tag: '05 · Clean Systems',
+    title: 'Obsessed with clean schemas & subtle micro-interactions',
+    body: 'Good software feels effortless on the surface only because the database schema, security rules, and UI motion are carefully engineered underneath.',
+  },
+];
+
+function formatEnglishDate(dateStr?: string | null): string {
+  if (!dateStr) return 'Recently';
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }).format(d);
+  } catch {
+    return dateStr;
+  }
+}
+
 export function AboutSection({
   profile,
-  title = 'Tentang Saya',
-  subtitle = 'Latar Belakang & Profil Singkat',
+  title = 'About Me',
+  subtitle = 'Background & Profile',
   highlights,
   cmsStats,
 }: AboutSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const [factIndex, setFactIndex] = useState(0);
+
   const getHighlightIcon = (iconName?: string) => {
     const cls = 'w-4 h-4 text-[var(--pub-accent-text)]';
     switch (iconName?.toLowerCase()) {
@@ -83,30 +131,30 @@ export function AboutSection({
           {
             id: 'ah-1',
             icon_name: 'GraduationCap',
-            title: 'Pendidikan Akademik',
+            title: 'Academic Foundation',
             description:
-              'Mahasiswa Teknik Informatika dengan pemahaman teori komputasi, algoritma, dan rekayasa perangkat lunak.',
+              'Informatics Engineering student grounded in algorithms, computer networks, and structured software engineering.',
           },
           {
             id: 'ah-2',
             icon_name: 'Terminal',
-            title: 'Software & Web Engineering',
+            title: 'Full-Stack Engineering',
             description:
-              'Berpengalaman membangun aplikasi full-stack modern dengan TypeScript, React, Next.js, dan RESTful API.',
+              'Shipping end-to-end web and cross-platform apps with Next.js, React, TypeScript, Flutter, and real-time backends.',
           },
           {
             id: 'ah-3',
             icon_name: 'Database',
-            title: 'Manajemen Data & Keamanan',
+            title: 'Data & Security',
             description:
-              'Perancangan skema relasional, optimasi query PostgreSQL/MySQL, serta integrasi Supabase Auth & RLS.',
+              'Designing normalized PostgreSQL schemas, Row Level Security policies, Supabase Auth, and resilient API workflows.',
           },
           {
             id: 'ah-4',
             icon_name: 'Sparkles',
-            title: 'Desain & Pengalaman Pengguna',
+            title: 'Interactive Craft',
             description:
-              'Mengutamakan kejelasan hierarki visual, aksesibilitas, responsivitas, dan interaksi yang halus.',
+              'Focused on crisp visual hierarchy, tactile motion, accessibility, and fast performance across desktop and mobile.',
           },
         ];
 
@@ -117,6 +165,8 @@ export function AboutSection({
     'Security & Performance Oriented',
   ];
 
+  const activeFact = FUN_FACTS[factIndex];
+
   return (
     <section
       id="about"
@@ -124,145 +174,241 @@ export function AboutSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
-        <div className="mb-10 sm:mb-12">
-          <div className="space-y-2">
-            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
-              01 // {subtitle}
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
-              {title}
-            </h2>
-          </div>
-        </div>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-10 sm:mb-12 space-y-2"
+        >
+          <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+            01 // {subtitle}
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+            {title}
+          </h2>
+        </motion.div>
 
         {/* Asymmetric Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Box 1: Editorial Bio & Principles (8 cols) */}
-          <SpotlightCard className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <p className="font-display text-xl sm:text-2xl font-bold leading-snug text-[var(--pub-text)]">
-                {profile.about_content}
-              </p>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-8"
+          >
+            <SpotlightCard className="h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <p className="font-display text-xl sm:text-2xl font-bold leading-snug text-[var(--pub-text)]">
+                  {profile.about_content}
+                </p>
 
-              <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed">
-                Dalam setiap sistem yang saya bangun, fokus utama bukan sekadar berjalan di layar,
-                melainkan struktur kode yang terawat, arsitektur basis data yang rapi, serta interaksi
-                antarmuka yang cepat dan aksesibel di berbagai perangkat.
-              </p>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--pub-border)] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {principles.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-xs font-medium text-[var(--pub-text)]"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[var(--pub-accent-text)] shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </SpotlightCard>
-
-          {/* Box 2: Widget "Live from CMS" (4 cols) */}
-          <SpotlightCard className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-5">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25">
-                  <Radio className="w-3.5 h-3.5 text-[var(--pub-accent-text)] animate-pulse" aria-hidden="true" />
-                  <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
-                    Live from CMS
-                  </span>
-                </div>
-                <span className="font-mono-tech text-[10px] uppercase text-[var(--pub-text-muted)]">
-                  SYNCED
-                </span>
-              </div>
-
-              <p className="text-xs text-[var(--pub-text-secondary)] leading-relaxed">
-                Seluruh konten publik di halaman ini dirender dinamis dari snapshot publikasi CMS.
-              </p>
-            </div>
-
-            {/* Telemetry Counters */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
-                <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
-                  <span className="font-mono-tech text-[10px] uppercase">Proyek</span>
-                  <FolderKanban className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                </div>
-                <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">
-                  {cmsStats?.projectsCount ?? 0}
+                <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed">
+                  In every project I ship, the goal goes beyond making things work—it is about
+                  maintainable architecture, clean relational data design, and responsive interfaces
+                  that feel genuinely great to use.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
-                <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
-                  <span className="font-mono-tech text-[10px] uppercase">Skills</span>
-                  <Layers className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                </div>
-                <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">
-                  {cmsStats?.skillsCount ?? 0}
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
-                <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
-                  <span className="font-mono-tech text-[10px] uppercase">Sertifikat</span>
-                  <Award className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                </div>
-                <p className="font-display text-2xl font-extrabold text-[var(--pub-text)]">
-                  {cmsStats?.achievementsCount ?? 0}
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
-                <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
-                  <span className="font-mono-tech text-[10px] uppercase">Pengalaman</span>
-                  <Briefcase className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                </div>
-                <p className="font-display text-2xl font-extrabold text-[var(--pub-text)]">
-                  {cmsStats?.experiencesCount ?? 0}
-                </p>
-              </div>
-            </div>
-
-            {/* Last Published Timestamp */}
-            <div className="pt-3.5 border-t border-[var(--pub-border)] flex items-center justify-between gap-2 text-[11px]">
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[var(--pub-text-muted)]">
-                <Clock className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
-                Publikasi terakhir
-              </span>
-              <span className="font-mono-tech font-semibold text-[var(--pub-text)] text-right">
-                {formatDate(cmsStats?.lastUpdated || profile.updated_at)}
-              </span>
-            </div>
-          </SpotlightCard>
-
-          {/* Boxes 3..N: Dynamic Highlight Bento Cards */}
-          {activeHighlights.map((item, idx) => (
-            <SpotlightCard
-              key={item.id}
-              className="lg:col-span-3 sm:col-span-6 p-5 flex flex-col justify-between gap-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-9 h-9 rounded-xl bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/20 flex items-center justify-center">
-                  {getHighlightIcon(item.icon_name)}
-                </div>
-                <span className="font-mono-tech text-[11px] font-semibold text-[var(--pub-text-muted)]">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-              </div>
-
-              <div className="space-y-1.5">
-                <h3 className="font-display font-bold text-base text-[var(--pub-text)]">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[var(--pub-text-secondary)] leading-relaxed">
-                  {item.description}
-                </p>
+              <div className="pt-5 border-t border-[var(--pub-border)] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {principles.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-xs font-medium text-[var(--pub-text)]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[var(--pub-accent-text)] shrink-0" aria-hidden="true" />
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
             </SpotlightCard>
+          </motion.div>
+
+          {/* Box 2: Widget "Live from CMS" (4 cols) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-4"
+          >
+            <SpotlightCard className="h-full p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25">
+                    <Radio className="w-3.5 h-3.5 text-[var(--pub-accent-text)] animate-pulse" aria-hidden="true" />
+                    <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
+                      Live from CMS
+                    </span>
+                  </div>
+                  <span className="font-mono-tech text-[10px] uppercase text-[var(--pub-text-muted)]">
+                    SYNCED
+                  </span>
+                </div>
+
+                <p className="text-xs text-[var(--pub-text-secondary)] leading-relaxed">
+                  All public portfolio data is dynamically served from the live CMS snapshot.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
+                  <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
+                    <span className="font-mono-tech text-[10px] uppercase">Projects</span>
+                    <FolderKanban className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  </div>
+                  <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">
+                    {cmsStats?.projectsCount ?? 0}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
+                  <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
+                    <span className="font-mono-tech text-[10px] uppercase">Skills</span>
+                    <Layers className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  </div>
+                  <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">
+                    {cmsStats?.skillsCount ?? 0}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
+                  <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
+                    <span className="font-mono-tech text-[10px] uppercase">Certificates</span>
+                    <Award className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  </div>
+                  <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">
+                    {cmsStats?.achievementsCount ?? 0}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
+                  <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
+                    <span className="font-mono-tech text-[10px] uppercase">Experience</span>
+                    <Briefcase className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  </div>
+                  <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">
+                    {cmsStats?.experiencesCount ?? 0}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-3.5 border-t border-[var(--pub-border)] flex items-center justify-between gap-2 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[var(--pub-text-muted)]">
+                  <Clock className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                  Last published
+                </span>
+                <span className="font-mono-tech font-semibold text-[var(--pub-text)] text-right">
+                  {formatEnglishDate(cmsStats?.lastUpdated || profile.updated_at)}
+                </span>
+              </div>
+            </SpotlightCard>
+          </motion.div>
+
+          {/* Box 3: Interactive "Fun Facts About Me" Bento Card (12 cols) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.12 }}
+            className="lg:col-span-12"
+          >
+            <SpotlightCard className="p-6 sm:p-7">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-3 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[11px] font-bold uppercase tracking-wider">
+                      <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
+                      Fun Facts About Me
+                    </span>
+                    <span className="font-mono-tech text-xs text-[var(--pub-accent-text)] font-semibold">
+                      {activeFact.tag}
+                    </span>
+                  </div>
+
+                  <div className="min-h-[76px] sm:min-h-[64px]">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeFact.tag}
+                        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
+                        className="space-y-1.5"
+                      >
+                        <h3 className="font-display text-lg sm:text-xl font-extrabold text-[var(--pub-text)]">
+                          {activeFact.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed max-w-3xl">
+                          {activeFact.body}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setFactIndex((prev) => (prev + 1) % FUN_FACTS.length)}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--pub-border-strong)] bg-[var(--pub-surface-elevated)] hover:border-[var(--pub-accent-text)] font-mono-tech text-xs font-semibold text-[var(--pub-text)] transition-colors cursor-pointer"
+                  >
+                    <Shuffle className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                    <span>Next Fact</span>
+                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    {FUN_FACTS.map((f, idx) => (
+                      <button
+                        key={f.tag}
+                        type="button"
+                        onClick={() => setFactIndex(idx)}
+                        aria-label={`Read fun fact ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          idx === factIndex
+                            ? 'w-6 bg-[var(--pub-accent-text)]'
+                            : 'w-2 bg-[var(--pub-border-strong)] hover:bg-[var(--pub-text-muted)]'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </SpotlightCard>
+          </motion.div>
+
+          {/* Boxes 4..N: Dynamic Highlight Bento Cards */}
+          {activeHighlights.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="lg:col-span-3 sm:col-span-6"
+            >
+              <SpotlightCard className="h-full p-5 flex flex-col justify-between gap-4 hover:-translate-y-1">
+                <div className="flex items-center justify-between">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/20 flex items-center justify-center">
+                    {getHighlightIcon(item.icon_name)}
+                  </div>
+                  <span className="font-mono-tech text-[11px] font-semibold text-[var(--pub-text-muted)]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <div className="space-y-1.5">
+                  <h3 className="font-display font-bold text-base text-[var(--pub-text)]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[var(--pub-text-secondary)] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
       </div>

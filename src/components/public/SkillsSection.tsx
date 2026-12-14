@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Skill } from '@/types/database';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import {
@@ -118,28 +119,27 @@ function SkillIcon({ iconName, className = 'w-3.5 h-3.5' }: { iconName?: string 
 
 export function SkillsSection({
   skills,
-  title = 'Keahlian & Teknologi',
-  subtitle = 'Stack Tree & Kompetensi Aktif',
+  title = 'Skills & Tech Stack',
+  subtitle = 'Technologies & Tools',
 }: SkillsSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [showFullCatalog, setShowFullCatalog] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Only show skills enabled/active from CMS
-  const activeSkills = useMemo(() => {
+  const visibleSkills = useMemo(() => {
     return (skills || []).filter((s) => s.is_visible !== false);
   }, [skills]);
 
-  // Group active skills by category in preferred order
   const groupedCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = query
-      ? activeSkills.filter(
+      ? visibleSkills.filter(
           (s) =>
             s.name.toLowerCase().includes(query) ||
             s.category.toLowerCase().includes(query) ||
             (s.description && s.description.toLowerCase().includes(query))
         )
-      : activeSkills;
+      : visibleSkills;
 
     const map = new Map<string, Skill[]>();
     for (const sk of filtered) {
@@ -157,7 +157,7 @@ export function SkillsSection({
       if (idxB !== -1) return 1;
       return a.localeCompare(b);
     });
-  }, [activeSkills, searchQuery]);
+  }, [visibleSkills, searchQuery]);
 
   const getProficiencyDotColor = (label?: string | null) => {
     switch (label?.toLowerCase()) {
@@ -170,14 +170,13 @@ export function SkillsSection({
     }
   };
 
-  // Assign balanced 12-column Bento spans per row (7+5, 5+7)
   const getBentoColSpan = (total: number, index: number) => {
     if (total === 1) return 'lg:col-span-12';
     if (total % 2 === 1 && index === total - 1) return 'lg:col-span-12';
     return index % 4 === 0 || index % 4 === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
   };
 
-  if (activeSkills.length === 0) return null;
+  if (visibleSkills.length === 0) return null;
 
   return (
     <section
@@ -186,7 +185,13 @@ export function SkillsSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+        >
           <div className="space-y-2">
             <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
               02 // {subtitle}
@@ -195,12 +200,11 @@ export function SkillsSection({
               {title}
             </h2>
             <p className="text-sm text-[var(--pub-text-secondary)] max-w-2xl">
-              Teknologi, bahasa pemrograman, dan tools yang saya kuasai.
+              Technologies, languages, and tools I work with.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Quick Search */}
             <div className="relative">
               <Search
                 className="w-3.5 h-3.5 text-[var(--pub-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -210,13 +214,12 @@ export function SkillsSection({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari skill..."
-                aria-label="Cari keahlian aktif"
+                placeholder="Search skills..."
+                aria-label="Search skills"
                 className="pl-8 pr-3 py-2 rounded-xl text-xs bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text)] placeholder:text-[var(--pub-text-muted)] focus:border-[var(--pub-accent-text)] focus:outline-none w-44 sm:w-52"
               />
             </div>
 
-            {/* Toggle Detail Catalog */}
             <button
               type="button"
               onClick={() => setShowFullCatalog((prev) => !prev)}
@@ -225,17 +228,17 @@ export function SkillsSection({
               {showFullCatalog ? (
                 <>
                   <ChevronUp className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
-                  <span>Mode Ringkas</span>
+                  <span>Compact View</span>
                 </>
               ) : (
                 <>
                   <ChevronDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
-                  <span>Lihat Semua Detail</span>
+                  <span>Show All Details</span>
                 </>
               )}
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Proficiency Legend */}
         <div className="flex flex-wrap items-center gap-4 mb-6 font-mono-tech text-[11px] text-[var(--pub-text-muted)]">
@@ -257,94 +260,99 @@ export function SkillsSection({
         {groupedCategories.length === 0 ? (
           <SpotlightCard className="p-10 text-center">
             <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
-              Tidak ada keahlian yang cocok dengan &ldquo;{searchQuery}&rdquo;.
+              No skills matched &ldquo;{searchQuery}&rdquo;.
             </p>
           </SpotlightCard>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {groupedCategories.map(([category, catSkills], idx) => (
-              <SpotlightCard
+              <motion.div
                 key={category}
-                className={`p-5 sm:p-6 ${getBentoColSpan(groupedCategories.length, idx)}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.4, delay: (idx % 3) * 0.05 }}
+                className={getBentoColSpan(groupedCategories.length, idx)}
               >
-                {/* Tree Branch Category Header */}
-                <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[var(--pub-border)]">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono-tech text-xs text-[var(--pub-accent-text)] select-none">
-                      ├─
+                <SpotlightCard className="h-full p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[var(--pub-border)]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono-tech text-xs text-[var(--pub-accent-text)] select-none">
+                        ├─
+                      </span>
+                      <h3 className="font-display font-bold text-base sm:text-lg text-[var(--pub-text)] truncate">
+                        {category}
+                      </h3>
+                    </div>
+                    <span className="font-mono-tech text-[11px] px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
+                      {catSkills.length}
                     </span>
-                    <h3 className="font-display font-bold text-base sm:text-lg text-[var(--pub-text)] truncate">
-                      {category}
-                    </h3>
                   </div>
-                  <span className="font-mono-tech text-[11px] px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
-                    {catSkills.length}
-                  </span>
-                </div>
 
-                {/* Compact Mini-Cards for ALL Active Skills in this Category */}
-                {!showFullCatalog ? (
-                  <div className="flex flex-wrap gap-2">
-                    {catSkills.map((skill) => (
-                      <div
-                        key={skill.id}
-                        title={
-                          skill.description
-                            ? `${skill.name} (${skill.proficiency_label || 'Active'}) — ${skill.description}`
-                            : `${skill.name} (${skill.proficiency_label || 'Active'})`
-                        }
-                        className="group/chip inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors"
-                      >
-                        <span className="text-[var(--pub-accent-text)] shrink-0">
-                          <SkillIcon iconName={skill.icon_name} className="w-3.5 h-3.5" />
-                        </span>
-                        <span className="text-xs font-semibold text-[var(--pub-text)] whitespace-nowrap">
-                          {skill.name}
-                        </span>
-                        {skill.proficiency_label && (
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${getProficiencyDotColor(
-                              skill.proficiency_label
-                            )}`}
-                            aria-label={skill.proficiency_label}
-                          />
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  /* Expanded Detailed Mini-Cards View (still compact, shows description & level) */
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {catSkills.map((skill) => (
-                      <div
-                        key={skill.id}
-                        className="p-3 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors flex flex-col gap-1.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="p-1.5 rounded-lg bg-[var(--pub-accent-soft)] text-[var(--pub-accent-text)] shrink-0">
-                              <SkillIcon iconName={skill.icon_name} className="w-3.5 h-3.5" />
-                            </span>
-                            <span className="font-display font-bold text-xs sm:text-sm text-[var(--pub-text)] truncate">
-                              {skill.name}
-                            </span>
-                          </div>
+                  {!showFullCatalog ? (
+                    <div className="flex flex-wrap gap-2">
+                      {catSkills.map((skill) => (
+                        <motion.div
+                          key={skill.id}
+                          whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                          title={
+                            skill.description
+                              ? `${skill.name} (${skill.proficiency_label || 'Skilled'}) — ${skill.description}`
+                              : skill.name
+                          }
+                          className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors"
+                        >
+                          <span className="text-[var(--pub-accent-text)] shrink-0">
+                            <SkillIcon iconName={skill.icon_name} className="w-3.5 h-3.5" />
+                          </span>
+                          <span className="text-xs font-semibold text-[var(--pub-text)] whitespace-nowrap">
+                            {skill.name}
+                          </span>
                           {skill.proficiency_label && (
-                            <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
-                              {skill.proficiency_label}
-                            </span>
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${getProficiencyDotColor(
+                                skill.proficiency_label
+                              )}`}
+                              aria-label={skill.proficiency_label}
+                            />
+                          )}
+                        </motion.div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {catSkills.map((skill) => (
+                        <div
+                          key={skill.id}
+                          className="p-3 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors flex flex-col gap-1.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="p-1.5 rounded-lg bg-[var(--pub-accent-soft)] text-[var(--pub-accent-text)] shrink-0">
+                                <SkillIcon iconName={skill.icon_name} className="w-3.5 h-3.5" />
+                              </span>
+                              <span className="font-display font-bold text-xs sm:text-sm text-[var(--pub-text)] truncate">
+                                {skill.name}
+                              </span>
+                            </div>
+                            {skill.proficiency_label && (
+                              <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
+                                {skill.proficiency_label}
+                              </span>
+                            )}
+                          </div>
+                          {skill.description && (
+                            <p className="text-[11px] text-[var(--pub-text-secondary)] leading-relaxed">
+                              {skill.description}
+                            </p>
                           )}
                         </div>
-                        {skill.description && (
-                          <p className="text-[11px] text-[var(--pub-text-secondary)] leading-relaxed">
-                            {skill.description}
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </SpotlightCard>
+                      ))}
+                    </div>
+                  )}
+                </SpotlightCard>
+              </motion.div>
             ))}
           </div>
         )}

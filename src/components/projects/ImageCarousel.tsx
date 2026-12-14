@@ -78,12 +78,12 @@ export function ImageCarousel({ images, title }: ImageCarouselProps) {
       <div className="relative aspect-video w-full overflow-hidden">
         <SafeImage
           src={currentImage.storage_path}
-          alt={currentImage.alt_text || `${title} gambar ${safeIndex + 1}`}
+          alt={currentImage.alt_text || `${title} preview ${safeIndex + 1}`}
           fill
           sizes="(max-width: 1024px) 100vw, 1024px"
           priority={safeIndex === 0}
           fallbackLabel={currentImage.alt_text || title}
-          className="object-cover transition-opacity duration-300"
+          className="object-contain bg-[#0B0B0F] transition-opacity duration-300"
         />
 
         {currentImage.caption && (
@@ -98,7 +98,7 @@ export function ImageCarousel({ images, title }: ImageCarouselProps) {
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Gambar sebelumnya"
+            aria-label="Previous image"
             className="absolute left-3 top-1/2 -translate-y-1/2 rounded-xl bg-[#0B0B0F]/75 hover:bg-[#0B0B0F] text-[#F2F2EE] p-2.5 border border-white/15 backdrop-blur-xs transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -106,7 +106,7 @@ export function ImageCarousel({ images, title }: ImageCarouselProps) {
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Gambar berikutnya"
+            aria-label="Next image"
             className="absolute right-3 top-1/2 -translate-y-1/2 rounded-xl bg-[#0B0B0F]/75 hover:bg-[#0B0B0F] text-[#F2F2EE] p-2.5 border border-white/15 backdrop-blur-xs transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
@@ -122,7 +122,7 @@ export function ImageCarousel({ images, title }: ImageCarouselProps) {
                 key={idx}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
-                aria-label={`Pilih gambar ${idx + 1}`}
+                aria-label={`Select image ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
                   safeIndex === idx ? 'w-6 bg-[#C8FF3D]' : 'w-1.5 bg-white/50 hover:bg-white/80'
                 }`}

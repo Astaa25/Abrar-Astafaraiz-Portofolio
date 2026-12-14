@@ -48,7 +48,7 @@ function deriveCaseStudyBlocks(project: Project) {
 
   let problemText = project.short_description;
   let solutionText = project.full_description;
-  let outcomeText = `Berhasil diimplementasikan dalam kategori ${project.category} pada tahun ${project.year} menggunakan ${project.technologies.slice(0, 4).join(', ')} dengan fokus pada keandalan, struktur kode bersih, dan kemudahan penggunaan.`;
+  let outcomeText = `Successfully delivered under ${project.category} in ${project.year} using ${project.technologies.slice(0, 4).join(', ')} with a focus on reliability, clean architecture, and usability.`;
 
   if (paragraphs.length >= 3) {
     problemText = paragraphs[0];
@@ -74,17 +74,17 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
 
   if (!project) {
     return {
-      title: 'Proyek Tidak Ditemukan',
+      title: 'Project Not Found',
     };
   }
 
   const siteTitle = content.settings?.seo?.site_title || 'Abrar Astafaraiz';
 
   return {
-    title: `${project.title} — Studi Kasus | ${siteTitle}`,
+    title: `${project.title} — Case Study | ${siteTitle}`,
     description: project.short_description,
     openGraph: {
-      title: `${project.title} — Studi Kasus`,
+      title: `${project.title} — Case Study`,
       description: project.short_description,
       images: project.cover_image_path ? [{ url: project.cover_image_path }] : undefined,
       type: 'article',
@@ -155,7 +155,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
         project_id: project.id,
         storage_path: project.cover_image_path,
         alt_text: project.title,
-        caption: `Tampilan utama — ${project.title}`,
+        caption: `Overview — ${project.title}`,
         sort_order: 0,
         created_at: project.created_at,
       });
@@ -196,7 +196,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] font-mono-tech text-xs text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
-              <span>Kembali ke Proyek</span>
+              <span>Back to Projects</span>
             </Link>
 
             <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--pub-text-muted)]">
@@ -232,28 +232,28 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
           </header>
 
           {/* Gallery Showcase */}
-          <section aria-label="Galeri proyek">
+          <section aria-label="Project gallery">
             <ImageCarousel images={galleryImages} title={project.title} />
           </section>
 
-          {/* Structured Case Study Bento: Masalah, Solusi, Hasil */}
-          <section aria-label="Detail studi kasus" className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            {/* 1. Masalah & Konteks */}
+          {/* Structured Case Study Bento: Problem, Solution, Stack, Outcome */}
+          <section aria-label="Case study details" className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* 1. Problem & Context */}
             <SpotlightCard className="lg:col-span-6 p-6 sm:p-7 space-y-3">
               <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                 <Target className="w-4 h-4" aria-hidden="true" />
-                <span>01 // Masalah &amp; Konteks</span>
+                <span>01 // Problem &amp; Context</span>
               </div>
               <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed whitespace-pre-line">
                 {problemText}
               </p>
             </SpotlightCard>
 
-            {/* 2. Solusi & Implementasi */}
+            {/* 2. Approach & Solution */}
             <SpotlightCard className="lg:col-span-6 p-6 sm:p-7 space-y-3">
               <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                 <Wrench className="w-4 h-4" aria-hidden="true" />
-                <span>02 // Pendekatan &amp; Solusi</span>
+                <span>02 // Approach &amp; Solution</span>
               </div>
               <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed whitespace-pre-line">
                 {solutionText}
@@ -285,12 +285,12 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
               </div>
             </SpotlightCard>
 
-            {/* 4. Hasil & Dampak */}
+            {/* 4. Outcome & Summary */}
             <SpotlightCard className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                  <span>04 // Hasil &amp; Ringkasan</span>
+                  <span>04 // Outcome &amp; Summary</span>
                 </div>
                 <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed whitespace-pre-line">
                   {outcomeText}
@@ -306,7 +306,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] font-display font-bold text-sm transition-colors"
                   >
-                    <span>Website project ini</span>
+                    <span>Visit Live Project</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>
@@ -317,7 +317,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
           {/* Next / Previous Case Study Navigation */}
           {(prevProject || nextProject) && (
             <nav
-              aria-label="Navigasi antar studi kasus"
+              aria-label="Case study navigation"
               className="pt-8 border-t border-[var(--pub-border)] grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               {prevProject ? (
@@ -327,7 +327,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
                 >
                   <span className="font-mono-tech text-[11px] text-[var(--pub-text-muted)] inline-flex items-center gap-1.5">
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    Studi Kasus Sebelumnya
+                    Previous Case Study
                   </span>
                   <span className="font-display font-bold text-base text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors">
                     {prevProject.title}
@@ -343,7 +343,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyPageProp
                   className="group p-5 rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors flex flex-col sm:items-end text-left sm:text-right gap-1.5"
                 >
                   <span className="font-mono-tech text-[11px] text-[var(--pub-text-muted)] inline-flex items-center gap-1.5">
-                    Studi Kasus Berikutnya
+                    Next Case Study
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                   <span className="font-display font-bold text-base text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors inline-flex items-center gap-1.5">
