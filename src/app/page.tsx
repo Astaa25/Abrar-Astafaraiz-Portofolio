@@ -53,10 +53,11 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] dark:bg-[#10111B] text-[#20233A] dark:text-[#F5F3FF] transition-colors selection:bg-[#EAE7FF] selection:text-[#6C5CE7]">
-      {/* Sticky Navbar */}
+    <div className="min-h-screen bg-[var(--pub-bg)] text-[var(--pub-text)] transition-colors selection:bg-[#C8FF3D] selection:text-[#0B0B0F]">
+      {/* Sticky Compact Navbar + Command Palette */}
       <Navbar
         sections={content.sections}
+        projects={content.projects}
         displayName={content.profile.display_name}
         siteLogoUrl={content.settings?.appearance?.site_logo_url}
         siteLogoInitials={content.settings?.appearance?.site_logo_initials}
@@ -66,7 +67,7 @@ export default async function HomePage() {
       <main>
         {/* Hero Section */}
         {getSectionMeta('hero')?.is_visible !== false && (
-          <HeroSection profile={content.profile} />
+          <HeroSection profile={content.profile} projects={content.projects} />
         )}
 
         {/* About Section */}
@@ -76,6 +77,13 @@ export default async function HomePage() {
             title={getSectionMeta('about')?.title}
             subtitle={getSectionMeta('about')?.subtitle}
             highlights={content.settings?.about_highlights}
+            cmsStats={{
+              projectsCount: content.projects.filter((p) => p.is_visible !== false).length,
+              skillsCount: content.skills.filter((s) => s.is_visible !== false).length,
+              achievementsCount: content.achievements.filter((a) => a.is_visible !== false).length,
+              experiencesCount: content.experiences.filter((e) => e.is_visible !== false).length,
+              lastUpdated: content.lastUpdated || content.profile.updated_at,
+            }}
           />
         )}
 

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Skill } from '@/types/database';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import {
   Code2,
   FileCode2,
@@ -32,11 +33,10 @@ import {
   Coffee,
   Zap,
   HardDrive,
-  Sparkles,
+  ChevronDown,
   ChevronUp,
-  ArrowRight,
+  Search,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
 
 interface SkillsSectionProps {
   skills: Skill[];
@@ -44,313 +44,312 @@ interface SkillsSectionProps {
   subtitle?: string;
 }
 
+const PREFERRED_ORDER = [
+  'Programming Languages',
+  'Web Development',
+  'Database Management',
+  'Network & Security',
+  'UI/UX Design',
+  'Tools & Platforms',
+];
+
+function SkillIcon({ iconName, className = 'w-3.5 h-3.5' }: { iconName?: string | null; className?: string }) {
+  switch (iconName?.toLowerCase()) {
+    case 'code2':
+      return <Code2 className={className} />;
+    case 'filecode2':
+      return <FileCode2 className={className} />;
+    case 'terminal':
+      return <Terminal className={className} />;
+    case 'filecode':
+      return <FileCode className={className} />;
+    case 'cpu':
+      return <Cpu className={className} />;
+    case 'layers':
+      return <Layers className={className} />;
+    case 'atom':
+      return <Atom className={className} />;
+    case 'server':
+      return <Server className={className} />;
+    case 'palette':
+      return <Palette className={className} />;
+    case 'database':
+      return <Database className={className} />;
+    case 'shieldcheck':
+      return <ShieldCheck className={className} />;
+    case 'databasezap':
+      return <DatabaseZap className={className} />;
+    case 'gitbranch':
+      return <GitBranch className={className} />;
+    case 'box':
+      return <Box className={className} />;
+    case 'terminalsquare':
+      return <TerminalSquare className={className} />;
+    case 'layout':
+      return <Layout className={className} />;
+    case 'network':
+      return <Network className={className} />;
+    case 'router':
+      return <Router className={className} />;
+    case 'activity':
+      return <Activity className={className} />;
+    case 'shieldalert':
+      return <ShieldAlert className={className} />;
+    case 'image':
+      return <ImageIcon className={className} />;
+    case 'pentool':
+      return <PenTool className={className} />;
+    case 'video':
+      return <Video className={className} />;
+    case 'film':
+      return <Film className={className} />;
+    case 'music':
+      return <Music className={className} />;
+    case 'coffee':
+      return <Coffee className={className} />;
+    case 'zap':
+      return <Zap className={className} />;
+    case 'harddrive':
+      return <HardDrive className={className} />;
+    default:
+      return <Wrench className={className} />;
+  }
+}
+
 export function SkillsSection({
   skills,
   title = 'Keahlian & Teknologi',
-  subtitle = 'Teknologi & Tools yang Dikuasai',
+  subtitle = 'Stack Tree & Kompetensi Aktif',
 }: SkillsSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [showFullCatalog, setShowFullCatalog] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // Restore active category on client mount
-  useEffect(() => {
-    try {
-      const savedCategory = sessionStorage.getItem('abrar_skills_active_category');
-      if (savedCategory) {
-        setActiveCategory(savedCategory);
-      }
-    } catch {}
-  }, []);
+  // Only show skills enabled/active from CMS
+  const activeSkills = useMemo(() => {
+    return (skills || []).filter((s) => s.is_visible !== false);
+  }, [skills]);
 
-  const handleSelectCategory = (cat: string) => {
-    setActiveCategory(cat);
-    setIsExpanded(false);
-    try {
-      sessionStorage.setItem('abrar_skills_active_category', cat);
-    } catch {}
-  };
+  // Group active skills by category in preferred order
+  const groupedCategories = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = query
+      ? activeSkills.filter(
+          (s) =>
+            s.name.toLowerCase().includes(query) ||
+            s.category.toLowerCase().includes(query) ||
+            (s.description && s.description.toLowerCase().includes(query))
+        )
+      : activeSkills;
 
-  // Standard ordered technical categories per original PRD
-  const preferredOrder = [
-    'Programming Languages',
-    'Web Development',
-    'Database Management',
-    'Network & Security',
-    'UI/UX Design',
-    'Tools & Platforms',
-  ];
-
-  const presentCategories = Array.from(new Set((skills || []).map((s) => s.category)));
-
-  presentCategories.sort((a, b) => {
-    const idxA = preferredOrder.indexOf(a);
-    const idxB = preferredOrder.indexOf(b);
-    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-    if (idxA !== -1) return -1;
-    if (idxB !== -1) return 1;
-    return a.localeCompare(b);
-  });
-
-  const categories = ['all', ...presentCategories];
-
-  const filteredSkills =
-    activeCategory === 'all'
-      ? (skills || [])
-      : (skills || []).filter((s) => s.category.toLowerCase() === activeCategory.toLowerCase());
-
-  // If not expanded and there are more than 8 skills:
-  // Show 7 skills, and 1 "Lihat Selengkapnya / +X Lainnya" card (total 8 cards = 2 full rows in 4-col grid)
-  const shouldLimit = !isExpanded && filteredSkills.length > 8;
-  const visibleSkills = shouldLimit ? filteredSkills.slice(0, 7) : filteredSkills;
-  const remainingCount = filteredSkills.length - 7;
-
-  const getIcon = (iconName?: string | null) => {
-    switch (iconName?.toLowerCase()) {
-      case 'code2':
-        return <Code2 className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'filecode2':
-        return <FileCode2 className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'terminal':
-        return <Terminal className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'filecode':
-        return <FileCode className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'cpu':
-        return <Cpu className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />;
-      case 'layers':
-        return <Layers className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'atom':
-        return <Atom className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'server':
-        return <Server className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'palette':
-        return <Palette className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'database':
-        return <Database className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'shieldcheck':
-        return <ShieldCheck className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'databasezap':
-        return <DatabaseZap className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />;
-      case 'gitbranch':
-        return <GitBranch className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'box':
-        return <Box className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'terminalsquare':
-        return <TerminalSquare className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'layout':
-        return <Layout className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'network':
-        return <Network className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'router':
-        return <Router className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'activity':
-        return <Activity className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'shieldalert':
-        return <ShieldAlert className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'image':
-        return <ImageIcon className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />;
-      case 'pentool':
-        return <PenTool className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'video':
-        return <Video className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'film':
-        return <Film className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'music':
-        return <Music className="w-5 h-5 text-[#7966D9] dark:text-[#B7A7FF]" />;
-      case 'coffee':
-        return <Coffee className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      case 'zap':
-        return <Zap className="w-5 h-5 text-[#177A56] dark:text-[#65D6A6]" />;
-      case 'harddrive':
-        return <HardDrive className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
-      default:
-        return <Wrench className="w-5 h-5 text-[#5846DE] dark:text-[#A99BFF]" />;
+    const map = new Map<string, Skill[]>();
+    for (const sk of filtered) {
+      const cat = sk.category || 'Other Technical Skills';
+      const list = map.get(cat) || [];
+      list.push(sk);
+      map.set(cat, list);
     }
-  };
 
-  const getProficiencyBadgeVariant = (label?: string | null) => {
+    return Array.from(map.entries()).sort(([a], [b]) => {
+      const idxA = PREFERRED_ORDER.indexOf(a);
+      const idxB = PREFERRED_ORDER.indexOf(b);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a.localeCompare(b);
+    });
+  }, [activeSkills, searchQuery]);
+
+  const getProficiencyDotColor = (label?: string | null) => {
     switch (label?.toLowerCase()) {
       case 'advanced':
-        return 'violet';
+        return 'bg-[var(--pub-accent-text)]';
       case 'proficient':
-        return 'mint';
+        return 'bg-[var(--pub-text)]';
       default:
-        return 'neutral';
+        return 'bg-[var(--pub-text-muted)]';
     }
   };
 
-  return (
-    <section id="skills" className="py-24 bg-[#F7F8FC] dark:bg-[#1B1C2A] transition-colors border-t border-[#E6E7F0]/60 dark:border-[#353449]/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#5846DE] dark:text-[#A99BFF]">
-            {subtitle}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#181A2A] dark:text-[#F5F3FF]">
-            {title}
-          </h2>
-          <div className="w-16 h-1 rounded-full gradient-aurora mx-auto mt-2" />
-        </div>
+  // Assign balanced 12-column Bento spans per row (7+5, 5+7)
+  const getBentoColSpan = (total: number, index: number) => {
+    if (total === 1) return 'lg:col-span-12';
+    if (total % 2 === 1 && index === total - 1) return 'lg:col-span-12';
+    return index % 4 === 0 || index % 4 === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
+  };
 
-        {/* Category Filter Pills: 4 on top, 3 centered below */}
-        <div className="flex flex-col items-center gap-2.5 mb-12 max-w-5xl mx-auto px-1">
-          {/* Row 1 (4 kategori teratas, rata tengah) */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            {categories.slice(0, 4).map((cat) => {
-              const isActive = activeCategory.toLowerCase() === cat.toLowerCase();
-              return (
-                <button
-                  key={cat}
-                  suppressHydrationWarning
-                  onClick={() => handleSelectCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap border ${
-                    isActive
-                      ? 'bg-[#5846DE] text-white border-[#5846DE] shadow-sm dark:bg-[#7966D9] dark:border-[#7966D9] dark:text-white'
-                      : 'bg-white dark:bg-[#10111B] text-[#4F526B] dark:text-[#C4C2D8] border-[#D4D6E6] dark:border-[#353449] hover:border-[#5846DE] dark:hover:border-[#7966D9]'
-                  }`}
-                >
-                  {cat === 'all' ? 'Semua Keahlian' : cat}
-                </button>
-              );
-            })}
+  if (activeSkills.length === 0) return null;
+
+  return (
+    <section
+      id="skills"
+      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header + Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="space-y-2">
+            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+              02 // {subtitle}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+              {title}
+            </h2>
+            <p className="text-sm text-[var(--pub-text-secondary)] max-w-2xl">
+              Seluruh <strong className="text-[var(--pub-text)]">{activeSkills.length} keahlian aktif</strong>{' '}
+              dikelompokkan per kategori sebagai <em>stack tree</em> ringkas dengan kartu mini.
+            </p>
           </div>
 
-          {/* Row 2 (3 sisa kategori di bawah, rata tengah) */}
-          {categories.length > 4 && (
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-              {categories.slice(4).map((cat) => {
-                const isActive = activeCategory.toLowerCase() === cat.toLowerCase();
-                return (
-                  <button
-                    key={cat}
-                    suppressHydrationWarning
-                    onClick={() => handleSelectCategory(cat)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap border ${
-                      isActive
-                        ? 'bg-[#5846DE] text-white border-[#5846DE] shadow-sm dark:bg-[#7966D9] dark:border-[#7966D9] dark:text-white'
-                        : 'bg-white dark:bg-[#10111B] text-[#4F526B] dark:text-[#C4C2D8] border-[#D4D6E6] dark:border-[#353449] hover:border-[#5846DE] dark:hover:border-[#7966D9]'
-                    }`}
-                  >
-                    {cat === 'all' ? 'Semua Keahlian' : cat}
-                  </button>
-                );
-              })}
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Quick Search */}
+            <div className="relative">
+              <Search
+                className="w-3.5 h-3.5 text-[var(--pub-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari skill..."
+                aria-label="Cari keahlian aktif"
+                className="pl-8 pr-3 py-2 rounded-xl text-xs bg-[var(--pub-surface)] border border-[var(--pub-border)] text-[var(--pub-text)] placeholder:text-[var(--pub-text-muted)] focus:border-[var(--pub-accent-text)] focus:outline-none w-44 sm:w-52"
+              />
             </div>
-          )}
-        </div>
 
-        {/* Info Counter */}
-        <div className="flex items-center justify-between mb-6 px-1 text-xs text-[#706981] dark:text-[#A096B5]">
-          <span>
-            Menampilkan{' '}
-            <strong className="text-[#5846DE] dark:text-[#A99BFF]">
-              {shouldLimit ? '8' : filteredSkills.length}
-            </strong>{' '}
-            dari {filteredSkills.length} keahlian
-          </span>
-          {shouldLimit && (
-            <span className="hidden sm:inline text-[#706981] dark:text-[#A096B5]">
-              Klik kartu ke-8 untuk membuka seluruh keahlian
-            </span>
-          )}
-        </div>
-
-        {/* Skills Cards Grid (Format Semula: Lega, Luas, Mewah) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {visibleSkills.map((skill) => (
-            <div
-              key={skill.id}
-              className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#10111B] border border-[#E6E7F0] dark:border-[#353449] hover:border-[#C9C0FF] dark:hover:border-[#6C5CE7]/50 shadow-xs hover:shadow-lg transition-all hover:-translate-y-1.5 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="p-3 rounded-xl bg-[#EAE7FF] dark:bg-[#302B4D] shrink-0 text-[#5846DE] dark:text-[#A99BFF] group-hover:scale-105 transition-transform">
-                    {getIcon(skill.icon_name)}
-                  </div>
-                  {skill.proficiency_label && (
-                    <Badge variant={getProficiencyBadgeVariant(skill.proficiency_label)}>
-                      {skill.proficiency_label}
-                    </Badge>
-                  )}
-                </div>
-
-                <h3 className="font-extrabold text-base sm:text-lg text-[#181A2A] dark:text-[#F5F3FF]">
-                  {skill.name}
-                </h3>
-                <span className="text-xs font-semibold text-[#5846DE] dark:text-[#A99BFF] block mt-0.5">
-                  {skill.category}
-                </span>
-
-                {skill.description && (
-                  <p className="text-xs text-[#4F526B] dark:text-[#C4C2D8] mt-2.5 leading-relaxed">
-                    {skill.description}
-                  </p>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {/* Card ke-8: Kartu Interaktif "Lihat Selengkapnya / +X Lainnya" */}
-          {shouldLimit && (
-            <div
-              onClick={() => setIsExpanded(true)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') setIsExpanded(true);
-              }}
-              className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#EDE8FF]/70 via-[#F7F5FF] to-[#DDF7F0]/40 dark:from-[#352D4A]/60 dark:via-[#1B1C2A] dark:to-[#234A43]/30 border-2 border-dashed border-[#7966D9]/50 hover:border-[#5846DE] dark:border-[#B7A7FF]/50 dark:hover:border-[#A99BFF] hover:shadow-xl hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between group min-h-[190px]"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="p-3 rounded-xl bg-[#5846DE] text-white dark:bg-[#7966D9] shadow-sm group-hover:scale-110 transition-transform">
-                    <Sparkles className="w-5 h-5 animate-pulse" />
-                  </div>
-                  <Badge variant="violet" className="font-extrabold text-xs">
-                    +{remainingCount} Lainnya
-                  </Badge>
-                </div>
-
-                <h3 className="font-extrabold text-base sm:text-lg text-[#181A2A] dark:text-[#F5F3FF] group-hover:text-[#5846DE] dark:group-hover:text-[#A99BFF] transition-colors">
-                  Lihat Selengkapnya
-                </h3>
-                <span className="text-xs font-semibold text-[#5846DE] dark:text-[#A99BFF] block mt-0.5">
-                  Katalog Lengkap Keahlian
-                </span>
-
-                <p className="text-xs text-[#4F526B] dark:text-[#C4C2D8] mt-2.5 leading-relaxed">
-                  Buka dan jelajahi seluruh {filteredSkills.length} teknologi dan kompetensi teknis yang dikuasai.
-                </p>
-              </div>
-
-              <div className="pt-4 flex items-center gap-2 text-xs font-bold text-[#5846DE] dark:text-[#A99BFF] group-hover:translate-x-1.5 transition-transform">
-                <span>Buka +{remainingCount} Keahlian</span>
-                <ArrowRight className="w-4 h-4" />
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Tombol Ciutkan saat Sedang Terbuka Penuh */}
-        {isExpanded && filteredSkills.length > 8 && (
-          <div className="mt-12 text-center">
+            {/* Toggle Detail Catalog */}
             <button
-              onClick={() => {
-                setIsExpanded(false);
-                const section = document.getElementById('skills');
-                if (section) {
-                  section.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-[#1B1C2A] border border-[#D4D6E6] dark:border-[#353449] text-xs sm:text-sm font-bold text-[#5846DE] dark:text-[#A99BFF] hover:bg-[#F0EDFA] dark:hover:bg-[#2D263D] shadow-xs hover:shadow-md transition-all cursor-pointer"
+              type="button"
+              onClick={() => setShowFullCatalog((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono-tech font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer"
             >
-              <ChevronUp className="w-4 h-4" />
-              <span>Tampilkan Lebih Sedikit (Ciutkan ke 8)</span>
+              {showFullCatalog ? (
+                <>
+                  <ChevronUp className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
+                  <span>Mode Ringkas</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
+                  <span>Lihat Semua Detail</span>
+                </>
+              )}
             </button>
+          </div>
+        </div>
+
+        {/* Proficiency Legend */}
+        <div className="flex flex-wrap items-center gap-4 mb-6 font-mono-tech text-[11px] text-[var(--pub-text-muted)]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[var(--pub-accent-text)]" />
+            Advanced
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[var(--pub-text)]" />
+            Proficient
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[var(--pub-text-muted)]" />
+            Familiar
+          </span>
+        </div>
+
+        {/* Bento Stack Tree Grid */}
+        {groupedCategories.length === 0 ? (
+          <SpotlightCard className="p-10 text-center">
+            <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
+              Tidak ada keahlian aktif yang cocok dengan &ldquo;{searchQuery}&rdquo;.
+            </p>
+          </SpotlightCard>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {groupedCategories.map(([category, catSkills], idx) => (
+              <SpotlightCard
+                key={category}
+                className={`p-5 sm:p-6 ${getBentoColSpan(groupedCategories.length, idx)}`}
+              >
+                {/* Tree Branch Category Header */}
+                <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[var(--pub-border)]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-mono-tech text-xs text-[var(--pub-accent-text)] select-none">
+                      ├─
+                    </span>
+                    <h3 className="font-display font-bold text-base sm:text-lg text-[var(--pub-text)] truncate">
+                      {category}
+                    </h3>
+                  </div>
+                  <span className="font-mono-tech text-[11px] px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
+                    {catSkills.length} aktif
+                  </span>
+                </div>
+
+                {/* Compact Mini-Cards for ALL Active Skills in this Category */}
+                {!showFullCatalog ? (
+                  <div className="flex flex-wrap gap-2">
+                    {catSkills.map((skill) => (
+                      <div
+                        key={skill.id}
+                        title={
+                          skill.description
+                            ? `${skill.name} (${skill.proficiency_label || 'Active'}) — ${skill.description}`
+                            : `${skill.name} (${skill.proficiency_label || 'Active'})`
+                        }
+                        className="group/chip inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors"
+                      >
+                        <span className="text-[var(--pub-accent-text)] shrink-0">
+                          <SkillIcon iconName={skill.icon_name} className="w-3.5 h-3.5" />
+                        </span>
+                        <span className="text-xs font-semibold text-[var(--pub-text)] whitespace-nowrap">
+                          {skill.name}
+                        </span>
+                        {skill.proficiency_label && (
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${getProficiencyDotColor(
+                              skill.proficiency_label
+                            )}`}
+                            aria-label={skill.proficiency_label}
+                          />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  /* Expanded Detailed Mini-Cards View (still compact, shows description & level) */
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {catSkills.map((skill) => (
+                      <div
+                        key={skill.id}
+                        className="p-3 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] hover:border-[var(--pub-accent-text)] transition-colors flex flex-col gap-1.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="p-1.5 rounded-lg bg-[var(--pub-accent-soft)] text-[var(--pub-accent-text)] shrink-0">
+                              <SkillIcon iconName={skill.icon_name} className="w-3.5 h-3.5" />
+                            </span>
+                            <span className="font-display font-bold text-xs sm:text-sm text-[var(--pub-text)] truncate">
+                              {skill.name}
+                            </span>
+                          </div>
+                          {skill.proficiency_label && (
+                            <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
+                              {skill.proficiency_label}
+                            </span>
+                          )}
+                        </div>
+                        {skill.description && (
+                          <p className="text-[11px] text-[var(--pub-text-secondary)] leading-relaxed">
+                            {skill.description}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </SpotlightCard>
+            ))}
           </div>
         )}
       </div>
     </section>
   );
 }
-

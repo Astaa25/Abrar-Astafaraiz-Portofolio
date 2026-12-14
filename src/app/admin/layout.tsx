@@ -51,7 +51,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.push(`/admin-login?redirect=${encodeURIComponent(pathname)}`);
+      router.push(`/adalah/login?redirect=${encodeURIComponent(pathname)}`);
     }
   }, [isAuthenticated, isLoading, router, pathname]);
 
@@ -100,7 +100,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5FF] dark:bg-[#171421] text-[#39324E] dark:text-[#F7F3FF] flex">
+    <div className="admin-font min-h-screen bg-[#F7F5FF] dark:bg-[#171421] text-[#39324E] dark:text-[#F7F3FF] flex">
       {/* Desktop Sidebar (Lavender Studio styling) */}
       <aside className="hidden lg:flex w-64 flex-col fixed inset-y-0 left-0 bg-white dark:bg-[#211D2D] border-r border-[#E6E0F1] dark:border-[#3B334D] z-30">
         {/* Brand Header */}

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -15,64 +16,78 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const PUBLIC_THEME_KEY = 'abrar_public_theme_pref';
 const ADMIN_THEME_KEY = 'abrar_admin_theme_pref';
+const THEME_EVENT = 'abrar-theme-change';
+
+function isAdminPath(pathname: string): boolean {
+  return pathname.startsWith('/admin') || pathname.startsWith('/adalah');
+}
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getPublicThemeSnapshot(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(PUBLIC_THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {}
+  return 'dark';
+}
+
+function getAdminThemeSnapshot(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(ADMIN_THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {}
+  return 'light';
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [publicTheme, setPublicTheme] = useState<ThemeMode>('light');
-  const [adminTheme, setAdminTheme] = useState<ThemeMode>('light');
+  const pathname = usePathname();
+  const publicTheme = useSyncExternalStore<ThemeMode>(
+    subscribeTheme,
+    getPublicThemeSnapshot,
+    () => 'dark'
+  );
+  const adminTheme = useSyncExternalStore<ThemeMode>(
+    subscribeTheme,
+    getAdminThemeSnapshot,
+    () => 'light'
+  );
 
   useEffect(() => {
-    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    const isAdmin = isAdminPath(pathname || '/');
+    document.documentElement.setAttribute('data-public-theme', publicTheme);
+    document.documentElement.setAttribute('data-admin-theme', adminTheme);
 
-    // Read saved public theme
-    const savedPublic = localStorage.getItem(PUBLIC_THEME_KEY) as ThemeMode | null;
-    const initialPublic = (savedPublic === 'dark' || savedPublic === 'light') ? savedPublic : 'light';
-    setPublicTheme(initialPublic);
-    document.documentElement.setAttribute('data-public-theme', initialPublic);
-
-    // Read saved admin theme
-    const savedAdmin = localStorage.getItem(ADMIN_THEME_KEY) as ThemeMode | null;
-    const initialAdmin = (savedAdmin === 'dark' || savedAdmin === 'light') ? savedAdmin : 'light';
-    setAdminTheme(initialAdmin);
-    document.documentElement.setAttribute('data-admin-theme', initialAdmin);
-
-    // Apply dark class based on current active view
-    const shouldBeDark = isAdmin ? initialAdmin === 'dark' : initialPublic === 'dark';
+    const shouldBeDark = isAdmin ? adminTheme === 'dark' : publicTheme === 'dark';
     if (shouldBeDark) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
-  }, []);
+  }, [pathname, publicTheme, adminTheme]);
 
-  const togglePublicTheme = () => {
-    const next = publicTheme === 'light' ? 'dark' : 'light';
-    setPublicTheme(next);
-    localStorage.setItem(PUBLIC_THEME_KEY, next);
-    document.documentElement.setAttribute('data-public-theme', next);
-    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-    if (!isAdmin) {
-      if (next === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    }
-  };
+  const togglePublicTheme = useCallback(() => {
+    const next: ThemeMode = publicTheme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem(PUBLIC_THEME_KEY, next);
+      window.dispatchEvent(new Event(THEME_EVENT));
+    } catch {}
+  }, [publicTheme]);
 
-  const toggleAdminTheme = () => {
-    const next = adminTheme === 'light' ? 'dark' : 'light';
-    setAdminTheme(next);
-    localStorage.setItem(ADMIN_THEME_KEY, next);
-    document.documentElement.setAttribute('data-admin-theme', next);
-    const isAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-    if (isAdmin) {
-      if (next === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    }
-  };
+  const toggleAdminTheme = useCallback(() => {
+    const next: ThemeMode = adminTheme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem(ADMIN_THEME_KEY, next);
+      window.dispatchEvent(new Event(THEME_EVENT));
+    } catch {}
+  }, [adminTheme]);
 
   return (
     <ThemeContext.Provider

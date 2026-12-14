@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { SocialLink, ContactInfoSettings } from '@/types/database';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Mail, ArrowUpRight, MapPin, Copy, Check, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/ui/SocialIcons';
 
@@ -16,7 +17,7 @@ export function ContactSection({
   socialLinks,
   contactInfo,
   title = 'Hubungi Saya',
-  subtitle = 'Informasi Kontak & Media Sosial',
+  subtitle = 'Contact & Direct Channels',
 }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
@@ -47,113 +48,128 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#F7F8FC] dark:bg-[#1B1C2A] transition-colors relative overflow-hidden border-t border-[#E6E7F0]/60 dark:border-[#353449]/60">
-      {/* Decorative Aura */}
-      <div
-        className="absolute bottom-0 right-1/4 w-[450px] h-[450px] rounded-full bg-[#EAE7FF]/50 dark:bg-[#302B4D]/30 blur-[120px] pointer-events-none -z-10"
-        aria-hidden="true"
-      />
-
+    <section
+      id="contact"
+      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#5846DE] dark:text-[#A99BFF]">
-            {subtitle}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#181A2A] dark:text-[#F5F3FF]">
-            {title}
-          </h2>
-          <div className="w-16 h-1 rounded-full gradient-aurora mx-auto mt-2" />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="space-y-2">
+            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+              06 // {subtitle}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+              {title}
+            </h2>
+          </div>
+          <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
+            Terbuka untuk kolaborasi proyek, diskusi arsitektur, &amp; peluang teknis.
+          </p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="rounded-3xl bg-white dark:bg-[#10111B] border border-[#D4D6E6] dark:border-[#353449] p-8 sm:p-12 shadow-xl">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              {/* Left Column: Direct Introduction & Details */}
-              <div className="md:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAE7FF] text-[#5846DE] dark:bg-[#302B4D] dark:text-[#A99BFF] text-xs font-bold">
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Kontak & Diskusi</span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#181A2A] dark:text-[#F5F3FF] leading-snug">
-                  {contactInfo.cta_heading || 'Hubungi Saya Langsung'}
-                </h3>
-
-                <p className="text-sm sm:text-base text-[#33364D] dark:text-[#C4C2D8] leading-relaxed">
-                  {contactInfo.cta_subtext ||
-                    'Jika Anda ingin berdiskusi seputar rekayasa perangkat lunak, menanyakan proyek, atau sekadar ingin saling terhubung, silakan hubungi saya melalui saluran kontak di bawah:'}
-                </p>
-
-                <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-[#4F526B] dark:text-[#9A99B5]">
-                  <MapPin className="w-4 h-4 text-[#177A56] dark:text-[#65D6A6]" />
-                  <span>{contactInfo.location || 'Indonesia'} • Mahasiswa Teknik Informatika</span>
-                </div>
+        {/* Contact Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Primary Pitch Bento Box (7 cols) */}
+          <SpotlightCard className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--pub-accent-soft)] border border-[var(--pub-accent-text)]/25 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--pub-accent-text)]">
+                <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Direct Channel</span>
               </div>
 
-              {/* Right Column: Direct Email Card & Social Profiles */}
-              <div className="md:col-span-5 flex flex-col space-y-3">
-                {/* Main Email Action Card */}
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-[#5846DE] to-[#7966D9] text-white shadow-md">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold text-white/80 uppercase tracking-wider">
-                      Alamat Email
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      title="Salin alamat email"
-                      className="inline-flex items-center gap-1 text-[11px] font-bold bg-white/20 hover:bg-white/30 text-white px-2 py-0.5 rounded-md transition-colors cursor-pointer"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="w-3 h-3 text-[#65D6A6]" />
-                          <span>Tersalin!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" />
-                          <span>Salin</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <div className="font-extrabold text-sm sm:text-base break-all mb-3">
-                    {contactInfo.email}
-                  </div>
-                  <a
-                    href={`mailto:${contactInfo.email}`}
-                    className="inline-flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-white text-[#5846DE] hover:bg-[#F7F8FC] font-bold text-xs transition-colors shadow-2xs cursor-pointer"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Kirim Email Sekarang</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[var(--pub-text)]">
+                {contactInfo.cta_heading || 'Mari Bangun Sesuatu yang Berdampak.'}
+              </h3>
 
-                {/* Social Profiles Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  {socialLinks.map((s) => (
-                    <a
-                      key={s.id}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 rounded-xl border border-[#D4D6E6] hover:border-[#6C5CE7] bg-[#F7F8FC] hover:bg-[#EAE7FF]/40 text-[#181A2A] dark:border-[#353449] dark:bg-[#1B1C2A] dark:text-[#F5F3FF] dark:hover:border-[#A99BFF] transition-all text-xs font-semibold group"
-                    >
-                      <div className="flex items-center gap-2.5 truncate">
-                        <div className="text-[#5846DE] dark:text-[#A99BFF]">
-                          {getIcon(s.icon_name || s.platform)}
-                        </div>
-                        <span className="truncate">{s.label}</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#928AA5] group-hover:text-[#5846DE] dark:group-hover:text-[#A99BFF] transition-colors shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </div>
+              <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed max-w-xl">
+                {contactInfo.cta_subtext ||
+                  'Jika Anda ingin berdiskusi seputar rekayasa perangkat lunak, menanyakan proyek, atau ingin berkolaborasi, silakan hubungi saya langsung melalui saluran di samping.'}
+              </p>
             </div>
+
+            <div className="pt-4 border-t border-[var(--pub-border)] flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[var(--pub-text-muted)]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-[var(--pub-text)]">
+                <MapPin className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
+                {contactInfo.location || 'Indonesia'}
+              </span>
+              <span className="px-3 py-1.5 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
+                WIB (UTC+7)
+              </span>
+            </div>
+          </SpotlightCard>
+
+          {/* Signal Lime Email Action Bento Box (5 cols) */}
+          <div className="lg:col-span-5 rounded-2xl p-6 sm:p-8 bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex flex-col justify-between gap-6 border border-black/10">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider opacity-80">
+                  Email Langsung
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/10 hover:bg-black/20 font-mono-tech text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Tersalin</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Salin</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <p className="font-mono-tech font-bold text-base sm:text-lg break-all leading-snug">
+                {contactInfo.email}
+              </p>
+            </div>
+
+            <a
+              href={`mailto:${contactInfo.email}`}
+              className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-[#0B0B0F] hover:bg-[#1B1B24] text-[#F2F2EE] font-display font-bold text-sm transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#C8FF3D]" aria-hidden="true" />
+                <span>Kirim Email Sekarang</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-[#C8FF3D]" />
+            </a>
           </div>
+
+          {/* Social Channel Bento Tiles */}
+          {socialLinks.map((s) => (
+            <div key={s.id} className="lg:col-span-3 sm:col-span-6">
+              <SpotlightCard className="h-full">
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col justify-between gap-4 p-5 h-full group/link"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] flex items-center justify-center text-[var(--pub-accent-text)] group-hover/link:border-[var(--pub-accent-text)] transition-colors">
+                      {getIcon(s.icon_name || s.platform)}
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--pub-text-muted)] group-hover/link:text-[var(--pub-accent-text)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
+                  </div>
+                  <div>
+                    <p className="font-display font-bold text-sm text-[var(--pub-text)]">
+                      {s.label}
+                    </p>
+                    <p className="font-mono-tech text-[11px] text-[var(--pub-text-muted)] truncate mt-0.5">
+                      {s.url.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '')}
+                    </p>
+                  </div>
+                </a>
+              </SpotlightCard>
+            </div>
+          ))}
         </div>
       </div>
     </section>

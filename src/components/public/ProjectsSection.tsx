@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 import { Project } from '@/types/database';
 import { ProjectCard } from '@/components/projects/ProjectCard';
-import { ProjectModal } from '@/components/projects/ProjectModal';
-import { Sparkles } from 'lucide-react';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { FolderGit2 } from 'lucide-react';
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -15,75 +15,80 @@ interface ProjectsSectionProps {
 export function ProjectsSection({
   projects,
   title = 'Proyek Pilihan',
-  subtitle = 'Karya & Proyek Terpilih',
+  subtitle = 'Editorial Case Studies',
 }: ProjectsSectionProps) {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filterCategory, setFilterCategory] = useState<string>('all');
+  // Show ALL visible projects from CMS (no truncation)
+  const visibleProjects = useMemo(
+    () => (projects || []).filter((p) => p.is_visible !== false),
+    [projects]
+  );
 
-  const categories = ['all', 'Web Development', 'Software Development'];
-
-  const filteredProjects =
-    filterCategory === 'all'
-      ? projects
-      : projects.filter((p) => p.category.toLowerCase() === filterCategory.toLowerCase());
+  // Pick 1 primary featured project + render all remaining projects below
+  const { featuredProject, remainingProjects } = useMemo(() => {
+    if (visibleProjects.length === 0) {
+      return { featuredProject: null, remainingProjects: [] as Project[] };
+    }
+    const featuredIdx = visibleProjects.findIndex((p) => p.is_featured);
+    const chosenIdx = featuredIdx !== -1 ? featuredIdx : 0;
+    const featured = visibleProjects[chosenIdx];
+    const rest = visibleProjects.filter((_, idx) => idx !== chosenIdx);
+    return { featuredProject: featured, remainingProjects: rest };
+  }, [visibleProjects]);
 
   return (
-    <section id="projects" className="py-24 bg-white dark:bg-[#10111B] transition-colors">
+    <section
+      id="projects"
+      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#6C5CE7] dark:text-[#A99BFF]">
-            {subtitle}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#20233A] dark:text-[#F5F3FF]">
-            {title}
-          </h2>
-          <div className="w-16 h-1 rounded-full gradient-aurora mx-auto mt-2" />
-        </div>
-
-        {/* Filter Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilterCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                filterCategory.toLowerCase() === cat.toLowerCase()
-                  ? 'bg-[#6C5CE7] text-white shadow-sm dark:bg-[#A99BFF] dark:text-[#10111B]'
-                  : 'bg-[#F7F8FC] dark:bg-[#1B1C2A] text-[#62647A] dark:text-[#C4C2D8] border border-[#E6E7F0] dark:border-[#353449] hover:border-[#6C5CE7]'
-              }`}
-            >
-              {cat === 'all' ? 'Semua Proyek' : cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Grid */}
-        {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 p-8 rounded-2xl bg-[#F7F8FC] dark:bg-[#1B1C2A] border border-[#E6E7F0] dark:border-[#353449]">
-            <Sparkles className="w-8 h-8 text-[#85869B] mx-auto mb-3" />
-            <p className="text-sm font-medium text-[#62647A] dark:text-[#C4C2D8]">
-              Belum ada proyek yang dipublikasikan pada kategori ini.
-            </p>
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div className="space-y-2">
+            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+              03 // {subtitle}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+              {title}
+            </h2>
           </div>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)] font-mono-tech text-xs text-[var(--pub-text-secondary)] self-start md:self-auto">
+            <FolderGit2 className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />
+            <span>
+              Menampilkan semua{' '}
+              <strong className="text-[var(--pub-text)]">{visibleProjects.length}</strong> proyek
+            </span>
+          </div>
+        </div>
+
+        {visibleProjects.length === 0 ? (
+          <SpotlightCard className="p-12 text-center">
+            <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
+              Belum ada proyek yang dipublikasikan di CMS.
+            </p>
+          </SpotlightCard>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onOpenDetails={(p) => setSelectedProject(p)}
-              />
-            ))}
+          <div className="space-y-6">
+            {/* 1. Primary Featured Editorial Showcase */}
+            {featuredProject && (
+              <ProjectCard project={featuredProject} index={0} variant="featured" />
+            )}
+
+            {/* 2. All Remaining Projects in Editorial Asymmetric/Compact Grid */}
+            {remainingProjects.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {remainingProjects.map((project, idx) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={idx + 1}
+                    variant="standard"
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
-
-        {/* Detail Modal */}
-        <ProjectModal
-          project={selectedProject}
-          isOpen={!!selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
       </div>
     </section>
   );

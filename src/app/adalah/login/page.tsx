@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth/auth-context';
 import { useToast } from '@/components/feedback/ToastContext';
-import { ShieldCheck, Mail, Lock, ArrowLeft, LogIn, Clock, ShieldAlert } from 'lucide-react';
+import { ShieldCheck, Mail, Lock, ArrowLeft, LogIn, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 
@@ -22,25 +22,18 @@ function AdminLoginForm() {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [isIdleTimeout, setIsIdleTimeout] = useState(false);
+  const [dismissedTimeout, setDismissedTimeout] = useState(false);
 
-  React.useEffect(() => {
-    if (reasonParam === 'idle_timeout') {
-      setIsIdleTimeout(true);
-    } else {
-      try {
-        const storedReason = sessionStorage.getItem('abrar_auth_timeout_reason');
-        if (storedReason === 'idle_timeout') {
-          setIsIdleTimeout(true);
-        }
-      } catch {}
-    }
-  }, [reasonParam]);
+  const isIdleTimeout =
+    !dismissedTimeout &&
+    (reasonParam === 'idle_timeout' ||
+      (typeof window !== 'undefined' &&
+        sessionStorage.getItem('abrar_auth_timeout_reason') === 'idle_timeout'));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
-    setIsIdleTimeout(false);
+    setDismissedTimeout(true);
 
     if (!email || !password) {
       setErrorMessage('Mohon lengkapi email dan kata sandi.');
@@ -53,14 +46,17 @@ function AdminLoginForm() {
 
     if (res.success) {
       success('Autentikasi berhasil! Mengarahkan ke dashboard...');
-      router.push(redirectUrl);
+      const safeRedirect =
+        redirectUrl.startsWith('/admin') || redirectUrl.startsWith('/preview')
+          ? redirectUrl
+          : '/admin';
+      router.push(safeRedirect);
     } else {
       const err = res.error || 'Autentikasi gagal. Silakan periksa kembali kredensial Anda.';
       setErrorMessage(err);
       toastError(err);
     }
   };
-
 
   return (
     <div className="w-full max-w-md">
@@ -75,7 +71,7 @@ function AdminLoginForm() {
         </Link>
       </div>
 
-      {/* Card Box */}
+      {/* Lavender Studio Card Box */}
       <div className="rounded-3xl bg-white dark:bg-[#211D2D] border border-[#E6E0F1] dark:border-[#3B334D] p-8 shadow-xl space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
@@ -86,13 +82,13 @@ function AdminLoginForm() {
             Portfolio Admin
           </h1>
           <p className="text-xs text-[#706981] dark:text-[#A096B5]">
-            Masuk untuk mengelola konten dan pengaturan website
+            Masuk dengan akun Supabase Auth untuk mengelola konten CMS
           </p>
         </div>
 
         {/* 15-Minute Inactivity Cut Alert */}
         {isIdleTimeout && (
-          <div className="p-3.5 rounded-2xl bg-[#FFF6E5] border border-[#F4C96B]/50 dark:bg-[#382C18] dark:border-[#9A6700]/50 text-[#855B00] dark:text-[#FFD782] text-xs space-y-1 animate-in fade-in duration-300">
+          <div className="p-3.5 rounded-2xl bg-[#FFF6E5] border border-[#F4C96B]/50 dark:bg-[#382C18] dark:border-[#9A6700]/50 text-[#855B00] dark:text-[#FFD782] text-xs space-y-1">
             <div className="flex items-center gap-2 font-bold">
               <Clock className="w-4 h-4 text-[#D9822B] shrink-0" />
               <span>Sesi Berakhir Otomatis (15 Menit)</span>
@@ -116,7 +112,7 @@ function AdminLoginForm() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@abrar-astafaraiz.local"
+            placeholder="nama@domain.com"
             leftIcon={<Mail className="w-4 h-4" />}
             required
           />
@@ -149,10 +145,9 @@ function AdminLoginForm() {
   );
 }
 
-export default function AdminLoginPage() {
+export default function SecretLoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F7F5FF] dark:bg-[#171421] text-[#39324E] dark:text-[#F7F3FF] transition-colors relative overflow-hidden">
-      {/* Decorative Background Glows */}
+    <div className="admin-font min-h-screen flex items-center justify-center p-4 bg-[#F7F5FF] dark:bg-[#171421] text-[#39324E] dark:text-[#F7F3FF] transition-colors relative overflow-hidden">
       <div
         className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#D8CFFF]/40 dark:bg-[#352D4A]/30 blur-[100px] pointer-events-none -z-10"
         aria-hidden="true"
@@ -168,3 +163,4 @@ export default function AdminLoginPage() {
     </div>
   );
 }
+

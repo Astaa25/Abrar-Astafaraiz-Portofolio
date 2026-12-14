@@ -1,21 +1,21 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { Experience } from '@/types/database';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { SafeImage } from '@/components/ui/SafeImage';
 import {
-  Briefcase,
+  Building2,
   Calendar,
   CheckCircle2,
   Clock,
   ArrowUpDown,
-  Building2,
-  Sparkles,
-  TrendingUp,
-  Layers,
+  ChevronLeft,
   ChevronRight,
-  Filter,
+  Layers,
+  Compass,
+  TrendingUp,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
 
 interface ExperienceSectionProps {
   experiences: Experience[];
@@ -40,7 +40,7 @@ const MONTH_MAP: Record<string, number> = {
 
 const MONTH_NAMES = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
 ];
 
 interface ParsedDate {
@@ -97,9 +97,9 @@ function getDurationText(startDate?: string, endDate?: string | null, isCurrent?
     if (months >= 12) {
       const yrs = Math.floor(months / 12);
       const rem = months % 12;
-      return rem > 0 ? `${yrs} Thn ${rem} Bln (Aktif)` : `${yrs} Tahun (Aktif)`;
+      return rem > 0 ? `${yrs} Thn ${rem} Bln` : `${yrs} Tahun`;
     }
-    return `${months} Bulan (Aktif)`;
+    return `${months} Bulan`;
   }
 
   if (endDate) {
@@ -118,47 +118,77 @@ function getDurationText(startDate?: string, endDate?: string | null, isCurrent?
   return null;
 }
 
-function getRoleTag(position: string) {
+function getRoleTier(position: string, organization: string) {
+  const combined = `${position} ${organization}`.toLowerCase();
   const posLower = position.toLowerCase();
-  if (posLower.includes('sekretaris umum') || posLower.includes('ketua') || posLower.includes('wakil ketua')) {
-    return { label: 'BPH Inti', variant: 'violet' as const };
+
+  if (
+    posLower.includes('sekretaris umum') ||
+    posLower.includes('ketua umum') ||
+    posLower.includes('ketua') ||
+    posLower.includes('wakil ketua') ||
+    posLower.includes('bendahara umum')
+  ) {
+    return { label: 'BPH Inti', accent: true };
   }
-  if (posLower.includes('sekretaris') || posLower.includes('koordinator') || posLower.includes('kepala')) {
-    return { label: 'Pengurus Divisi', variant: 'lavender' as const };
+  if (
+    posLower.includes('sekretaris') ||
+    posLower.includes('koordinator') ||
+    posLower.includes('kepala') ||
+    posLower.includes('bendahara')
+  ) {
+    return { label: 'Pengurus Divisi', accent: false };
   }
   if (posLower.includes('internship') || posLower.includes('magang')) {
-    return { label: 'Program Magang', variant: 'warning' as const };
+    return { label: 'Magang / Internship', accent: false };
   }
-  return { label: 'Anggota Aktif', variant: 'mint' as const };
+  if (
+    combined.includes('sma') ||
+    combined.includes('smk') ||
+    combined.includes('man ') ||
+    combined.includes('osis') ||
+    combined.includes('mpk') ||
+    combined.includes('pramuka') ||
+    combined.includes('rohis')
+  ) {
+    return { label: 'Organisasi Sekolah', accent: false };
+  }
+  return { label: 'Anggota Aktif', accent: false };
 }
 
 export function ExperienceSection({
   experiences,
   title = 'Pengalaman & Organisasi',
-  subtitle = 'Riwayat Kerja & Organisasi',
+  subtitle = 'Chronological Journey',
 }: ExperienceSectionProps) {
   const [filterType, setFilterType] = useState<'all' | 'current' | string>('all');
   const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
+  const [viewMode, setViewMode] = useState<'journey' | 'stack'>('journey');
+  const [activeCardIdx, setActiveCardIdx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  // Compute enriched list with parsed dates
+  const visibleExperiences = useMemo(
+    () => (experiences || []).filter((e) => e.is_visible !== false),
+    [experiences]
+  );
+
   const enrichedExperiences = useMemo(() => {
-    return experiences.map((exp) => {
+    return visibleExperiences.map((exp) => {
       const startParsed = parseExperienceDate(exp.start_date);
       const endParsed = exp.is_current ? null : parseExperienceDate(exp.end_date);
       const duration = getDurationText(exp.start_date, exp.end_date, exp.is_current);
-      const roleTag = getRoleTag(exp.position);
+      const roleTier = getRoleTier(exp.position, exp.organization);
 
       return {
         ...exp,
         startParsed,
         endParsed,
         duration,
-        roleTag,
+        roleTier,
       };
     });
-  }, [experiences]);
+  }, [visibleExperiences]);
 
-  // Extract unique available years for quick filter pills
   const availableYears = useMemo(() => {
     const years = new Set<string>();
     enrichedExperiences.forEach((e) => {
@@ -168,7 +198,6 @@ export function ExperienceSection({
     return Array.from(years).sort((a, b) => Number(b) - Number(a));
   }, [enrichedExperiences]);
 
-  // Filter and sort experiences per month
   const processedExperiences = useMemo(() => {
     let result = [...enrichedExperiences];
 
@@ -181,141 +210,173 @@ export function ExperienceSection({
       );
     }
 
-    // Sort strictly by Month & Year
     result.sort((a, b) => {
-      if (sortDirection === 'desc') {
-        return b.startParsed.sortVal - a.startParsed.sortVal;
-      }
-      return a.startParsed.sortVal - b.startParsed.sortVal;
+      return sortDirection === 'desc'
+        ? b.startParsed.sortVal - a.startParsed.sortVal
+        : a.startParsed.sortVal - b.startParsed.sortVal;
     });
 
     return result;
   }, [enrichedExperiences, filterType, sortDirection]);
 
-  // Overview statistics
   const stats = useMemo(() => {
-    const uniqueOrgs = new Set(experiences.map((e) => e.organization.trim())).size;
-    const activeCount = experiences.filter((e) => e.is_current).length;
+    const uniqueOrgs = new Set(visibleExperiences.map((e) => e.organization.trim())).size;
+    const activeCount = visibleExperiences.filter((e) => e.is_current).length;
+    const minYear =
+      availableYears.length > 0 ? availableYears[availableYears.length - 1] : '';
+    const maxYear = availableYears.length > 0 ? availableYears[0] : '';
     return {
-      totalExperiences: experiences.length,
+      total: visibleExperiences.length,
       uniqueOrgs,
       activeCount,
+      span: minYear && maxYear && minYear !== maxYear ? `${minYear}–${maxYear}` : maxYear || 'Aktif',
     };
-  }, [experiences]);
+  }, [visibleExperiences, availableYears]);
 
-  if (experiences.length === 0) return null;
+  const scrollTrackBy = (direction: 'prev' | 'next') => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.min(el.clientWidth * 0.85, 500);
+    el.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToChapter = (idx: number) => {
+    setActiveCardIdx(idx);
+    const el = trackRef.current;
+    if (!el) return;
+    const targetCard = el.querySelector<HTMLElement>(`[data-chapter-idx="${idx}"]`);
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    }
+  };
+
+  const handleTrackScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const cards = Array.from(el.querySelectorAll<HTMLElement>('[data-chapter-idx]'));
+    let closestIdx = 0;
+    let minDistance = Infinity;
+    const trackLeft = el.getBoundingClientRect().left;
+    cards.forEach((card, i) => {
+      const dist = Math.abs(card.getBoundingClientRect().left - trackLeft);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = i;
+      }
+    });
+    setActiveCardIdx(closestIdx);
+  };
+
+  if (visibleExperiences.length === 0) return null;
 
   return (
     <section
       id="experience"
-      className="py-24 bg-[#FBFBFE] dark:bg-[#10111B] transition-colors border-t border-[#E6E7F0]/80 dark:border-[#353449]/70 relative overflow-hidden"
+      className="py-20 sm:py-24 bg-[var(--pub-bg)] text-[var(--pub-text)] border-b border-[var(--pub-border)] overflow-x-clip"
     >
-      {/* Background Decorative Blur Orbs */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 rounded-full bg-[#7966D9]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 rounded-full bg-[#177A56]/10 blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#EDE8FF] dark:bg-[#302B4D] text-[#6C5CE7] dark:text-[#B7A7FF] border border-[#C9C0FF]/50 dark:border-[#6C5CE7]/30 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{subtitle}</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#181A2A] dark:text-[#F5F3FF] tracking-tight">
-            {title}
-          </h2>
-
-          <div className="w-20 h-1.5 rounded-full gradient-aurora mx-auto mt-2" />
-
-          <p className="text-sm sm:text-base text-[#4F526B] dark:text-[#A096B5] max-w-2xl mx-auto pt-1">
-            Rekam jejak kontribusi, kepemimpinan, dan perjalanan organisasi yang disusun teratur
-            secara kronologis per bulan.
-          </p>
-        </div>
-
-        {/* Quick Stats Highlights */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto mb-10">
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#181928] border border-[#E6E7F0] dark:border-[#2C2B3F] shadow-xs flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#EAE7FF] dark:bg-[#302B4D] flex items-center justify-center text-[#5846DE] dark:text-[#A99BFF] shrink-0">
-              <Building2 className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs text-[#706981] dark:text-[#A096B5] font-medium">Organisasi</p>
-              <p className="text-lg font-black text-[#181A2A] dark:text-[#F5F3FF]">
-                {stats.uniqueOrgs} <span className="text-xs font-semibold text-[#706981]">Lembaga</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#181928] border border-[#E6E7F0] dark:border-[#2C2B3F] shadow-xs flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#DDF7F0] dark:bg-[#1F3D36] flex items-center justify-center text-[#177A56] dark:text-[#65D6A6] shrink-0">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs text-[#706981] dark:text-[#A096B5] font-medium">Posisi Aktif</p>
-              <p className="text-lg font-black text-[#177A56] dark:text-[#65D6A6]">
-                {stats.activeCount} <span className="text-xs font-semibold text-[#706981]">Berjalan</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white dark:bg-[#181928] border border-[#E6E7F0] dark:border-[#2C2B3F] shadow-xs flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFF3E8] dark:bg-[#3E2B1F] flex items-center justify-center text-[#D97706] dark:text-[#FBBF24] shrink-0">
-              <Layers className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs text-[#706981] dark:text-[#A096B5] font-medium">Total Amanah</p>
-              <p className="text-lg font-black text-[#181A2A] dark:text-[#F5F3FF]">
-                {stats.totalExperiences} <span className="text-xs font-semibold text-[#706981]">Peran</span>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Filter Pills & Sort Direction Toggle */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto mb-12 p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#181928] border border-[#E6E7F0] dark:border-[#2C2B3F] shadow-xs">
-          {/* Period Filter Buttons */}
-          <div className="flex items-center gap-1.5 flex-wrap justify-center sm:justify-start w-full sm:w-auto">
-            <span className="text-xs font-bold text-[#706981] dark:text-[#A096B5] flex items-center gap-1 mr-1">
-              <Filter className="w-3.5 h-3.5" />
-              <span>Periode:</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header + Journey Telemetry */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="space-y-2">
+            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
+              05 // {subtitle}
             </span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--pub-text)]">
+              {title}
+            </h2>
+            <p className="text-sm text-[var(--pub-text-secondary)] max-w-2xl">
+              Perjalanan kepemimpinan &amp; kolaborasi organisasi lintas fase — siap menampung
+              jejak dari masa sekolah hingga perguruan tinggi.
+            </p>
+          </div>
 
+          {/* Compact Journey Telemetry Strip */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="px-3.5 py-2 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)] flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />
+              <div className="leading-none">
+                <span className="font-display font-extrabold text-sm text-[var(--pub-text)]">
+                  {stats.uniqueOrgs}
+                </span>{' '}
+                <span className="font-mono-tech text-[10px] uppercase text-[var(--pub-text-muted)]">
+                  Lembaga
+                </span>
+              </div>
+            </div>
+
+            <div className="px-3.5 py-2 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)] flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />
+              <div className="leading-none">
+                <span className="font-display font-extrabold text-sm text-[var(--pub-text)]">
+                  {stats.activeCount}
+                </span>{' '}
+                <span className="font-mono-tech text-[10px] uppercase text-[var(--pub-text-muted)]">
+                  Aktif
+                </span>
+              </div>
+            </div>
+
+            <div className="px-3.5 py-2 rounded-xl bg-[var(--pub-surface)] border border-[var(--pub-border)] flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />
+              <div className="leading-none">
+                <span className="font-mono-tech font-bold text-xs text-[var(--pub-text)]">
+                  {stats.span}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Controls Bar: Filter Period, Chronology Direction, View Mode */}
+        <div className="p-3 sm:p-4 rounded-2xl bg-[var(--pub-surface)] border border-[var(--pub-border)] mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          {/* Period / Year Filter Pills */}
+          <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
-              onClick={() => setFilterType('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              onClick={() => {
+                setFilterType('all');
+                setActiveCardIdx(0);
+              }}
+              className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
                 filterType === 'all'
-                  ? 'bg-[#5846DE] text-white shadow-xs'
-                  : 'bg-[#F2EFFB] dark:bg-[#252236] text-[#4F526B] dark:text-[#C4C2D8] hover:bg-[#E6E0F1]'
+                  ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
+                  : 'bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
               }`}
             >
-              Semua ({experiences.length})
+              Semua ({stats.total})
             </button>
 
             <button
               type="button"
-              onClick={() => setFilterType('current')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              onClick={() => {
+                setFilterType('current');
+                setActiveCardIdx(0);
+              }}
+              className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                 filterType === 'current'
-                  ? 'bg-[#177A56] text-white shadow-xs'
-                  : 'bg-[#E7F8F3] dark:bg-[#19332D] text-[#177A56] dark:text-[#65D6A6] hover:bg-[#D4F3EB]'
+                  ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
+                  : 'bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Posisi Aktif ({stats.activeCount})
+              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+              Aktif ({stats.activeCount})
             </button>
 
             {availableYears.map((yr) => (
               <button
                 key={yr}
                 type="button"
-                onClick={() => setFilterType(yr)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                onClick={() => {
+                  setFilterType(yr);
+                  setActiveCardIdx(0);
+                }}
+                className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
                   filterType === yr
-                    ? 'bg-[#5846DE] text-white shadow-xs'
-                    : 'bg-[#F2EFFB] dark:bg-[#252236] text-[#4F526B] dark:text-[#C4C2D8] hover:bg-[#E6E0F1]'
+                    ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)]'
+                    : 'bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)]'
                 }`}
               >
                 {yr}
@@ -323,143 +384,289 @@ export function ExperienceSection({
             ))}
           </div>
 
-          {/* Sort Direction Toggle */}
-          <button
-            type="button"
-            onClick={() => setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#EAE7FF] text-[#5846DE] dark:bg-[#302B4D] dark:text-[#B7A7FF] hover:bg-[#DCD5FF] transition-all shrink-0"
-            title="Ubah urutan bulan kronologis"
-          >
-            <ArrowUpDown className="w-3.5 h-3.5" />
-            <span>
-              {sortDirection === 'desc' ? 'Bulan Terbaru (Desc)' : 'Perjalanan Awal (Asc)'}
-            </span>
-          </button>
+          {/* Right Controls: Sort Direction + Layout Mode Switcher */}
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+            <button
+              type="button"
+              onClick={() => setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono-tech text-xs font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface-elevated)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer"
+            >
+              <ArrowUpDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
+              <span>{sortDirection === 'desc' ? 'Terbaru → Awal' : 'Awal → Terbaru'}</span>
+            </button>
+
+            <div className="inline-flex rounded-lg p-0.5 bg-[var(--pub-surface-soft)] border border-[var(--pub-border)]">
+              <button
+                type="button"
+                onClick={() => setViewMode('journey')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono-tech text-[11px] font-semibold transition-colors cursor-pointer ${
+                  viewMode === 'journey'
+                    ? 'bg-[var(--pub-surface)] text-[var(--pub-text)] shadow-2xs'
+                    : 'text-[var(--pub-text-muted)] hover:text-[var(--pub-text)]'
+                }`}
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>Journey</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('stack')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono-tech text-[11px] font-semibold transition-colors cursor-pointer ${
+                  viewMode === 'stack'
+                    ? 'bg-[var(--pub-surface)] text-[var(--pub-text)] shadow-2xs'
+                    : 'text-[var(--pub-text-muted)] hover:text-[var(--pub-text)]'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Sticky Stack</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Chronological Monthly Timeline Stream */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Glowing Vertical Line Spine */}
-          <div
-            className="absolute left-4 sm:left-8 top-4 bottom-8 w-0.5 bg-gradient-to-b from-[#5846DE] via-[#7966D9] to-[#177A56] dark:from-[#A99BFF] dark:via-[#7966D9] dark:to-[#65D6A6] opacity-60"
-            aria-hidden="true"
-          />
-
-          <div className="space-y-6 sm:space-y-8">
-            {processedExperiences.map((exp, index) => {
-              const isLatestMonth = index === 0;
-
-              return (
-                <div key={exp.id} className="relative flex items-start gap-4 sm:gap-8 group">
-                  {/* Timeline Milestone Beacon (Month Node) */}
-                  <div className="relative z-10 flex flex-col items-center shrink-0">
-                    <div
-                      className={`w-8 h-8 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center font-black text-xs transition-all duration-300 shadow-md ${
-                        exp.is_current
-                          ? 'bg-gradient-to-tr from-[#177A56] to-[#25B884] text-white ring-4 ring-[#177A56]/20 shadow-emerald-500/20'
-                          : 'bg-white dark:bg-[#1F1E2E] border-2 border-[#5846DE] dark:border-[#A99BFF] text-[#5846DE] dark:text-[#A99BFF] group-hover:scale-110'
+        {/* MODE 1: HORIZONTAL SCROLL-SNAP JOURNEY DECK */}
+        {viewMode === 'journey' ? (
+          <div className="space-y-5">
+            {/* Chapter Progress Rail & Navigation Arrows */}
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+                {processedExperiences.map((exp, idx) => {
+                  const isActive = idx === activeCardIdx;
+                  return (
+                    <button
+                      key={exp.id}
+                      type="button"
+                      onClick={() => scrollToChapter(idx)}
+                      className={`px-2.5 py-1 rounded-lg font-mono-tech text-[11px] font-semibold whitespace-nowrap border transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] border-transparent'
+                          : 'bg-[var(--pub-surface)] text-[var(--pub-text-muted)] border-[var(--pub-border)] hover:text-[var(--pub-text)]'
                       }`}
                     >
-                      {exp.is_current ? (
-                        <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
-                      ) : (
-                        <Briefcase className="w-4 h-4" />
-                      )}
-                    </div>
+                      CH.{String(idx + 1).padStart(2, '0')} · {exp.startParsed.monthName.slice(0, 3)}{' '}
+                      {exp.startParsed.year}
+                    </button>
+                  );
+                })}
+              </div>
 
-                    {/* Month abbreviation below beacon node */}
-                    <span className="text-[10px] font-extrabold text-[#706981] dark:text-[#A096B5] uppercase tracking-wider mt-1.5 hidden sm:block">
-                      {exp.startParsed.monthName.slice(0, 3)}
+              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollTrackBy('prev')}
+                  aria-label="Geser perjalanan ke kiri"
+                  className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTrackBy('next')}
+                  aria-label="Geser perjalanan ke kanan"
+                  className="w-9 h-9 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] flex items-center justify-center text-[var(--pub-text)] transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Horizontal Scroll Track */}
+            <div
+              ref={trackRef}
+              onScroll={handleTrackScroll}
+              className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar scroll-smooth"
+            >
+              {processedExperiences.map((exp, idx) => (
+                <div
+                  key={exp.id}
+                  data-chapter-idx={idx}
+                  className="snap-start shrink-0 w-[86vw] sm:w-[440px] lg:w-[490px]"
+                >
+                  <SpotlightCard className="h-full p-6 sm:p-7 flex flex-col justify-between gap-5 relative">
+                    {/* Giant Watermark Year */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none select-none font-display font-extrabold text-7xl sm:text-8xl leading-none tracking-tighter text-[var(--pub-text)] opacity-[0.045] absolute top-3 right-4"
+                    >
+                      {exp.startParsed.year}
                     </span>
-                  </div>
 
-                  {/* Main Experience Card */}
-                  <div className="flex-1 min-w-0">
-                    <div className="rounded-3xl bg-white dark:bg-[#181928] border border-[#E6E0F1] dark:border-[#2C2B3F] p-5 sm:p-7 shadow-xs hover:shadow-xl hover:border-[#7966D9]/50 dark:hover:border-[#A99BFF]/40 transition-all duration-300 group-hover:translate-x-1 relative overflow-hidden">
-                      {/* Top Ribbon / Month Milestone Tag */}
-                      <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
-                        {/* Month & Year Banner */}
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-gradient-to-r from-[#EDE8FF] to-[#F5F2FF] dark:from-[#2B2544] dark:to-[#1D1B2C] border border-[#D8CFFF] dark:border-[#423863] text-[#5846DE] dark:text-[#B7A7FF] font-black text-xs shadow-2xs">
-                          <Calendar className="w-3.5 h-3.5 text-[#5846DE] dark:text-[#B7A7FF]" />
-                          <span>
-                            {exp.start_date}
-                            {' — '}
-                            {exp.is_current ? 'Sekarang' : exp.end_date || 'Selesai'}
-                          </span>
-                        </div>
+                    <div className="space-y-4 relative z-10">
+                      {/* Chapter Top Bar */}
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] text-[var(--pub-text)]">
+                          CHAPTER {String(idx + 1).padStart(2, '0')}
+                        </span>
 
-                        {/* Status & Duration Badges */}
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          {exp.duration && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-[#F4F4F8] dark:bg-[#252438] text-[#4F526B] dark:text-[#C4C2D8]">
-                              <Clock className="w-3 h-3 text-[#706981]" />
-                              <span>{exp.duration}</span>
+                          {exp.is_current && (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[10px] font-bold uppercase">
+                              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+                              Aktif
                             </span>
                           )}
-
-                          {exp.is_current ? (
-                            <Badge variant="mint" size="sm" className="font-bold">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              Posisi Aktif
-                            </Badge>
-                          ) : (
-                            <Badge variant="neutral" size="sm" className="font-medium text-[11px]">
-                              Selesai
-                            </Badge>
-                          )}
-
-                          <Badge variant={exp.roleTag.variant} size="sm" className="font-bold">
-                            {exp.roleTag.label}
-                          </Badge>
+                          <span
+                            className={`px-2.5 py-1 rounded-full font-mono-tech text-[10px] font-semibold border ${
+                              exp.roleTier.accent
+                                ? 'bg-[var(--pub-accent-soft)] text-[var(--pub-accent-text)] border-[var(--pub-accent-text)]/30'
+                                : 'bg-[var(--pub-surface-elevated)] text-[var(--pub-text-secondary)] border-[var(--pub-border)]'
+                            }`}
+                          >
+                            {exp.roleTier.label}
+                          </span>
                         </div>
                       </div>
 
-                      {/* Position Title & Organization */}
-                      <div className="space-y-1 mb-3">
-                        <h3 className="text-lg sm:text-xl font-extrabold text-[#181A2A] dark:text-[#F5F3FF] tracking-tight group-hover:text-[#5846DE] dark:group-hover:text-[#A99BFF] transition-colors">
-                          {exp.position}
-                        </h3>
+                      {/* Period & Duration */}
+                      <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[var(--pub-accent-text)] font-semibold">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                          {exp.start_date} — {exp.is_current ? 'Sekarang' : exp.end_date || 'Selesai'}
+                        </span>
+                        {exp.duration && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] text-[var(--pub-text-muted)] text-[11px]">
+                            <Clock className="w-3 h-3" aria-hidden="true" />
+                            {exp.duration}
+                          </span>
+                        )}
+                      </div>
 
-                        <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#5846DE] dark:text-[#A99BFF]">
-                          <Building2 className="w-3.5 h-3.5 shrink-0" />
-                          <span>{exp.organization}</span>
+                      {/* Role & Organization */}
+                      <div className="flex items-start gap-3">
+                        {exp.logo_path && (
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-[var(--pub-border)] bg-[var(--pub-surface-elevated)] shrink-0">
+                            <SafeImage
+                              src={exp.logo_path}
+                              alt={exp.organization}
+                              fill
+                              sizes="44px"
+                              className="object-contain p-1"
+                            />
+                          </div>
+                        )}
+                        <div className="space-y-1 min-w-0">
+                          <h3 className="font-display text-xl font-extrabold leading-snug text-[var(--pub-text)]">
+                            {exp.position}
+                          </h3>
+                          <p className="text-xs sm:text-sm font-semibold text-[var(--pub-text-secondary)] flex items-center gap-1.5">
+                            <Building2 className="w-3.5 h-3.5 text-[var(--pub-accent-text)] shrink-0" aria-hidden="true" />
+                            <span>{exp.organization}</span>
+                          </p>
                         </div>
                       </div>
 
                       {/* Description */}
                       {exp.description && (
-                        <p className="text-xs sm:text-sm text-[#4F526B] dark:text-[#C4C2D8] leading-relaxed whitespace-pre-line mb-4 font-normal">
+                        <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed whitespace-pre-line">
                           {exp.description}
                         </p>
                       )}
+                    </div>
 
-                      {/* Responsibilities / Key Contributions */}
-                      {exp.responsibilities && exp.responsibilities.length > 0 && (
-                        <div className="pt-3.5 border-t border-[#E6E0F1] dark:border-[#2C2B3F] space-y-2">
-                          <span className="text-[11px] font-extrabold text-[#706981] dark:text-[#A096B5] uppercase tracking-wider flex items-center gap-1.5">
-                            <ChevronRight className="w-3.5 h-3.5 text-[#5846DE] dark:text-[#A99BFF]" />
-                            Fokus Kontribusi & Peran:
+                    {/* Responsibilities Checklist */}
+                    {exp.responsibilities && exp.responsibilities.length > 0 && (
+                      <div className="pt-4 border-t border-[var(--pub-border)] space-y-2 relative z-10">
+                        <span className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[var(--pub-text-muted)] block">
+                          Kontribusi Utama
+                        </span>
+                        <ul className="space-y-1.5">
+                          {exp.responsibilities.map((resp, rIdx) => (
+                            <li
+                              key={rIdx}
+                              className="flex items-start gap-2 text-xs text-[var(--pub-text-secondary)]"
+                            >
+                              <CheckCircle2
+                                className="w-3.5 h-3.5 text-[var(--pub-accent-text)] shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              />
+                              <span className="leading-snug">{resp}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </SpotlightCard>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          /* MODE 2: STICKY STACKED CARDS DECK */
+          <div className="max-w-4xl mx-auto space-y-6 pb-8">
+            {processedExperiences.map((exp, idx) => (
+              <div
+                key={exp.id}
+                className="sticky transition-transform"
+                style={{
+                  top: `${88 + Math.min(idx, 5) * 18}px`,
+                  zIndex: idx + 1,
+                }}
+              >
+                <SpotlightCard className="p-6 sm:p-8 shadow-lg">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 mb-4 border-b border-[var(--pub-border)]">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                        <span className="font-bold text-[var(--pub-accent-text)]">
+                          #{String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-[var(--pub-text-muted)]">•</span>
+                        <span className="text-[var(--pub-text-secondary)]">
+                          {exp.start_date} — {exp.is_current ? 'Sekarang' : exp.end_date || 'Selesai'}
+                        </span>
+                        {exp.duration && (
+                          <span className="px-2 py-0.5 rounded bg-[var(--pub-surface-soft)] text-[var(--pub-text-muted)]">
+                            {exp.duration}
                           </span>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#33364D] dark:text-[#C4C2D8]">
-                            {exp.responsibilities.map((resp, i) => (
-                              <li key={i} className="flex items-start gap-2 bg-[#F9F8FC] dark:bg-[#131422] p-2 rounded-xl border border-[#ECEAF4] dark:border-[#27263A]">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#177A56] dark:text-[#65D6A6] shrink-0 mt-0.5" />
-                                <span className="leading-snug">{resp}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
+                        )}
+                      </div>
+                      <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[var(--pub-text)]">
+                        {exp.position}
+                      </h3>
+                      <p className="text-sm font-semibold text-[var(--pub-text-secondary)] flex items-center gap-1.5">
+                        <Building2 className="w-4 h-4 text-[var(--pub-accent-text)] shrink-0" aria-hidden="true" />
+                        {exp.organization}
+                      </p>
+                    </div>
 
-                      {/* Subtle hover background sheen */}
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#7966D9]/10 to-transparent rounded-bl-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="flex items-center gap-2 shrink-0">
+                      {exp.is_current && (
+                        <span className="px-2.5 py-1 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[10px] font-bold uppercase">
+                          Aktif
+                        </span>
+                      )}
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] font-mono-tech text-[10px] font-semibold text-[var(--pub-text-secondary)]">
+                        {exp.roleTier.label}
+                      </span>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+
+                  {exp.description && (
+                    <p className="text-sm text-[var(--pub-text-secondary)] leading-relaxed mb-4">
+                      {exp.description}
+                    </p>
+                  )}
+
+                  {exp.responsibilities && exp.responsibilities.length > 0 && (
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {exp.responsibilities.map((resp, rIdx) => (
+                        <li
+                          key={rIdx}
+                          className="flex items-start gap-2 p-2.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-xs text-[var(--pub-text-secondary)]"
+                        >
+                          <CheckCircle2
+                            className="w-3.5 h-3.5 text-[var(--pub-accent-text)] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span>{resp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </SpotlightCard>
+              </div>
+            ))}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

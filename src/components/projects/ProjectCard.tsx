@@ -1,97 +1,174 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import { Project } from '@/types/database';
-import { Badge } from '@/components/ui/Badge';
-import { Calendar, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { SafeImage } from '@/components/ui/SafeImage';
+import { ArrowUpRight, Calendar, Star } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
-  onOpenDetails: (project: Project) => void;
+  index: number;
+  variant?: 'featured' | 'standard';
 }
 
-export function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
-  const [imgError, setImgError] = useState(false);
+export function ProjectCard({ project, index, variant = 'standard' }: ProjectCardProps) {
+  const numLabel = String(index + 1).padStart(2, '0');
+
+  if (variant === 'featured') {
+    return (
+      <SpotlightCard className="p-5 sm:p-7 lg:p-8">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center focus:outline-none"
+        >
+          {/* Large Featured Visual (7 cols) */}
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[var(--pub-border-strong)] bg-[var(--pub-surface-soft)]">
+              <SafeImage
+                src={project.cover_image_path}
+                alt={project.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                fallbackLabel={project.title}
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute top-3 left-3 flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[11px] font-bold uppercase">
+                  <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                  Featured Case Study
+                </span>
+              </div>
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0B0B0F]/80 text-[#F2F2EE] font-mono-tech text-[11px] border border-white/15 backdrop-blur-xs">
+                <Calendar className="w-3 h-3 text-[#C8FF3D]" aria-hidden="true" />
+                {project.year}
+              </span>
+            </div>
+          </div>
+
+          {/* Editorial Copy (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2 font-mono-tech text-xs">
+                <span className="text-[var(--pub-accent-text)] font-bold uppercase tracking-wider">
+                  {project.category}
+                </span>
+                <span className="text-[var(--pub-text-muted)]">CASE #{numLabel}</span>
+              </div>
+
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors">
+                {project.title}
+              </h3>
+
+              <p className="text-sm sm:text-base text-[var(--pub-text-secondary)] leading-relaxed line-clamp-3">
+                {project.short_description}
+              </p>
+
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {project.technologies.slice(0, 5).map((tech, i) => (
+                  <span
+                    key={i}
+                    className="font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+                {project.technologies.length > 5 && (
+                  <span className="font-mono-tech text-[11px] px-2 py-1 rounded-lg text-[var(--pub-text-muted)]">
+                    +{project.technologies.length - 5}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[var(--pub-border)] flex items-center justify-between">
+              <span className="font-display font-bold text-sm text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors">
+                Baca Studi Kasus Lengkap
+              </span>
+              <span className="w-10 h-10 rounded-xl bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </div>
+          </div>
+        </Link>
+      </SpotlightCard>
+    );
+  }
 
   return (
-    <article
-      onClick={() => onOpenDetails(project)}
-      className="group relative flex flex-col rounded-2xl bg-white border border-[#D4D6E6] p-4 sm:p-5 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-[#6C5CE7] dark:bg-[#1B1C2A] dark:border-[#353449] dark:hover:border-[#A99BFF]/50 cursor-pointer overflow-hidden"
-    >
-      {/* Cover Image */}
-      <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#F0F0FA] dark:bg-[#10111B] mb-4">
-        {imgError ? (
-          <div className="flex flex-col items-center justify-center w-full h-full text-[#85869B] dark:text-[#9A99B5]">
-            <ImageIcon className="w-10 h-10 mb-1 opacity-60" />
-            <span className="text-xs">{project.title}</span>
-          </div>
-        ) : (
-          <img
-            src={project.cover_image_path}
-            alt={project.title}
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        )}
-
-        {/* Featured Tag */}
-        {project.is_featured && (
-          <div className="absolute top-2.5 left-2.5">
-            <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-[#177A56] text-white shadow-xs">
-              Featured
+    <SpotlightCard className="h-full p-4 sm:p-5">
+      <Link
+        href={`/projects/${project.slug}`}
+        className="group flex flex-col h-full justify-between gap-4 focus:outline-none"
+      >
+        <div className="space-y-3.5">
+          {/* Cover Frame */}
+          <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[var(--pub-border)] bg-[var(--pub-surface-soft)]">
+            <SafeImage
+              src={project.cover_image_path}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              fallbackLabel={project.title}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            {project.is_featured && (
+              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] font-mono-tech text-[10px] font-bold uppercase">
+                Featured
+              </span>
+            )}
+            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0B0B0F]/75 text-[#F2F2EE] font-mono-tech text-[10px] border border-white/15 backdrop-blur-xs">
+              {project.year}
             </span>
           </div>
-        )}
 
-        {/* Year Pill */}
-        <div className="absolute bottom-2.5 right-2.5">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-full bg-black/60 backdrop-blur-xs text-white">
-            <Calendar className="w-3 h-3" />
-            {project.year}
-          </span>
+          {/* Meta Row */}
+          <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
+            <span className="text-[var(--pub-accent-text)] font-semibold uppercase tracking-wider truncate">
+              {project.category}
+            </span>
+            <span className="text-[var(--pub-text-muted)] shrink-0">#{numLabel}</span>
+          </div>
+
+          {/* Title & Summary */}
+          <div className="space-y-1.5">
+            <h3 className="font-display text-lg font-extrabold leading-snug text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors line-clamp-2">
+              {project.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed line-clamp-2">
+              {project.short_description}
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* Category */}
-      <div className="mb-2">
-        <span className="text-xs font-bold text-[#5846DE] dark:text-[#A99BFF] tracking-wide uppercase">
-          {project.category}
-        </span>
-      </div>
+        <div className="space-y-3.5 pt-2">
+          {/* Tech Chips */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.slice(0, 3).map((tech, i) => (
+              <span
+                key={i}
+                className="font-mono-tech text-[10px] px-2 py-0.5 rounded-md bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)] text-[var(--pub-text-secondary)]"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.technologies.length > 3 && (
+              <span className="font-mono-tech text-[10px] px-1.5 py-0.5 text-[var(--pub-text-muted)]">
+                +{project.technologies.length - 3}
+              </span>
+            )}
+          </div>
 
-      {/* Title */}
-      <h3 className="text-lg font-extrabold text-[#181A2A] dark:text-[#F5F3FF] mb-2 line-clamp-1 group-hover:text-[#5846DE] dark:group-hover:text-[#A99BFF] transition-colors">
-        {project.title}
-      </h3>
-
-      {/* Short Description */}
-      <p className="text-sm text-[#33364D] dark:text-[#C4C2D8] line-clamp-2 leading-relaxed mb-4 flex-1">
-        {project.short_description}
-      </p>
-
-      {/* Technologies Badges */}
-      <div className="flex flex-wrap gap-1.5 mb-5">
-        {project.technologies.slice(0, 4).map((tech, i) => (
-          <Badge key={i} variant="neutral" size="sm">
-            {tech}
-          </Badge>
-        ))}
-        {project.technologies.length > 4 && (
-          <Badge variant="neutral" size="sm">
-            +{project.technologies.length - 4}
-          </Badge>
-        )}
-      </div>
-
-      {/* Footer / CTA Action */}
-      <div className="pt-3 border-t border-[#E6E7F0] dark:border-[#353449] flex items-center justify-between">
-        <span className="text-xs font-bold text-[#5846DE] dark:text-[#A99BFF] group-hover:underline">
-          Lihat Detail Proyek
-        </span>
-        <div className="w-7 h-7 rounded-full bg-[#F0F0FA] group-hover:bg-[#EAE7FF] dark:bg-[#25243A] dark:group-hover:bg-[#302B4D] flex items-center justify-center transition-colors">
-          <ArrowUpRight className="w-4 h-4 text-[#5846DE] dark:text-[#A99BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          {/* Footer Link Indicator */}
+          <div className="pt-3 border-t border-[var(--pub-border)] flex items-center justify-between">
+            <span className="font-mono-tech text-xs font-semibold text-[var(--pub-text)] group-hover:text-[var(--pub-accent-text)] transition-colors">
+              Buka Studi Kasus
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-[var(--pub-accent-text)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
         </div>
-      </div>
-    </article>
+      </Link>
+    </SpotlightCard>
   );
 }

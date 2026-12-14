@@ -1,10 +1,36 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Bricolage_Grotesque,
+  Inter,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/lib/theme/theme-context';
 import { AuthProvider } from '@/lib/auth/auth-context';
 import { ToastProvider } from '@/components/feedback/ToastContext';
 import { ScrollRestoration } from '@/components/layout/ScrollRestoration';
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-bricolage',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -12,8 +38,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
   display: 'swap',
 });
-
-import { ServerDataService } from '@/services/server-data-service';
 
 export const metadata: Metadata = {
   title: 'Abrar Astafaraiz | Personal Website',
@@ -31,9 +55,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Abrar Astafaraiz' }],
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   icons: {
-    icon: [
-      { url: '/favicon.svg', sizes: 'any' },
-    ],
+    icon: [{ url: '/favicon.svg', sizes: 'any' }],
     shortcut: '/favicon.svg',
     apple: '/favicon.svg',
   },
@@ -54,7 +76,9 @@ export default function RootLayout({
 }) {
   let faviconUrl = '/favicon.svg';
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const fs = require('fs');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const path = require('path');
     const filePath = path.join(process.cwd(), 'data', 'published-content.json');
     if (fs.existsSync(filePath)) {
@@ -70,10 +94,10 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      data-public-theme="light"
+      data-public-theme="dark"
       data-admin-theme="light"
       data-scroll-behavior="smooth"
-      className={`${plusJakartaSans.variable} antialiased`}
+      className={`${bricolageGrotesque.variable} ${inter.variable} ${jetbrainsMono.variable} ${plusJakartaSans.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -86,23 +110,18 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var isAdm = window.location.pathname.indexOf('/admin') === 0;
+                  var p = window.location.pathname;
+                  var isAdm = p.indexOf('/admin') === 0 || p.indexOf('/adalah') === 0;
                   var pub = localStorage.getItem('abrar_public_theme_pref');
                   var adm = localStorage.getItem('abrar_admin_theme_pref');
 
-                  if (pub === 'dark') {
-                    document.documentElement.setAttribute('data-public-theme', 'dark');
-                  } else {
-                    document.documentElement.setAttribute('data-public-theme', 'light');
-                  }
+                  var resolvedPub = (pub === 'light' || pub === 'dark') ? pub : 'dark';
+                  var resolvedAdm = (adm === 'dark' || adm === 'light') ? adm : 'light';
 
-                  if (adm === 'dark') {
-                    document.documentElement.setAttribute('data-admin-theme', 'dark');
-                  } else {
-                    document.documentElement.setAttribute('data-admin-theme', 'light');
-                  }
+                  document.documentElement.setAttribute('data-public-theme', resolvedPub);
+                  document.documentElement.setAttribute('data-admin-theme', resolvedAdm);
 
-                  var shouldDark = isAdm ? (adm === 'dark') : (pub === 'dark');
+                  var shouldDark = isAdm ? (resolvedAdm === 'dark') : (resolvedPub === 'dark');
                   if (shouldDark) {
                     document.documentElement.classList.add('dark');
                   } else {
@@ -114,7 +133,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col selection:bg-[#EAE7FF] selection:text-[#6C5CE7]">
+      <body className="min-h-screen flex flex-col selection:bg-[#C8FF3D] selection:text-[#0B0B0F]">
         <ScrollRestoration />
         <ThemeProvider>
           <AuthProvider>

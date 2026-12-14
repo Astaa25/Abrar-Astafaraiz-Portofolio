@@ -24,18 +24,14 @@ export default function PreviewPage() {
   const router = useRouter();
   const { success, error } = useToast();
 
-  const [content, setContent] = useState<WebsiteContent | null>(null);
+  const [content, setContent] = useState<WebsiteContent | null>(() =>
+    typeof window !== 'undefined' ? DataService.getDraftContent() : null
+  );
   const [isPublishing, setIsPublishing] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
-      router.push('/admin-login?redirect=/preview');
-      return;
-    }
-
-    if (isAuthenticated) {
-      const draft = DataService.getDraftContent();
-      setContent(draft);
+      router.push('/adalah/login?redirect=/preview');
     }
   }, [isAuthenticated, authLoading, router]);
 
@@ -79,7 +75,7 @@ export default function PreviewPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] dark:bg-[#10111B] text-[#20233A] dark:text-[#F5F3FF] transition-colors relative">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-[var(--pub-text)] transition-colors relative selection:bg-[#C8FF3D] selection:text-[#0B0B0F]">
       {/* Top Floating Preview Control Bar */}
       <div className="sticky top-0 inset-x-0 z-50 bg-[#7966D9] text-white px-4 py-2.5 shadow-md flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
         <div className="flex items-center gap-2 font-semibold">
@@ -120,12 +116,16 @@ export default function PreviewPage() {
       {/* Main Content with Draft Values */}
       <Navbar
         sections={content.sections}
+        projects={content.projects}
         displayName={content.profile.display_name}
+        siteLogoUrl={content.settings?.appearance?.site_logo_url}
+        siteLogoInitials={content.settings?.appearance?.site_logo_initials}
+        siteLogoShape={content.settings?.appearance?.site_logo_shape}
       />
 
       <main>
         {getSectionMeta('hero')?.is_visible !== false && (
-          <HeroSection profile={content.profile} />
+          <HeroSection profile={content.profile} projects={content.projects} />
         )}
 
         {getSectionMeta('about')?.is_visible !== false && (
@@ -134,6 +134,13 @@ export default function PreviewPage() {
             title={getSectionMeta('about')?.title}
             subtitle={getSectionMeta('about')?.subtitle}
             highlights={content.settings?.about_highlights}
+            cmsStats={{
+              projectsCount: content.projects.filter((p) => p.is_visible !== false).length,
+              skillsCount: content.skills.filter((s) => s.is_visible !== false).length,
+              achievementsCount: content.achievements.filter((a) => a.is_visible !== false).length,
+              experiencesCount: content.experiences.filter((e) => e.is_visible !== false).length,
+              lastUpdated: content.lastUpdated || content.profile.updated_at,
+            }}
           />
         )}
 

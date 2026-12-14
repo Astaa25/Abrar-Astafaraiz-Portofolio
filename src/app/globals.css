@@ -2,33 +2,45 @@
 
 @variant dark (&:where(.dark, .dark *, [data-public-theme="dark"], [data-public-theme="dark"] *, [data-admin-theme="dark"], [data-admin-theme="dark"] *));
 
-/* 
-  Aurora Violet & Lavender Studio Design System
-  Typography: Plus Jakarta Sans
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/*
+  Public Design System: Ink & Signal
+  - Light: Warm Cream (#F4F1EA), Ink (#121212), High-Contrast Signal (#2E5700 text / #C8FF3D fill + #121212 ink)
+  - Dark:  Obsidian Ink (#0B0B0F), Surface (#14141B), Paper (#F2F2EE), Signal Lime (#C8FF3D)
+
+  Admin Design System: Lavender Studio (Unchanged)
 */
 
 :root {
-  /* Public: Aurora Violet - Light Mode (Default) */
-  --pub-bg: #F7F8FC;
+  /* Public: Ink & Signal - Light Mode */
+  --pub-bg: #F4F1EA;
   --pub-surface: #FFFFFF;
-  --pub-surface-soft: #F0F0FA;
-  --pub-violet-soft: #EAE7FF;
-  --pub-lavender: #C9C0FF;
-  --pub-primary: #6C5CE7;
-  --pub-primary-hover: #5948D6;
-  --pub-accent: #A99BFF;
-  --pub-mint: #DDF7F0;
-  --pub-text: #20233A;
-  --pub-text-secondary: #4A4D68;
-  --pub-text-muted: #6B6C82;
-  --pub-border: #E6E7F0;
-  --pub-divider: #E9EAF2;
-  --pub-success: #177A56;
-  --pub-warning: #9A6700;
-  --pub-danger: #C43D4B;
-  --pub-focus: #6C5CE7;
+  --pub-surface-elevated: #FAF8F3;
+  --pub-surface-soft: #E9E4D8;
+  --pub-text: #121212;
+  --pub-text-secondary: #3F3E3B;
+  --pub-text-muted: #5B5954;
+  --pub-accent: #C8FF3D;
+  --pub-accent-text: #2B5400;
+  --pub-accent-hover: #B8F229;
+  --pub-accent-ink: #121212;
+  --pub-accent-soft: rgba(43, 84, 0, 0.10);
+  --pub-border: #DCD6C8;
+  --pub-border-strong: #C2BBA9;
+  --pub-divider: #E2DDD0;
+  --pub-spotlight: rgba(43, 84, 0, 0.08);
+  --pub-grid-line: rgba(18, 18, 18, 0.055);
+  --pub-success: #166534;
+  --pub-warning: #854D0E;
+  --pub-danger: #B91C1C;
+  --pub-focus: #2B5400;
 
-  /* Admin: Lavender Studio - Light Mode (Default) */
+  /* Admin: Lavender Studio - Light Mode (Default, Unchanged) */
   --adm-bg: #F7F5FF;
   --adm-surface: #FFFFFF;
   --adm-surface-soft: #F0EDFA;
@@ -50,29 +62,32 @@
   --adm-focus: #7966D9;
 }
 
-/* Public Dark Mode */
+/* Public: Ink & Signal - Dark Mode */
 [data-public-theme="dark"] {
-  --pub-bg: #10111B;
-  --pub-surface: #1B1C2A;
-  --pub-surface-soft: #25243A;
-  --pub-violet-soft: #302B4D;
-  --pub-lavender: #A99BFF;
-  --pub-primary: #A99BFF;
-  --pub-primary-hover: #C0B6FF;
-  --pub-accent: #B9ADFF;
-  --pub-mint: #234A43;
-  --pub-text: #F5F3FF;
-  --pub-text-secondary: #C4C2D8;
-  --pub-text-muted: #9A99B5;
-  --pub-border: #353449;
-  --pub-divider: #302F42;
-  --pub-success: #65D6A6;
-  --pub-warning: #F4C96B;
-  --pub-danger: #FF8794;
-  --pub-focus: #B9ADFF;
+  --pub-bg: #0B0B0F;
+  --pub-surface: #14141B;
+  --pub-surface-elevated: #1A1A24;
+  --pub-surface-soft: #1D1D27;
+  --pub-text: #F2F2EE;
+  --pub-text-secondary: #B7B7C2;
+  --pub-text-muted: #8C8C99;
+  --pub-accent: #C8FF3D;
+  --pub-accent-text: #C8FF3D;
+  --pub-accent-hover: #D6FF6B;
+  --pub-accent-ink: #0B0B0F;
+  --pub-accent-soft: rgba(200, 255, 61, 0.12);
+  --pub-border: #252532;
+  --pub-border-strong: #373748;
+  --pub-divider: #20202C;
+  --pub-spotlight: rgba(200, 255, 61, 0.11);
+  --pub-grid-line: rgba(242, 242, 238, 0.045);
+  --pub-success: #4ADE80;
+  --pub-warning: #FACC15;
+  --pub-danger: #F87171;
+  --pub-focus: #C8FF3D;
 }
 
-/* Admin Dark Mode */
+/* Admin Dark Mode (Lavender Studio - Unchanged) */
 [data-admin-theme="dark"] {
   --adm-bg: #171421;
   --adm-surface: #211D2D;
@@ -103,48 +118,56 @@ html {
 }
 
 body {
-  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
   background-color: var(--pub-bg);
   color: var(--pub-text);
 }
 
-/* Gradients */
-.gradient-aurora {
-  background: linear-gradient(135deg, #6C5CE7 0%, #A99BFF 100%);
+/* Public Typography Helpers */
+.font-display {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
-.gradient-soft-aurora {
-  background: linear-gradient(135deg, #F7F8FC 0%, #EAE7FF 55%, #DDF7F0 100%);
+.font-mono-tech {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-[data-public-theme="dark"] .gradient-soft-aurora {
-  background: linear-gradient(135deg, #10111B 0%, #302B4D 55%, #1B1C2A 100%);
+/* Admin font preservation */
+.admin-font {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #6C5CE7 0%, #A99BFF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Ink & Signal Architectural Grid Backdrop */
+.ink-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--pub-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pub-grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
-[data-public-theme="dark"] .gradient-text {
-  background: linear-gradient(135deg, #A99BFF 0%, #D8CFFF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Signal Accent Highlight */
+.signal-underline {
+  text-decoration-color: var(--pub-accent-text);
+  text-underline-offset: 4px;
 }
 
-/* Glassmorphism Accents */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Bento Card Surface + Cursor Spotlight */
+.bento-card {
+  position: relative;
+  background-color: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  transition: border-color 200ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
-[data-public-theme="dark"] .glass-card {
-  background: rgba(27, 28, 42, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.bento-card:hover {
+  border-color: var(--pub-border-strong);
+}
+
+/* Focus visibility for WCAG AA */
+:focus-visible {
+  outline: 2px solid var(--pub-focus);
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbar */
@@ -158,12 +181,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(108, 92, 231, 0.25);
+  background: rgba(138, 138, 150, 0.35);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(108, 92, 231, 0.45);
+  background: rgba(138, 138, 150, 0.55);
 }
 
 /* Hide scrollbar utility */
@@ -174,8 +197,8 @@ body {
 }
 
 .no-scrollbar {
-  -ms-overflow-style: none !important; /* IE and Edge */
-  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
 }
 
 /* Reduced Motion Support */

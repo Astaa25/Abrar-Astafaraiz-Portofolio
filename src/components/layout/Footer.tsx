@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp, Mail, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/ui/SocialIcons';
 import { SocialLink } from '@/types/database';
+import { SafeImage } from '@/components/ui/SafeImage';
 
 interface FooterProps {
   socialLinks: SocialLink[];
@@ -16,7 +17,7 @@ interface FooterProps {
 
 export function Footer({
   socialLinks,
-  footerText = '© 2026 Abrar Astafaraiz. All rights reserved. Crafted with Next.js & Supabase.',
+  footerText = '© 2026 Abrar Astafaraiz. Crafted with precision.',
   displayName = 'Abrar Astafaraiz',
   siteLogoUrl,
   siteLogoInitials = 'AA',
@@ -38,74 +39,83 @@ export function Footer({
       case 'email':
         return <Mail className="w-4 h-4" />;
       default:
-        return <Mail className="w-4 h-4" />;
+        return <ArrowUpRight className="w-4 h-4" />;
     }
   };
 
   return (
-    <footer className="border-t border-[#E6E7F0] dark:border-[#353449] bg-white dark:bg-[#10111B] py-12 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Brand & Copy */}
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <div className="flex items-center gap-2.5">
+    <footer className="border-t border-[var(--pub-border)] bg-[var(--pub-bg)] text-[var(--pub-text)] transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pb-10 border-b border-[var(--pub-border)]">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
               {siteLogoUrl ? (
                 <div
-                  className={`w-9 h-9 overflow-hidden flex items-center justify-center bg-white dark:bg-[#1B1C2A] border border-[#E6E7F0] dark:border-[#353449] shadow-2xs ${
-                    siteLogoShape === 'circle' ? 'rounded-full p-0' : 'rounded-xl p-0.5'
+                  className={`relative w-9 h-9 overflow-hidden bg-[var(--pub-surface)] border border-[var(--pub-border)] shrink-0 ${
+                    siteLogoShape === 'circle' ? 'rounded-full' : 'rounded-lg'
                   }`}
                 >
-                  <img
+                  <SafeImage
                     src={siteLogoUrl}
                     alt={displayName}
-                    className={`w-full h-full ${
-                      siteLogoShape === 'circle' ? 'object-cover' : 'object-contain'
-                    }`}
+                    fill
+                    sizes="36px"
+                    className={siteLogoShape === 'circle' ? 'object-cover' : 'object-contain p-0.5'}
                   />
                 </div>
               ) : (
                 <div
-                  className={`w-8 h-8 gradient-aurora flex items-center justify-center text-white font-bold text-xs shadow-2xs ${
+                  className={`w-9 h-9 bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] flex items-center justify-center font-display font-extrabold text-xs tracking-tight shrink-0 ${
                     siteLogoShape === 'circle' ? 'rounded-full' : 'rounded-lg'
                   }`}
                 >
                   {siteLogoInitials || 'AA'}
                 </div>
               )}
-              <span className="text-base font-bold text-[#20233A] dark:text-[#F5F3FF]">
-                {displayName}
+              <span className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[var(--pub-text-muted)]">
+                Ink &amp; Signal • Portfolio
               </span>
             </div>
-            <p className="text-xs text-[#85869B] dark:text-[#9A99B5] mt-2 max-w-md">
-              {footerText}
+
+            <p className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-none text-[var(--pub-text)]">
+              {displayName}
+              <span className="text-[var(--pub-accent-text)]">.</span>
             </p>
           </div>
 
-          {/* Social Links & Back to Top */}
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              {socialLinks.map((s) => (
-                <a
-                  key={s.id}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="p-2 rounded-xl text-[#62647A] hover:text-[#6C5CE7] hover:bg-[#F0F0FA] dark:text-[#C4C2D8] dark:hover:text-[#A99BFF] dark:hover:bg-[#25243A] transition-colors"
-                >
+          <div className="flex flex-wrap items-center gap-2.5">
+            {socialLinks.map((s) => (
+              <a
+                key={s.id}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-xs font-medium text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors"
+              >
+                <span className="text-[var(--pub-accent-text)]">
                   {getIcon(s.icon_name || s.platform)}
-                </a>
-              ))}
-            </div>
+                </span>
+                <span>{s.label}</span>
+              </a>
+            ))}
 
             <button
+              type="button"
               onClick={scrollToTop}
               aria-label="Kembali ke atas"
-              className="p-2.5 rounded-xl border border-[#E6E7F0] hover:border-[#6C5CE7] text-[#62647A] hover:text-[#6C5CE7] bg-[#F0F0FA] hover:bg-[#EAE7FF] dark:border-[#353449] dark:bg-[#25243A] dark:text-[#C4C2D8] dark:hover:text-[#A99BFF] dark:hover:bg-[#302B4D] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--pub-accent)] text-[var(--pub-accent-ink)] hover:bg-[var(--pub-accent-hover)] transition-colors cursor-pointer"
             >
               <ArrowUp className="w-4 h-4" />
             </button>
           </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--pub-text-muted)]">
+          <p>{footerText}</p>
+          <p className="font-mono-tech text-[11px] uppercase tracking-wider">
+            Tekan <kbd className="px-1.5 py-0.5 rounded border border-[var(--pub-border)] bg-[var(--pub-surface)] text-[var(--pub-text)]">Ctrl K</kbd> untuk navigasi cepat
+          </p>
         </div>
       </div>
     </footer>
