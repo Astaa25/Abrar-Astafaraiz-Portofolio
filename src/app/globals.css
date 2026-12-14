@@ -119,7 +119,7 @@ html {
 
 body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--pub-bg);
   color: var(--pub-text);
 }

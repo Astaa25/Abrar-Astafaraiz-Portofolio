@@ -124,7 +124,7 @@ export function AboutSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+        <div className="mb-10 sm:mb-12">
           <div className="space-y-2">
             <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pub-accent-text)]">
               01 // {subtitle}
@@ -133,9 +133,6 @@ export function AboutSection({
               {title}
             </h2>
           </div>
-          <p className="font-mono-tech text-xs text-[var(--pub-text-muted)] max-w-sm">
-            Bento overview — profil rekayasa, prinsip kerja, dan telemetri konten langsung dari CMS.
-          </p>
         </div>
 
         {/* Asymmetric Bento Grid */}
@@ -143,12 +140,6 @@ export function AboutSection({
           {/* Box 1: Editorial Bio & Principles (8 cols) */}
           <SpotlightCard className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--pub-surface-soft)] border border-[var(--pub-border)] font-mono-tech text-[11px] uppercase tracking-wider text-[var(--pub-text-secondary)]">
-                <span>README.md</span>
-                <span className="text-[var(--pub-accent-text)]">•</span>
-                <span>{profile.display_name}</span>
-              </div>
-
               <p className="font-display text-xl sm:text-2xl font-bold leading-snug text-[var(--pub-text)]">
                 {profile.about_content}
               </p>
@@ -207,7 +198,7 @@ export function AboutSection({
 
               <div className="p-3.5 rounded-xl bg-[var(--pub-surface-elevated)] border border-[var(--pub-border)]">
                 <div className="flex items-center justify-between text-[var(--pub-text-muted)] mb-1">
-                  <span className="font-mono-tech text-[10px] uppercase">Skills Aktif</span>
+                  <span className="font-mono-tech text-[10px] uppercase">Skills</span>
                   <Layers className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" aria-hidden="true" />
                 </div>
                 <p className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--pub-text)]">

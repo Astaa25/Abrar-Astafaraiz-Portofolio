@@ -195,8 +195,7 @@ export function SkillsSection({
               {title}
             </h2>
             <p className="text-sm text-[var(--pub-text-secondary)] max-w-2xl">
-              Seluruh <strong className="text-[var(--pub-text)]">{activeSkills.length} keahlian aktif</strong>{' '}
-              dikelompokkan per kategori sebagai <em>stack tree</em> ringkas dengan kartu mini.
+              Teknologi, bahasa pemrograman, dan tools yang saya kuasai.
             </p>
           </div>
 
@@ -258,7 +257,7 @@ export function SkillsSection({
         {groupedCategories.length === 0 ? (
           <SpotlightCard className="p-10 text-center">
             <p className="font-mono-tech text-xs text-[var(--pub-text-muted)]">
-              Tidak ada keahlian aktif yang cocok dengan &ldquo;{searchQuery}&rdquo;.
+              Tidak ada keahlian yang cocok dengan &ldquo;{searchQuery}&rdquo;.
             </p>
           </SpotlightCard>
         ) : (
@@ -279,7 +278,7 @@ export function SkillsSection({
                     </h3>
                   </div>
                   <span className="font-mono-tech text-[11px] px-2 py-0.5 rounded-md bg-[var(--pub-surface-soft)] text-[var(--pub-text-secondary)] border border-[var(--pub-border)] shrink-0">
-                    {catSkills.length} aktif
+                    {catSkills.length}
                   </span>
                 </div>
 

@@ -90,17 +90,6 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* LEFT COLUMN: Editorial Identity & Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6">
-              {/* Top Signal Eyebrow */}
-              <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--pub-border)] bg-[var(--pub-surface)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--pub-accent-text)] opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--pub-accent-text)]" />
-                </span>
-                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--pub-text-secondary)]">
-                  Pocket Lab // {profile.tagline}
-                </span>
-              </div>
-
               {/* Compact Identity Pill + Main Display Title */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -217,15 +206,6 @@ export function HeroSection({ profile, projects = [] }: HeroSectionProps) {
                 }
                 className="relative w-[276px] sm:w-[308px] lg:w-[324px] select-none"
               >
-                {/* Decorative corner technical coordinates */}
-                <div
-                  className="hidden sm:flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest text-[var(--pub-text-muted)] mb-2.5 px-1"
-                  aria-hidden="true"
-                >
-                  <span>LAB.VIEWPORT</span>
-                  <span>SCROLL TO INSPECT ↓</span>
-                </div>
-
                 {/* Hardware Chassis */}
                 <div className="relative rounded-[2.6rem] p-[10px] bg-[#16161D] dark:bg-[#1E1E28] border border-[#343444] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]">
                   {/* Side Hardware Buttons (SVG/CSS detail) */}

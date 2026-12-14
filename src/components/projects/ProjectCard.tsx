@@ -18,10 +18,10 @@ export function ProjectCard({ project, index, variant = 'standard' }: ProjectCar
 
   if (variant === 'featured') {
     return (
-      <SpotlightCard className="p-5 sm:p-7 lg:p-8">
+      <SpotlightCard className="h-full p-5 sm:p-6 lg:p-7">
         <Link
           href={`/projects/${project.slug}`}
-          className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center focus:outline-none"
+          className="group grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center h-full focus:outline-none"
         >
           {/* Large Featured Visual (7 cols) */}
           <div className="lg:col-span-7">
