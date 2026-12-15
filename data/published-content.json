@@ -1640,7 +1640,7 @@
         "sort_order": 7,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-15T13:51:52.960Z",
+        "updated_at": "2026-12-15T13:57:17.323Z",
         "published_at": null,
         "images": [
           {
@@ -1650,7 +1650,7 @@
             "alt_text": "ASTAA POS Cashier Terminal Interface",
             "caption": "POS Cashier Terminal — Multi-category SKU catalog with FEFO batch badges, customer loyalty tier discounts, voucher redemption, and Cash / Dynamic QRIS checkout.",
             "sort_order": 1,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
           },
           {
             "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-2",
@@ -1659,7 +1659,7 @@
             "alt_text": "ASTAA POS Owner Financial and P&L Statement Dashboard",
             "caption": "Business Owner Financial Workspace — Automated Moving Average COGS (HPP), Gross Profit margin analytics, SaaS billing status, and printable operational P&L reports.",
             "sort_order": 2,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
           },
           {
             "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-3",
@@ -1668,7 +1668,7 @@
             "alt_text": "ASTAA POS Interactive Table Management Floorplan",
             "caption": "Interactive Table Floorplan — Real-time table availability across Indoor, Outdoor, and VIP rooms with live billing totals and reservation tracking.",
             "sort_order": 3,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
           },
           {
             "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-4",
@@ -1677,7 +1677,16 @@
             "alt_text": "ASTAA POS Kitchen Display System (KDS)",
             "caption": "Kitchen Display System (KDS) — Live kitchen and barista order queue displaying Dine-In and Take Away tickets, prep timers, custom notes, and status bump actions.",
             "sort_order": 4,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-5",
+            "project_id": "eb506b8c-41fa-4380-9778-5be73cff64e0",
+            "storage_path": "/images/projects/astaapos-05-super-admin.jpg",
+            "alt_text": "ASTAA Cloud POS Platform Super Admin Multi-Tenant Console",
+            "caption": "Platform Super Admin Console — Multi-tenant SaaS subscription licensing, tenant activation/renewal controls, platform revenue tracking, and store dashboard inspection.",
+            "sort_order": 5,
+            "created_at": "2026-12-15T13:57:17.323Z"
           }
         ]
       },
@@ -1704,7 +1713,7 @@
           "Local Auth",
           "Cryptography"
         ],
-        "cover_image_path": "/images/projects/absensi-santri-cover.webp",
+        "cover_image_path": "/images/projects/siraj-01-admin-kpi.jpg",
         "project_url": "https://santri-monitor.demo.app",
         "project_url_enabled": false,
         "is_featured": false,
@@ -1712,9 +1721,55 @@
         "sort_order": 8,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-15T13:51:52.960Z",
+        "updated_at": "2026-12-15T13:57:17.323Z",
         "published_at": null,
-        "images": []
+        "images": [
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-1",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-01-admin-kpi.jpg",
+            "alt_text": "SIRAJ Admin Ponpes Real-Time KPI Dashboard Dark Mode",
+            "caption": "Admin Ponpes KPI Dashboard (Dark Emerald-Gold) — Real-time attendance telemetry across 1,248 students, 14 daily sessions, Poskestren medical alerts, and append-only audit logs.",
+            "sort_order": 1,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-2",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-02-super-admin.jpg",
+            "alt_text": "SIRAJ Multi-Tenant Super Admin Control Center Light Mode",
+            "caption": "Multi-Pesantren Super Admin Portal (Light Mode) — Isolated tenant database switching, enterprise license management, and role-based user access control.",
+            "sort_order": 2,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-3",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-03-wali-journal.jpg",
+            "alt_text": "SIRAJ Guardian Portal Daily Attendance Journal",
+            "caption": "Guardian Portal (Wali Santri) — Multi-child switching with live Syahriah tuition status and session-by-session attendance across Kelas Pagi, 5 Daily Prayers, Tahfidz, and Kelas Malam.",
+            "sort_order": 3,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-4",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-04-gate-pass.jpg",
+            "alt_text": "SIRAJ Verified Rotating QR Pickup Gate Pass",
+            "caption": "Zero-Trust Pickup Gate Pass — Official Musyrif-authorized rotating QR & barcode Gate Pass verified by gate security without requiring student smartphones.",
+            "sort_order": 4,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-5",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-05-treasurer.jpg",
+            "alt_text": "SIRAJ Treasurer Syahriah and SPP Financial Ledger",
+            "caption": "Treasurer Portal (Bendahara Ponpes) — Monthly Syahriah/SPP collection targets, paid/unpaid receivables tracking, and filterable student billing ledger.",
+            "sort_order": 5,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          }
+        ]
       },
       {
         "id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
@@ -2106,7 +2161,7 @@
         "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-15T13:51:52.960Z",
+    "lastUpdated": "2026-12-15T13:57:17.323Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
@@ -3852,7 +3907,7 @@
         "sort_order": 7,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-15T13:51:52.960Z",
+        "updated_at": "2026-12-15T13:57:17.323Z",
         "published_at": null,
         "images": [
           {
@@ -3862,7 +3917,7 @@
             "alt_text": "ASTAA POS Cashier Terminal Interface",
             "caption": "POS Cashier Terminal — Multi-category SKU catalog with FEFO batch badges, customer loyalty tier discounts, voucher redemption, and Cash / Dynamic QRIS checkout.",
             "sort_order": 1,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
           },
           {
             "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-2",
@@ -3871,7 +3926,7 @@
             "alt_text": "ASTAA POS Owner Financial and P&L Statement Dashboard",
             "caption": "Business Owner Financial Workspace — Automated Moving Average COGS (HPP), Gross Profit margin analytics, SaaS billing status, and printable operational P&L reports.",
             "sort_order": 2,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
           },
           {
             "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-3",
@@ -3880,7 +3935,7 @@
             "alt_text": "ASTAA POS Interactive Table Management Floorplan",
             "caption": "Interactive Table Floorplan — Real-time table availability across Indoor, Outdoor, and VIP rooms with live billing totals and reservation tracking.",
             "sort_order": 3,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
           },
           {
             "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-4",
@@ -3889,7 +3944,16 @@
             "alt_text": "ASTAA POS Kitchen Display System (KDS)",
             "caption": "Kitchen Display System (KDS) — Live kitchen and barista order queue displaying Dine-In and Take Away tickets, prep timers, custom notes, and status bump actions.",
             "sort_order": 4,
-            "created_at": "2026-12-15T13:51:52.960Z"
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "eb506b8c-41fa-4380-9778-5be73cff64e0-img-5",
+            "project_id": "eb506b8c-41fa-4380-9778-5be73cff64e0",
+            "storage_path": "/images/projects/astaapos-05-super-admin.jpg",
+            "alt_text": "ASTAA Cloud POS Platform Super Admin Multi-Tenant Console",
+            "caption": "Platform Super Admin Console — Multi-tenant SaaS subscription licensing, tenant activation/renewal controls, platform revenue tracking, and store dashboard inspection.",
+            "sort_order": 5,
+            "created_at": "2026-12-15T13:57:17.323Z"
           }
         ]
       },
@@ -3916,7 +3980,7 @@
           "Local Auth",
           "Cryptography"
         ],
-        "cover_image_path": "/images/projects/absensi-santri-cover.webp",
+        "cover_image_path": "/images/projects/siraj-01-admin-kpi.jpg",
         "project_url": "https://santri-monitor.demo.app",
         "project_url_enabled": false,
         "is_featured": false,
@@ -3924,9 +3988,55 @@
         "sort_order": 8,
         "publication_status": "published",
         "created_at": "2026-10-19T04:55:17.127362+00:00",
-        "updated_at": "2026-12-15T13:51:52.960Z",
+        "updated_at": "2026-12-15T13:57:17.323Z",
         "published_at": null,
-        "images": []
+        "images": [
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-1",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-01-admin-kpi.jpg",
+            "alt_text": "SIRAJ Admin Ponpes Real-Time KPI Dashboard Dark Mode",
+            "caption": "Admin Ponpes KPI Dashboard (Dark Emerald-Gold) — Real-time attendance telemetry across 1,248 students, 14 daily sessions, Poskestren medical alerts, and append-only audit logs.",
+            "sort_order": 1,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-2",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-02-super-admin.jpg",
+            "alt_text": "SIRAJ Multi-Tenant Super Admin Control Center Light Mode",
+            "caption": "Multi-Pesantren Super Admin Portal (Light Mode) — Isolated tenant database switching, enterprise license management, and role-based user access control.",
+            "sort_order": 2,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-3",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-03-wali-journal.jpg",
+            "alt_text": "SIRAJ Guardian Portal Daily Attendance Journal",
+            "caption": "Guardian Portal (Wali Santri) — Multi-child switching with live Syahriah tuition status and session-by-session attendance across Kelas Pagi, 5 Daily Prayers, Tahfidz, and Kelas Malam.",
+            "sort_order": 3,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-4",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-04-gate-pass.jpg",
+            "alt_text": "SIRAJ Verified Rotating QR Pickup Gate Pass",
+            "caption": "Zero-Trust Pickup Gate Pass — Official Musyrif-authorized rotating QR & barcode Gate Pass verified by gate security without requiring student smartphones.",
+            "sort_order": 4,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          },
+          {
+            "id": "266f4a17-21e1-4f11-8133-18d315fcd0f8-img-5",
+            "project_id": "266f4a17-21e1-4f11-8133-18d315fcd0f8",
+            "storage_path": "/images/projects/siraj-05-treasurer.jpg",
+            "alt_text": "SIRAJ Treasurer Syahriah and SPP Financial Ledger",
+            "caption": "Treasurer Portal (Bendahara Ponpes) — Monthly Syahriah/SPP collection targets, paid/unpaid receivables tracking, and filterable student billing ledger.",
+            "sort_order": 5,
+            "created_at": "2026-12-15T13:57:17.323Z"
+          }
+        ]
       },
       {
         "id": "a536b330-a733-4e92-89ba-e5e4ca77a106",
@@ -4318,7 +4428,7 @@
         "updated_at": "2026-12-14T18:27:06.971Z"
       }
     ],
-    "lastUpdated": "2026-12-15T13:51:52.960Z",
+    "lastUpdated": "2026-12-15T13:57:17.323Z",
     "settings": {
       "appearance": {
         "default_public_theme": "dark",
