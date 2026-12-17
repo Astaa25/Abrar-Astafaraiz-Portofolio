@@ -219,6 +219,58 @@ INSERT INTO public.achievements (
     image_path, verification_url, category, sort_order, is_visible, publication_status
 ) VALUES
 (
+    '78fc82bb-ea4c-44e3-bd5e-612a0a8ef06c',
+    'Mentor — Study Group & Mentoring: Web Development',
+    'IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe',
+    'December 2026',
+    'Served as Mentor and Chief Organizer (Chair of the Organizing Committee) for the Study Group and Mentoring Web Development program at Politeknik Negeri Lhokseumawe (Cert. No. 093/II/KOMIT-PNL/XII/2026, December 14, 2026).',
+    NULL,
+    NULL,
+    'Certificate',
+    1,
+    true,
+    'published'
+),
+(
+    '3e8bb423-2e8d-4322-8e55-0e8ef683ad1a',
+    'Organizing Committee — KOMIT Tech Class Series 2026: Professional Web Development with Laravel',
+    'IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe',
+    'June 2026',
+    'Served as an Organizing Committee member for the KOMIT Tech Class Series 2026 "Bangun Web Profesional dengan Laravel" at Politeknik Negeri Lhokseumawe (Cert. No. 007/II/KOMIT-PNL/VI/2026, June 26, 2026).',
+    NULL,
+    NULL,
+    'Certificate',
+    2,
+    true,
+    'published'
+),
+(
+    'c3a91e44-5b21-4d8a-9c31-2f7b4e81d303',
+    'Participant — Integrated Basic Leadership Training (PDKT) ICT Department 2024',
+    'HIMATIK, Politeknik Negeri Lhokseumawe',
+    'May 2025',
+    'Completed the Integrated Basic Leadership Training (Pelatihan Dasar Kepemimpinan Terpadu / PDKT) of the Information and Communication Technology Department for the 2024/2025 term (Cert. No. 1748/PL20.6.6/KM.00.01/2025, May 23–25, 2025).',
+    NULL,
+    NULL,
+    'Certificate',
+    3,
+    true,
+    'published'
+),
+(
+    'd4b02f55-6c32-4e9b-8d42-3a8c5f92e404',
+    'Participant — New Student Campus Orientation (PKKMB) 2024',
+    'Politeknik Negeri Lhokseumawe',
+    'August 2024',
+    'Completed the 2024 New Student Campus Life Introduction (PKKMB) for the Bachelor of Applied Science (D-IV) in Informatics Engineering under the theme "Menuju Generasi Emas yang Beretika, Inovatif dan Kreatif Melalui Peradaban Kampus yang Berdaya Saing Global" (Cert. No. 5045/PL/KM.01/2024, August 26–29, 2024).',
+    NULL,
+    NULL,
+    'Certificate',
+    4,
+    true,
+    'published'
+),
+(
     'd7aa6b76-0bba-448e-a627-2a8eaf388ff8',
     '2nd Rank in Academic Achievement — Academic Year 2023/2024',
     'Dayah Terpadu Al-Muslimun',
@@ -227,7 +279,7 @@ INSERT INTO public.achievements (
     '/images/achievements/almuslimun-peringkat2-2024.jpg',
     NULL,
     'Award',
-    1,
+    5,
     true,
     'published'
 ),
@@ -240,7 +292,7 @@ INSERT INTO public.achievements (
     '/images/achievements/almuslimun-juara-umum-2023-2024.jpg',
     NULL,
     'Award',
-    2,
+    6,
     true,
     'published'
 ),
@@ -253,7 +305,7 @@ INSERT INTO public.achievements (
     '/images/achievements/cerdas-cermat-aevlorecent-2023.jpg',
     NULL,
     'Award',
-    3,
+    7,
     true,
     'published'
 ),
@@ -263,10 +315,10 @@ INSERT INTO public.achievements (
     'Lembaga Prestige',
     'September 2023',
     'Earned a National Gold Medal with Grade A+ in Medicine (Senior High School Division) at Olimpiade Siswa Berprestasi Nasional (OSBN) 2023 (Cert. No. 1072118/P/PIG/OSBN/IX/2023, September 17, 2023).',
-    NULL,
+    'https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524669986-qs5t77.jpg',
     NULL,
     'Award',
-    4,
+    8,
     true,
     'published'
 ),
@@ -276,10 +328,10 @@ INSERT INTO public.achievements (
     'Yapresindo',
     'September 2023',
     'Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at Olimpiade Pelajar Nasional (OPN) 2023 (Cert. No. 1061861/P/YPI/OPN/IX/2023, September 3, 2023).',
-    NULL,
+    'https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524694867-nj4dwp.jpg',
     NULL,
     'Award',
-    5,
+    9,
     true,
     'published'
 ),
@@ -292,7 +344,7 @@ INSERT INTO public.achievements (
     '/images/achievements/nosec-biologi-emas-2023.jpg',
     NULL,
     'Award',
-    6,
+    10,
     true,
     'published'
 ),
@@ -302,10 +354,10 @@ INSERT INTO public.achievements (
     'Braindicator Indonesia',
     'August 2023',
     'Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at the National Outstanding Student e-Competition (NOSeC) 2023 (Cert. No. 1061829/P/BI/NOSC/VIII/2023, August 27, 2023).',
-    NULL,
+    'https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524754960-5602z8.jpg',
     NULL,
     'Award',
-    7,
+    11,
     true,
     'published'
 ),
@@ -318,7 +370,7 @@ INSERT INTO public.achievements (
     '/images/achievements/almuslimun-juara-umum-2022-2023.jpg',
     NULL,
     'Award',
-    8,
+    12,
     true,
     'published'
 ),
@@ -328,10 +380,10 @@ INSERT INTO public.achievements (
     'Braindicator Indonesia',
     'November 2022',
     'Earned a National Silver Medal with Grade A in Mathematics (Senior High School Division) at the Indonesia Advanced Student Competition (IASC) 2022 (Cert. No. 0416159/P/BI/IASC/XI/2022, November 20, 2022).',
-    NULL,
+    'https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524719314-zdeyd4.jpg',
     NULL,
     'Award',
-    9,
+    13,
     true,
     'published'
 ),
@@ -344,7 +396,7 @@ INSERT INTO public.achievements (
     '/images/achievements/ksm-matematika-2022.jpg',
     NULL,
     'Award',
-    10,
+    14,
     true,
     'published'
 )

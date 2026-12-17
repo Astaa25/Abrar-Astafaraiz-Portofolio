@@ -1849,6 +1849,66 @@
     ],
     "achievements": [
       {
+        "id": "78fc82bb-ea4c-44e3-bd5e-612a0a8ef06c",
+        "title": "Mentor — Study Group & Mentoring: Web Development",
+        "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
+        "achievement_date": "December 2026",
+        "description": "Served as Mentor and Chief Organizer (Chair of the Organizing Committee) for the Study Group and Mentoring Web Development program at Politeknik Negeri Lhokseumawe (Cert. No. 093/II/KOMIT-PNL/XII/2026, December 14, 2026).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 1,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
+        "id": "3e8bb423-2e8d-4322-8e55-0e8ef683ad1a",
+        "title": "Organizing Committee — KOMIT Tech Class Series 2026: Professional Web Development with Laravel",
+        "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
+        "achievement_date": "June 2026",
+        "description": "Served as an Organizing Committee member for the KOMIT Tech Class Series 2026 \"Bangun Web Profesional dengan Laravel\" at Politeknik Negeri Lhokseumawe (Cert. No. 007/II/KOMIT-PNL/VI/2026, June 26, 2026).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 2,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
+        "id": "c3a91e44-5b21-4d8a-9c31-2f7b4e81d303",
+        "title": "Participant — Integrated Basic Leadership Training (PDKT) ICT Department 2024",
+        "organizer": "HIMATIK, Politeknik Negeri Lhokseumawe",
+        "achievement_date": "May 2025",
+        "description": "Completed the Integrated Basic Leadership Training (Pelatihan Dasar Kepemimpinan Terpadu / PDKT) of the Information and Communication Technology Department for the 2024/2025 term (Cert. No. 1748/PL20.6.6/KM.00.01/2025, May 23–25, 2025).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 3,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
+        "id": "d4b02f55-6c32-4e9b-8d42-3a8c5f92e404",
+        "title": "Participant — New Student Campus Orientation (PKKMB) 2024",
+        "organizer": "Politeknik Negeri Lhokseumawe",
+        "achievement_date": "August 2024",
+        "description": "Completed the 2024 New Student Campus Life Introduction (PKKMB) for the Bachelor of Applied Science (D-IV) in Informatics Engineering under the theme \"Menuju Generasi Emas yang Beretika, Inovatif dan Kreatif Melalui Peradaban Kampus yang Berdaya Saing Global\" (Cert. No. 5045/PL/KM.01/2024, August 26–29, 2024).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 4,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
         "id": "d7aa6b76-0bba-448e-a627-2a8eaf388ff8",
         "title": "2nd Rank in Academic Achievement — Academic Year 2023/2024",
         "organizer": "Dayah Terpadu Al-Muslimun",
@@ -1857,11 +1917,11 @@
         "image_path": "/images/achievements/almuslimun-peringkat2-2024.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 1,
+        "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "0e41087f-7c84-4cba-85e7-842686190fcf",
@@ -1872,11 +1932,11 @@
         "image_path": "/images/achievements/almuslimun-juara-umum-2023-2024.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 2,
+        "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "67aac165-ff0f-400e-8600-ef7f8f09556d",
@@ -1887,11 +1947,11 @@
         "image_path": "/images/achievements/cerdas-cermat-aevlorecent-2023.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 3,
+        "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "4b7f8a12-3c9e-4d5a-9b14-6e8f2a71c404",
@@ -1899,14 +1959,14 @@
         "organizer": "Lembaga Prestige",
         "achievement_date": "September 2023",
         "description": "Earned a National Gold Medal with Grade A+ in Medicine (Senior High School Division) at Olimpiade Siswa Berprestasi Nasional (OSBN) 2023 (Cert. No. 1072118/P/PIG/OSBN/IX/2023, September 17, 2023).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524669986-qs5t77.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 4,
+        "sort_order": 8,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "5c8e9b23-4d0f-4e6b-8c25-7f9a3b82d505",
@@ -1914,14 +1974,14 @@
         "organizer": "Yapresindo",
         "achievement_date": "September 2023",
         "description": "Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at Olimpiade Pelajar Nasional (OPN) 2023 (Cert. No. 1061861/P/YPI/OPN/IX/2023, September 3, 2023).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524694867-nj4dwp.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 5,
+        "sort_order": 9,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "d712e4f1-186e-4cf7-9cd1-8d44ea326c3e",
@@ -1932,11 +1992,11 @@
         "image_path": "/images/achievements/nosec-biologi-emas-2023.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 6,
+        "sort_order": 10,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "7e0a1d45-6f2b-4a8d-9e47-9b1c5d04f707",
@@ -1944,14 +2004,14 @@
         "organizer": "Braindicator Indonesia",
         "achievement_date": "August 2023",
         "description": "Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at the National Outstanding Student e-Competition (NOSeC) 2023 (Cert. No. 1061829/P/BI/NOSC/VIII/2023, August 27, 2023).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524754960-5602z8.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 7,
+        "sort_order": 11,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "b225ad82-f317-4005-bf05-12dfe820a5c6",
@@ -1962,11 +2022,11 @@
         "image_path": "/images/achievements/almuslimun-juara-umum-2022-2023.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 8,
+        "sort_order": 12,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "9f2c3e67-8a4d-4c0f-8a69-1d3e7f26b909",
@@ -1974,14 +2034,14 @@
         "organizer": "Braindicator Indonesia",
         "achievement_date": "November 2022",
         "description": "Earned a National Silver Medal with Grade A in Mathematics (Senior High School Division) at the Indonesia Advanced Student Competition (IASC) 2022 (Cert. No. 0416159/P/BI/IASC/XI/2022, November 20, 2022).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524719314-zdeyd4.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 9,
+        "sort_order": 13,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "d4eeac4b-de4e-47d2-a16e-7a210f4fe3e7",
@@ -1992,11 +2052,11 @@
         "image_path": "/images/achievements/ksm-matematika-2022.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 10,
+        "sort_order": 14,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       }
     ],
     "experiences": [
@@ -4221,6 +4281,66 @@
     ],
     "achievements": [
       {
+        "id": "78fc82bb-ea4c-44e3-bd5e-612a0a8ef06c",
+        "title": "Mentor — Study Group & Mentoring: Web Development",
+        "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
+        "achievement_date": "December 2026",
+        "description": "Served as Mentor and Chief Organizer (Chair of the Organizing Committee) for the Study Group and Mentoring Web Development program at Politeknik Negeri Lhokseumawe (Cert. No. 093/II/KOMIT-PNL/XII/2026, December 14, 2026).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 1,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
+        "id": "3e8bb423-2e8d-4322-8e55-0e8ef683ad1a",
+        "title": "Organizing Committee — KOMIT Tech Class Series 2026: Professional Web Development with Laravel",
+        "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
+        "achievement_date": "June 2026",
+        "description": "Served as an Organizing Committee member for the KOMIT Tech Class Series 2026 \"Bangun Web Profesional dengan Laravel\" at Politeknik Negeri Lhokseumawe (Cert. No. 007/II/KOMIT-PNL/VI/2026, June 26, 2026).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 2,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
+        "id": "c3a91e44-5b21-4d8a-9c31-2f7b4e81d303",
+        "title": "Participant — Integrated Basic Leadership Training (PDKT) ICT Department 2024",
+        "organizer": "HIMATIK, Politeknik Negeri Lhokseumawe",
+        "achievement_date": "May 2025",
+        "description": "Completed the Integrated Basic Leadership Training (Pelatihan Dasar Kepemimpinan Terpadu / PDKT) of the Information and Communication Technology Department for the 2024/2025 term (Cert. No. 1748/PL20.6.6/KM.00.01/2025, May 23–25, 2025).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 3,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
+        "id": "d4b02f55-6c32-4e9b-8d42-3a8c5f92e404",
+        "title": "Participant — New Student Campus Orientation (PKKMB) 2024",
+        "organizer": "Politeknik Negeri Lhokseumawe",
+        "achievement_date": "August 2024",
+        "description": "Completed the 2024 New Student Campus Life Introduction (PKKMB) for the Bachelor of Applied Science (D-IV) in Informatics Engineering under the theme \"Menuju Generasi Emas yang Beretika, Inovatif dan Kreatif Melalui Peradaban Kampus yang Berdaya Saing Global\" (Cert. No. 5045/PL/KM.01/2024, August 26–29, 2024).",
+        "image_path": null,
+        "verification_url": null,
+        "category": "Certificate",
+        "sort_order": 4,
+        "is_visible": true,
+        "publication_status": "published",
+        "created_at": "2026-12-17T16:35:00.000Z",
+        "updated_at": "2026-12-17T16:35:00.000Z"
+      },
+      {
         "id": "d7aa6b76-0bba-448e-a627-2a8eaf388ff8",
         "title": "2nd Rank in Academic Achievement — Academic Year 2023/2024",
         "organizer": "Dayah Terpadu Al-Muslimun",
@@ -4229,11 +4349,11 @@
         "image_path": "/images/achievements/almuslimun-peringkat2-2024.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 1,
+        "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "0e41087f-7c84-4cba-85e7-842686190fcf",
@@ -4244,11 +4364,11 @@
         "image_path": "/images/achievements/almuslimun-juara-umum-2023-2024.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 2,
+        "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "67aac165-ff0f-400e-8600-ef7f8f09556d",
@@ -4259,11 +4379,11 @@
         "image_path": "/images/achievements/cerdas-cermat-aevlorecent-2023.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 3,
+        "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "4b7f8a12-3c9e-4d5a-9b14-6e8f2a71c404",
@@ -4271,14 +4391,14 @@
         "organizer": "Lembaga Prestige",
         "achievement_date": "September 2023",
         "description": "Earned a National Gold Medal with Grade A+ in Medicine (Senior High School Division) at Olimpiade Siswa Berprestasi Nasional (OSBN) 2023 (Cert. No. 1072118/P/PIG/OSBN/IX/2023, September 17, 2023).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524669986-qs5t77.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 4,
+        "sort_order": 8,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "5c8e9b23-4d0f-4e6b-8c25-7f9a3b82d505",
@@ -4286,14 +4406,14 @@
         "organizer": "Yapresindo",
         "achievement_date": "September 2023",
         "description": "Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at Olimpiade Pelajar Nasional (OPN) 2023 (Cert. No. 1061861/P/YPI/OPN/IX/2023, September 3, 2023).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524694867-nj4dwp.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 5,
+        "sort_order": 9,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "d712e4f1-186e-4cf7-9cd1-8d44ea326c3e",
@@ -4304,11 +4424,11 @@
         "image_path": "/images/achievements/nosec-biologi-emas-2023.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 6,
+        "sort_order": 10,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "7e0a1d45-6f2b-4a8d-9e47-9b1c5d04f707",
@@ -4316,14 +4436,14 @@
         "organizer": "Braindicator Indonesia",
         "achievement_date": "August 2023",
         "description": "Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at the National Outstanding Student e-Competition (NOSeC) 2023 (Cert. No. 1061829/P/BI/NOSC/VIII/2023, August 27, 2023).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524754960-5602z8.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 7,
+        "sort_order": 11,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "b225ad82-f317-4005-bf05-12dfe820a5c6",
@@ -4334,11 +4454,11 @@
         "image_path": "/images/achievements/almuslimun-juara-umum-2022-2023.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 8,
+        "sort_order": 12,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "9f2c3e67-8a4d-4c0f-8a69-1d3e7f26b909",
@@ -4346,14 +4466,14 @@
         "organizer": "Braindicator Indonesia",
         "achievement_date": "November 2022",
         "description": "Earned a National Silver Medal with Grade A in Mathematics (Senior High School Division) at the Indonesia Advanced Student Competition (IASC) 2022 (Cert. No. 0416159/P/BI/IASC/XI/2022, November 20, 2022).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797524719314-zdeyd4.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 9,
+        "sort_order": 13,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       },
       {
         "id": "d4eeac4b-de4e-47d2-a16e-7a210f4fe3e7",
@@ -4364,11 +4484,11 @@
         "image_path": "/images/achievements/ksm-matematika-2022.jpg",
         "verification_url": null,
         "category": "Award",
-        "sort_order": 10,
+        "sort_order": 14,
         "is_visible": true,
         "publication_status": "published",
         "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-16T16:50:00.000Z"
+        "updated_at": "2026-12-17T16:35:00.000Z"
       }
     ],
     "experiences": [

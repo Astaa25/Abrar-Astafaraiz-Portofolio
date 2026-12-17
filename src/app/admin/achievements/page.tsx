@@ -421,6 +421,7 @@ export default function AdminAchievementsPage() {
                   className="block w-full rounded-xl border border-[#DCD6C8] bg-white px-3.5 py-2.5 text-sm text-[#121212] focus:border-[#2B5400] focus:outline-none dark:border-[#2B2B38] dark:bg-[#0F0F15] dark:text-[#F2F2EE] dark:focus:border-[#C8FF3D]"
                 >
                   <option value="Award">Award / Kejuaraan</option>
+                  <option value="Certificate">Certificate</option>
                   <option value="Certification">Certification</option>
                   <option value="Workshop">Workshop / Pelatihan</option>
                 </select>
