@@ -66,7 +66,8 @@ export async function POST(req: NextRequest) {
     }
 
     // Clean filename
-    const cleanName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+    const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, '') || 'uploads';
+    const cleanName = `${safeFolder}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
@@ -74,12 +75,26 @@ export async function POST(req: NextRequest) {
     const supabase = createAdminClient();
     if (supabase) {
       try {
-        const { data, error: uploadErr } = await supabase.storage
+        let { data, error: uploadErr } = await supabase.storage
           .from('portfolio-assets')
           .upload(cleanName, buffer, {
             contentType: normalizedContentType,
             upsert: true,
           });
+
+        if (uploadErr && uploadErr.message?.toLowerCase().includes('bucket')) {
+          try {
+            await supabase.storage.createBucket('portfolio-assets', { public: true });
+            const retry = await supabase.storage
+              .from('portfolio-assets')
+              .upload(cleanName, buffer, {
+                contentType: normalizedContentType,
+                upsert: true,
+              });
+            data = retry.data;
+            uploadErr = retry.error;
+          } catch {}
+        }
 
         if (uploadErr) {
           console.warn('Supabase Storage upload returned error, falling back to local/base64:', uploadErr);

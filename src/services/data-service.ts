@@ -1553,14 +1553,14 @@ export const INITIAL_PROJECTS: Project[] = [
 
 export const INITIAL_ACHIEVEMENTS: Achievement[] = [
   {
-    id: 'ach-1',
-    title: 'Juara 1 Software Development Competition',
-    organizer: 'Himpunan Mahasiswa Teknik Informatika',
-    achievement_date: '2025',
+    id: 'd7aa6b76-0bba-448e-a627-2a8eaf388ff8',
+    title: '2nd Rank in Academic Achievement — Academic Year 2023/2024',
+    organizer: 'Dayah Terpadu Al-Muslimun',
+    achievement_date: 'May 2024',
     description:
-      'Meraih peringkat pertama dalam kompetisi perancangan dan implementasi solusi perangkat lunak inovatif tingkat mahasiswa.',
-    image_path: '/images/achievements/cert-competition.webp',
-    verification_url: 'https://certificate.verification.url/sample1',
+      'Awarded 2nd Rank in Academic Achievement for the 2023/2024 academic year at the Dayah/Madrasah level, Dayah Terpadu Al-Muslimun, Lhoksukon (May 7, 2024).',
+    image_path: '/images/achievements/almuslimun-peringkat2-2024.jpg',
+    verification_url: null,
     category: 'Award',
     sort_order: 1,
     is_visible: true,
@@ -1569,15 +1569,15 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: 'ach-2',
-    title: 'Certified Web Developer: Modern Frontend & Backend',
-    organizer: 'Dicoding Academy Indonesia',
-    achievement_date: '2025',
+    id: '0e41087f-7c84-4cba-85e7-842686190fcf',
+    title: 'Overall Academic Champion — Madrasah Aliyah (Odd Semester 2023/2024)',
+    organizer: 'Dayah Terpadu Al-Muslimun',
+    achievement_date: 'January 2024',
     description:
-      'Sertifikasi kompetensi pengembangan aplikasi web berskala enterprise menggunakan JavaScript, Next.js, dan RESTful architecture.',
-    image_path: '/images/achievements/cert-dicoding.webp',
-    verification_url: 'https://www.dicoding.com/certificates/sample',
-    category: 'Certification',
+      'Named Overall Academic Champion at the Madrasah Aliyah level for the Odd Semester of the 2023/2024 academic year (Cert. No. 019/DTM-Lsk/I/24, January 20, 2024).',
+    image_path: '/images/achievements/almuslimun-juara-umum-2023-2024.jpg',
+    verification_url: null,
+    category: 'Award',
     sort_order: 2,
     is_visible: true,
     publication_status: 'published',
@@ -1585,16 +1585,128 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     updated_at: new Date().toISOString(),
   },
   {
-    id: 'ach-3',
-    title: 'Database Engineering & Cloud Foundations',
-    organizer: 'Cisco Networking Academy',
-    achievement_date: '2024',
+    id: '67aac165-ff0f-400e-8600-ef7f8f09556d',
+    title: '2nd Place in High School Quiz Competition — AEVLORECENT 2023',
+    organizer: 'SMAN Modal Bangsa Arun',
+    achievement_date: 'November 2023',
     description:
-      'Kompetensi perancangan skema relasional, optimasi query SQL, serta konfigurasi keamanan data dan basis komputasi awan.',
-    image_path: '/images/achievements/cert-cisco.webp',
-    verification_url: 'https://cisco.credential.net/sample',
-    category: 'Certification',
+      "Represented the MAS Al-Muslimun North Aceh team to win 2nd Place in the High School Quiz Competition at the Festival Istiqamah Religion and Student's Art (AEVLORECENT), held November 16–18, 2023.",
+    image_path: '/images/achievements/cerdas-cermat-aevlorecent-2023.jpg',
+    verification_url: null,
+    category: 'Award',
     sort_order: 3,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '4b7f8a12-3c9e-4d5a-9b14-6e8f2a71c404',
+    title: 'Gold Medalist in Medicine — National Student Achievement Olympiad (OSBN) 2023',
+    organizer: 'Lembaga Prestige',
+    achievement_date: 'September 2023',
+    description:
+      'Earned a National Gold Medal with Grade A+ in Medicine (Senior High School Division) at Olimpiade Siswa Berprestasi Nasional (OSBN) 2023 (Cert. No. 1072118/P/PIG/OSBN/IX/2023, September 17, 2023).',
+    image_path: null,
+    verification_url: null,
+    category: 'Award',
+    sort_order: 4,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '5c8e9b23-4d0f-4e6b-8c25-7f9a3b82d505',
+    title: 'Gold Medalist in Mathematics — National Student Olympiad (OPN) 2023',
+    organizer: 'Yapresindo',
+    achievement_date: 'September 2023',
+    description:
+      'Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at Olimpiade Pelajar Nasional (OPN) 2023 (Cert. No. 1061861/P/YPI/OPN/IX/2023, September 3, 2023).',
+    image_path: null,
+    verification_url: null,
+    category: 'Award',
+    sort_order: 5,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: 'd712e4f1-186e-4cf7-9cd1-8d44ea326c3e',
+    title: 'Gold Medalist in Biology — National Outstanding Student e-Competition (NOSeC) 2023',
+    organizer: 'Braindicator Indonesia',
+    achievement_date: 'August 2023',
+    description:
+      'Earned a National Gold Medal with Grade A+ in Biology (Senior High School Division) at the National Outstanding Student e-Competition (NOSeC) 2023 (Cert. No. 1061830/P/BI/NOSC/VIII/2023, August 27, 2023).',
+    image_path: '/images/achievements/nosec-biologi-emas-2023.jpg',
+    verification_url: null,
+    category: 'Award',
+    sort_order: 6,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '7e0a1d45-6f2b-4a8d-9e47-9b1c5d04f707',
+    title: 'Gold Medalist in Mathematics — National Outstanding Student e-Competition (NOSeC) 2023',
+    organizer: 'Braindicator Indonesia',
+    achievement_date: 'August 2023',
+    description:
+      'Earned a National Gold Medal with Grade A+ in Mathematics (Senior High School Division) at the National Outstanding Student e-Competition (NOSeC) 2023 (Cert. No. 1061829/P/BI/NOSC/VIII/2023, August 27, 2023).',
+    image_path: null,
+    verification_url: null,
+    category: 'Award',
+    sort_order: 7,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: 'b225ad82-f317-4005-bf05-12dfe820a5c6',
+    title: 'Overall Academic Champion — Madrasah Aliyah (Even Semester 2022/2023)',
+    organizer: 'Dayah Terpadu Al-Muslimun',
+    achievement_date: 'July 2023',
+    description:
+      'Named Overall Academic Champion at the Madrasah Aliyah level for the Even Semester of the 2022/2023 academic year (Cert. No. 109/DTM-Lsk/VI/23, July 14, 2023).',
+    image_path: '/images/achievements/almuslimun-juara-umum-2022-2023.jpg',
+    verification_url: null,
+    category: 'Award',
+    sort_order: 8,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '9f2c3e67-8a4d-4c0f-8a69-1d3e7f26b909',
+    title: 'Silver Medalist in Mathematics — Indonesia Advanced Student Competition (IASC) 2022',
+    organizer: 'Braindicator Indonesia',
+    achievement_date: 'November 2022',
+    description:
+      'Earned a National Silver Medal with Grade A in Mathematics (Senior High School Division) at the Indonesia Advanced Student Competition (IASC) 2022 (Cert. No. 0416159/P/BI/IASC/XI/2022, November 20, 2022).',
+    image_path: null,
+    verification_url: null,
+    category: 'Award',
+    sort_order: 9,
+    is_visible: true,
+    publication_status: 'published',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: 'd4eeac4b-de4e-47d2-a16e-7a210f4fe3e7',
+    title: '2nd Place in Integrated Mathematics — Madrasah Science Competition (KSM) 2022',
+    organizer: 'Ministry of Religious Affairs RI',
+    achievement_date: 'August 2022',
+    description:
+      'Awarded 2nd Place in Integrated Mathematics (Madrasah Aliyah Division) at the North Aceh Regency level of Kompetisi Sains Madrasah (KSM) 2022 (Cert. No. B-1984/Dt.I.I/PP.03.2/08/2022, August 18, 2022).',
+    image_path: '/images/achievements/ksm-matematika-2022.jpg',
+    verification_url: null,
+    category: 'Award',
+    sort_order: 10,
     is_visible: true,
     publication_status: 'published',
     created_at: new Date().toISOString(),
@@ -1866,7 +1978,18 @@ function loadFromStorage(): ContentStoreState {
   return memoryStore;
 }
 
-function saveToStorage(store: ContentStoreState) {
+function generateUUID(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+function saveToStorage(store: ContentStoreState, skipRemoteSync = false) {
   // Automatically sync draft to published so user edits take effect immediately on the live website
   store.published = JSON.parse(JSON.stringify(store.draft));
   store.lastPublishedAt = new Date().toISOString();
@@ -1875,12 +1998,14 @@ function saveToStorage(store: ContentStoreState) {
   if (typeof window !== 'undefined') {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-      // Sync immediately to server disk via /api/content
-      fetch('/api/content', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(store),
-      }).catch(() => {});
+      if (!skipRemoteSync) {
+        // Sync immediately to server disk via /api/content
+        fetch('/api/content', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(store),
+        }).catch(() => {});
+      }
     } catch (err) {
       console.warn('Failed to save content to localStorage', err);
     }
@@ -2164,29 +2289,52 @@ export class DataService {
     return [...(store.draft.achievements || [])].sort((a, b) => a.sort_order - b.sort_order);
   }
 
-  static saveDraftAchievement(achData: Partial<Achievement> & { title: string; organizer: string }): Achievement {
+  static replaceLocalAchievements(items: Achievement[]): void {
     const store = loadFromStorage();
-    const existingIndex = store.draft.achievements.findIndex((a) => a.id === achData.id);
+    const sorted = [...items].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+    store.draft.achievements = JSON.parse(JSON.stringify(sorted));
+    store.published.achievements = JSON.parse(JSON.stringify(sorted));
+    saveToStorage(store, true);
+  }
+
+  static saveDraftAchievement(
+    achData: Partial<Achievement> & { title: string; organizer: string },
+    options?: { skipRemoteSync?: boolean }
+  ): Achievement {
+    const store = loadFromStorage();
+    const existingIndex = achData.id
+      ? store.draft.achievements.findIndex((a) => a.id === achData.id)
+      : -1;
+
+    const normalizedImagePath =
+      achData.image_path === undefined
+        ? undefined
+        : typeof achData.image_path === 'string' && achData.image_path.trim().length > 0
+        ? achData.image_path.trim()
+        : null;
 
     let saved: Achievement;
     if (existingIndex >= 0) {
       saved = {
         ...store.draft.achievements[existingIndex],
         ...achData,
+        ...(normalizedImagePath !== undefined ? { image_path: normalizedImagePath } : {}),
         updated_at: new Date().toISOString(),
       };
       store.draft.achievements[existingIndex] = saved;
       this.addLog('UPDATE_ACHIEVEMENT', 'ACHIEVEMENT', saved.id, { title: saved.title });
     } else {
+      const isValidUUID =
+        achData.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(achData.id);
       saved = {
-        id: achData.id || `ach-${Date.now()}`,
+        id: isValidUUID && achData.id ? achData.id : generateUUID(),
         title: achData.title,
         organizer: achData.organizer,
         achievement_date: achData.achievement_date || new Date().getFullYear().toString(),
         description: achData.description || '',
-        image_path: achData.image_path || '/images/achievements/cert-competition.webp',
+        image_path: normalizedImagePath ?? null,
         verification_url: achData.verification_url || null,
-        category: achData.category || 'Certification',
+        category: achData.category || 'Award',
         sort_order: achData.sort_order || store.draft.achievements.length + 1,
         is_visible: achData.is_visible !== undefined ? achData.is_visible : true,
         publication_status: achData.publication_status || 'published',
@@ -2196,16 +2344,16 @@ export class DataService {
       store.draft.achievements.push(saved);
       this.addLog('CREATE_ACHIEVEMENT', 'ACHIEVEMENT', saved.id, { title: saved.title });
     }
-    saveToStorage(store);
+    saveToStorage(store, Boolean(options?.skipRemoteSync));
     return saved;
   }
 
-  static deleteDraftAchievement(id: string): void {
+  static deleteDraftAchievement(id: string, options?: { skipRemoteSync?: boolean }): void {
     const store = loadFromStorage();
     const target = store.draft.achievements.find((a) => a.id === id);
     store.draft.achievements = store.draft.achievements.filter((a) => a.id !== id);
     this.addLog('DELETE_ACHIEVEMENT', 'ACHIEVEMENT', id, { title: target?.title });
-    saveToStorage(store);
+    saveToStorage(store, Boolean(options?.skipRemoteSync));
   }
 
   /**

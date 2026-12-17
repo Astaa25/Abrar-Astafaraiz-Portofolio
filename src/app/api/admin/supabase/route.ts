@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
@@ -104,15 +105,25 @@ export async function POST(req: Request) {
       );
     }
 
-    // Read payload or fallback to published content
+    // Read payload, fallback to persisted disk JSON, then in-memory published content
     let content = DataService.getPublishedContent();
     try {
+      const filePath = path.join(process.cwd(), 'data', 'published-content.json');
+      if (fs.existsSync(filePath)) {
+        const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        if (parsed?.published?.profile) {
+          content = { ...content, ...parsed.published };
+        }
+      }
+    } catch {}
+    try {
       const body = await req.json();
-      if (body && body.profile) {
-        content = body;
+      const incoming = body?.published || body?.draft || body;
+      if (incoming && incoming.profile) {
+        content = incoming;
       }
     } catch {
-      // JSON body was empty or not provided, use default
+      // JSON body was empty or not provided, use disk/default content
     }
 
     const isUUID = (str?: string) =>
@@ -203,25 +214,57 @@ export async function POST(req: Request) {
       await supabase.from('projects').upsert(projectsPayload, { onConflict: 'slug' });
     }
 
-    // 6. Upsert Achievements
-    const achievements = DataService.getDraftAchievements();
-    if (achievements && achievements.length > 0) {
-      // Clear old then insert fresh to ensure clean list
-      await supabase.from('achievements').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-      const achievementsPayload = achievements.map((a) => ({
-        title: a.title,
-        organizer: a.organizer,
-        achievement_date: a.achievement_date,
-        description: a.description,
-        image_path: a.image_path || null,
-        verification_url: a.verification_url || null,
-        category: a.category || 'Certification',
-        sort_order: a.sort_order,
-        is_visible: a.is_visible,
-        publication_status: a.publication_status || 'published',
-        updated_at: new Date().toISOString(),
-      }));
-      await supabase.from('achievements').insert(achievementsPayload);
+    // 6. Upsert Achievements (preserve UUIDs + remove deleted rows safely)
+    const achievements = Array.isArray(content.achievements)
+      ? content.achievements
+      : DataService.getDraftAchievements();
+    const achievementsPayload = achievements.map((a, index) => ({
+      id: isUUID(a.id) ? a.id : crypto.randomUUID(),
+      title: a.title,
+      organizer: a.organizer,
+      achievement_date: a.achievement_date,
+      description: a.description || '',
+      image_path: typeof a.image_path === 'string' && a.image_path.trim() ? a.image_path.trim() : null,
+      verification_url:
+        typeof a.verification_url === 'string' && a.verification_url.trim()
+          ? a.verification_url.trim()
+          : null,
+      category: a.category || 'Award',
+      sort_order: a.sort_order ?? index + 1,
+      is_visible: a.is_visible !== undefined ? Boolean(a.is_visible) : true,
+      publication_status: a.publication_status || 'published',
+      updated_at: new Date().toISOString(),
+    }));
+
+    const { data: existingAch, error: fetchAchErr } = await supabase
+      .from('achievements')
+      .select('id');
+    if (fetchAchErr) {
+      throw new Error(`Gagal membaca achievements di Supabase: ${fetchAchErr.message}`);
+    }
+
+    const keptIds = new Set(achievementsPayload.map((a) => a.id));
+    const idsToDelete = (existingAch || [])
+      .map((row: { id: string }) => row.id)
+      .filter((id: string) => !keptIds.has(id));
+
+    if (idsToDelete.length > 0) {
+      const { error: delAchErr } = await supabase
+        .from('achievements')
+        .delete()
+        .in('id', idsToDelete);
+      if (delAchErr) {
+        throw new Error(`Gagal menghapus achievements lama di Supabase: ${delAchErr.message}`);
+      }
+    }
+
+    if (achievementsPayload.length > 0) {
+      const { error: upsertAchErr } = await supabase
+        .from('achievements')
+        .upsert(achievementsPayload, { onConflict: 'id' });
+      if (upsertAchErr) {
+        throw new Error(`Gagal menyimpan achievements ke Supabase: ${upsertAchErr.message}`);
+      }
     }
 
     // 7. Upsert Experiences

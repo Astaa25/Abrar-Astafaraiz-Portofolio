@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
@@ -5,6 +6,14 @@ import { revalidatePath } from 'next/cache';
 import { DataService } from '@/services/data-service';
 import { ServerDataService } from '@/services/server-data-service';
 import { createAdminClient } from '@/lib/supabase/admin';
+import {
+  Achievement,
+  Experience,
+  Project,
+  SectionSetting,
+  Skill,
+  SocialLink,
+} from '@/types/database';
 
 export async function GET() {
   try {
@@ -77,7 +86,7 @@ export async function POST(req: Request) {
 
         // 2. Section Settings
         if (pub.sections && Array.isArray(pub.sections) && pub.sections.length > 0) {
-          const sectionsPayload = pub.sections.map((s: any) => ({
+          const sectionsPayload = pub.sections.map((s: SectionSetting) => ({
             section_key: s.section_key,
             title: s.title,
             subtitle: s.subtitle,
@@ -92,7 +101,7 @@ export async function POST(req: Request) {
 
         // 3. Skills
         if (pub.skills && Array.isArray(pub.skills) && pub.skills.length > 0) {
-          const skillsPayload = pub.skills.map((sk: any) => ({
+          const skillsPayload = pub.skills.map((sk: Skill) => ({
             name: sk.name,
             category: sk.category,
             description: sk.description || null,
@@ -107,7 +116,7 @@ export async function POST(req: Request) {
 
         // 4. Social Links
         if (pub.socialLinks && Array.isArray(pub.socialLinks) && pub.socialLinks.length > 0) {
-          const socialsPayload = pub.socialLinks.map((soc: any, index: number) => ({
+          const socialsPayload = pub.socialLinks.map((soc: SocialLink, index: number) => ({
             ...(soc.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(soc.id) ? { id: soc.id } : {}),
             platform: soc.platform,
             label: soc.label,
@@ -124,7 +133,7 @@ export async function POST(req: Request) {
         if (pub.projects && Array.isArray(pub.projects)) {
           await supabase.from('projects').delete().neq('id', '00000000-0000-0000-0000-000000000000');
           if (pub.projects.length > 0) {
-            const projectsPayload = pub.projects.map((p: any, index: number) => ({
+            const projectsPayload = pub.projects.map((p: Project, index: number) => ({
               title: p.title,
               slug: p.slug,
               short_description: p.short_description,
@@ -145,30 +154,64 @@ export async function POST(req: Request) {
           }
         }
 
-        // 6. Achievements
-        if (pub.achievements && Array.isArray(pub.achievements) && pub.achievements.length > 0) {
-          const achievementsPayload = pub.achievements.map((a: any, index: number) => ({
-            ...(a.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(a.id) ? { id: a.id } : {}),
-            title: a.title,
-            organizer: a.organizer,
-            achievement_date: a.achievement_date,
+        // 6. Achievements (Upsert current items + delete removed rows safely)
+        if (pub.achievements && Array.isArray(pub.achievements)) {
+          const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+          const achievementsPayload = pub.achievements.map((a: Partial<Achievement>, index: number) => ({
+            id: a.id && uuidRegex.test(a.id) ? a.id : crypto.randomUUID(),
+            title: a.title || '',
+            organizer: a.organizer || '',
+            achievement_date: a.achievement_date || '',
             description: a.description || '',
-            image_path: a.image_path || null,
-            verification_url: a.verification_url || null,
-            category: a.category || 'Certification',
+            image_path: typeof a.image_path === 'string' && a.image_path.trim() ? a.image_path.trim() : null,
+            verification_url:
+              typeof a.verification_url === 'string' && a.verification_url.trim()
+                ? a.verification_url.trim()
+                : null,
+            category: a.category || 'Award',
             sort_order: a.sort_order ?? index + 1,
             is_visible: a.is_visible !== undefined ? Boolean(a.is_visible) : true,
             publication_status: a.publication_status || 'published',
             updated_at: new Date().toISOString(),
           }));
-          await supabase.from('achievements').upsert(achievementsPayload);
+
+          const { data: existingAch, error: fetchAchErr } = await supabase
+            .from('achievements')
+            .select('id');
+          if (fetchAchErr) {
+            console.error('Supabase achievements fetch error in /api/content:', fetchAchErr);
+          } else {
+            const keptIds = new Set(achievementsPayload.map((a: { id: string }) => a.id));
+            const idsToDelete = (existingAch || [])
+              .map((row: { id: string }) => row.id)
+              .filter((id: string) => !keptIds.has(id));
+
+            if (idsToDelete.length > 0) {
+              const { error: delAchErr } = await supabase
+                .from('achievements')
+                .delete()
+                .in('id', idsToDelete);
+              if (delAchErr) {
+                console.error('Supabase achievements delete error in /api/content:', delAchErr);
+              }
+            }
+          }
+
+          if (achievementsPayload.length > 0) {
+            const { error: upsertAchErr } = await supabase
+              .from('achievements')
+              .upsert(achievementsPayload, { onConflict: 'id' });
+            if (upsertAchErr) {
+              console.error('Supabase achievements upsert error in /api/content:', upsertAchErr);
+            }
+          }
         }
 
         // 7. Experiences
         if (pub.experiences && Array.isArray(pub.experiences)) {
           await supabase.from('experiences').delete().neq('id', '00000000-0000-0000-0000-000000000000');
           if (pub.experiences.length > 0) {
-            const experiencesPayload = pub.experiences.map((e: any, index: number) => ({
+            const experiencesPayload = pub.experiences.map((e: Experience, index: number) => ({
               position: e.position,
               organization: e.organization,
               start_date: e.start_date,

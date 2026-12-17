@@ -9,7 +9,7 @@ import {
   StickyHorizontalRail,
   HorizontalRailCard,
 } from '@/components/ui/StickyHorizontalRail';
-import { Award, Calendar, ShieldCheck, Maximize2, X } from 'lucide-react';
+import { Award, Calendar, ShieldCheck, Maximize2, X, ExternalLink } from 'lucide-react';
 
 interface AchievementsSectionProps {
   achievements: Achievement[];
@@ -23,7 +23,12 @@ export function AchievementsSection({
   subtitle = 'Credentials & Honors',
 }: AchievementsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
-  const visibleItems = (achievements || []).filter((a) => a.is_visible !== false);
+  const visibleItems = (achievements || []).filter(
+    (a) =>
+      a.is_visible !== false &&
+      a.publication_status !== 'draft' &&
+      a.publication_status !== 'archived'
+  );
   const [lightboxItem, setLightboxItem] = useState<Achievement | null>(null);
 
   if (visibleItems.length === 0) return null;
@@ -132,17 +137,30 @@ export function AchievementsSection({
                 </div>
               </div>
 
-              <div className="pt-2.5 border-t border-[var(--pub-border)] flex items-center justify-between font-mono-tech text-[11px] text-[var(--pub-text-muted)]">
+              <div className="pt-2.5 border-t border-[var(--pub-border)] flex items-center justify-between gap-2 font-mono-tech text-[11px] text-[var(--pub-text-muted)]">
                 <span>#{String(idx + 1).padStart(2, '0')}</span>
-                {item.image_path && (
-                  <button
-                    type="button"
-                    onClick={() => setLightboxItem(item)}
-                    className="text-[var(--pub-text-secondary)] hover:text-[var(--pub-accent-text)] transition-colors cursor-pointer"
-                  >
-                    Zoom Photo
-                  </button>
-                )}
+                <div className="flex items-center gap-3">
+                  {item.verification_url && (
+                    <a
+                      href={item.verification_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--pub-accent-text)] hover:underline"
+                    >
+                      <span>Verify</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  {item.image_path && (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxItem(item)}
+                      className="text-[var(--pub-text-secondary)] hover:text-[var(--pub-accent-text)] transition-colors cursor-pointer"
+                    >
+                      Zoom Photo
+                    </button>
+                  )}
+                </div>
               </div>
             </SpotlightCard>
           </HorizontalRailCard>
@@ -189,6 +207,26 @@ export function AchievementsSection({
                 className="object-contain p-2"
               />
             </div>
+            {(lightboxItem.description || lightboxItem.verification_url) && (
+              <div className="px-5 py-3.5 border-t border-[var(--pub-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                {lightboxItem.description && (
+                  <p className="text-xs sm:text-sm text-[var(--pub-text-secondary)] leading-relaxed">
+                    {lightboxItem.description}
+                  </p>
+                )}
+                {lightboxItem.verification_url && (
+                  <a
+                    href={lightboxItem.verification_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--pub-accent-text)] hover:underline shrink-0"
+                  >
+                    <span>Verify Credential</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

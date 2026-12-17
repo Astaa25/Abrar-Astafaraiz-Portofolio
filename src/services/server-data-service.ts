@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { DataService } from '@/services/data-service';
 import { WebsiteContent } from '@/types/content';
+import { SiteSettingsMap } from '@/types/database';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
 
 export class ServerDataService {
   /**
@@ -62,7 +62,7 @@ export class ServerDataService {
             await Promise.allSettled([
               supabase.from('skills').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
               supabase.from('projects').select('*').eq('is_visible', true).eq('publication_status', 'published').order('sort_order', { ascending: true }),
-              supabase.from('achievements').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
+              supabase.from('achievements').select('*').order('sort_order', { ascending: true }),
               supabase.from('experiences').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
               supabase.from('social_links').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
               supabase.from('section_settings').select('*').order('sort_order', { ascending: true }),
@@ -77,9 +77,12 @@ export class ServerDataService {
             ? projectsRes.value.data
             : fallback.projects;
 
-          const achievements = (achievementsRes.status === 'fulfilled' && achievementsRes.value.data && achievementsRes.value.data.length > 0)
-            ? achievementsRes.value.data
-            : fallback.achievements;
+          const achievements =
+            achievementsRes.status === 'fulfilled' &&
+            !achievementsRes.value.error &&
+            Array.isArray(achievementsRes.value.data)
+              ? achievementsRes.value.data
+              : fallback.achievements;
 
           const experiences = (experiencesRes.status === 'fulfilled' && experiencesRes.value.data && experiencesRes.value.data.length > 0)
             ? experiencesRes.value.data
@@ -94,14 +97,18 @@ export class ServerDataService {
             : fallback.sections;
 
           if (settingsRes.status === 'fulfilled' && settingsRes.value.data && settingsRes.value.data.length > 0) {
-            settingsRes.value.data.forEach((row: any) => {
-              if (row.setting_key && row.setting_value) {
-                (mergedSettings as any)[row.setting_key] = {
-                  ...((mergedSettings as any)[row.setting_key] || {}),
-                  ...row.setting_value,
-                };
+            const settingsRecord = mergedSettings as unknown as Record<string, unknown>;
+            settingsRes.value.data.forEach(
+              (row: { setting_key?: keyof SiteSettingsMap; setting_value?: Record<string, unknown> }) => {
+                if (row.setting_key && row.setting_value && typeof row.setting_value === 'object') {
+                  const existing = settingsRecord[row.setting_key];
+                  settingsRecord[row.setting_key] = {
+                    ...(existing && typeof existing === 'object' ? (existing as Record<string, unknown>) : {}),
+                    ...row.setting_value,
+                  };
+                }
               }
-            });
+            );
           } else {
             // Load persistent settings from Supabase Storage bucket 'site-config'
             try {

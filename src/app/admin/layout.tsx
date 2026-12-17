@@ -110,7 +110,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       const res = DataService.publishChanges();
       setIsPublishing(false);
       if (res.success) {
-        fetch('/api/admin/supabase', { method: 'POST' }).catch(() => {});
+        fetch('/api/admin/supabase', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(DataService.getDraftContent()),
+        }).catch(() => {});
         success(`Perubahan berhasil dipublikasikan! Versi publik aktif v${res.versionNumber}.`);
       } else {
         error(res.error || 'Gagal mempublikasikan perubahan.');

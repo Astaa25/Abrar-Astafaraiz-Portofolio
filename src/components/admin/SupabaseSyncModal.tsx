@@ -5,6 +5,7 @@ import { Database, CheckCircle2, AlertCircle, RefreshCw, Key, ExternalLink, X, S
 import { useToast } from '@/components/feedback/ToastContext';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { DataService } from '@/services/data-service';
 
 interface SupabaseStatus {
   configured: boolean;
@@ -83,6 +84,7 @@ export function SupabaseSyncModal() {
       const res = await fetch('/api/admin/supabase', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DataService.getDraftContent()),
       });
       const data = await res.json();
       if (res.ok && data.success) {

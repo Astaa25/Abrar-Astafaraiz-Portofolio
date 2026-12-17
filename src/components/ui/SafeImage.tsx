@@ -31,7 +31,8 @@ export function SafeImage({
   unoptimized,
   ...rest
 }: SafeImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const hasError = Boolean(src && errorSrc === src);
 
   if (!src || hasError) {
     return (
@@ -60,7 +61,7 @@ export function SafeImage({
       alt={alt}
       className={className}
       unoptimized={shouldSkipOptimization}
-      onError={() => setHasError(true)}
+      onError={() => setErrorSrc(src)}
       {...rest}
     />
   );
