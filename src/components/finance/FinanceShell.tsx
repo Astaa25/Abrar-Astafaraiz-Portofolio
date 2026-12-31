@@ -9,8 +9,10 @@ import {
   ListOrdered,
   LogOut,
   Moon,
+  PieChart,
   ShieldCheck,
   Sun,
+  Target,
   Wallet,
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth/auth-context';
@@ -19,6 +21,8 @@ import { useTheme } from '@/lib/theme/theme-context';
 const NAV_ITEMS = [
   { label: 'Ringkasan', href: '/finance', icon: LayoutGrid },
   { label: 'Transaksi', href: '/finance/transactions', icon: ListOrdered },
+  { label: 'Anggaran', href: '/finance/budgets', icon: PieChart },
+  { label: 'Tabungan', href: '/finance/goals', icon: Target },
   { label: 'Dompet', href: '/finance/wallets', icon: Wallet },
 ];
 
@@ -47,6 +51,19 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
+  const currentSectionLabel =
+    pathname === '/finance'
+      ? 'Ringkasan'
+      : pathname?.startsWith('/finance/transactions')
+      ? 'Transaksi'
+      : pathname?.startsWith('/finance/budgets')
+      ? 'Anggaran'
+      : pathname?.startsWith('/finance/goals')
+      ? 'Tabungan'
+      : pathname?.startsWith('/finance/wallets')
+      ? 'Dompet'
+      : 'Keuangan';
 
   return (
     <div className="min-h-screen bg-[#F4F1EA] dark:bg-[#0B0B0F] text-[#121212] dark:text-[#F2F2EE] font-[family-name:var(--font-jakarta)] flex flex-col lg:flex-row">
@@ -136,13 +153,7 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-1.5 font-mono-tech text-xs truncate">
               <span className="text-[#5B5954] dark:text-[#8C8C99] hidden sm:inline">finance /</span>
               <span className="font-bold text-[#121212] dark:text-[#C8FF3D] truncate">
-                {pathname === '/finance'
-                  ? 'Ringkasan'
-                  : pathname?.startsWith('/finance/transactions')
-                  ? 'Transaksi'
-                  : pathname?.startsWith('/finance/wallets')
-                  ? 'Dompet'
-                  : 'Keuangan'}
+                {currentSectionLabel}
               </span>
             </div>
           </div>
@@ -177,12 +188,12 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation Bar */}
+      {/* Mobile 5-Tab Bottom Navigation Bar */}
       <nav
         aria-label="Navigasi Bawah Keuangan"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#14141B]/95 backdrop-blur-md border-t border-[#DCD6C8] dark:border-[#252532] px-2 pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#14141B]/95 backdrop-blur-md border-t border-[#DCD6C8] dark:border-[#252532] px-1 pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-3 h-15 max-w-md mx-auto">
+        <div className="grid grid-cols-5 h-15 max-w-lg mx-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -193,20 +204,20 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors motion-reduce:transition-none ${
+                className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors motion-reduce:transition-none ${
                   isActive
                     ? 'text-[#2B5400] dark:text-[#C8FF3D] font-bold'
                     : 'text-[#5B5954] dark:text-[#8C8C99]'
                 }`}
               >
                 <span
-                  className={`px-3 py-1 rounded-full ${
+                  className={`px-2.5 py-1 rounded-full ${
                     isActive ? 'bg-[#C8FF3D]/30 dark:bg-[#C8FF3D]/15' : ''
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                 </span>
-                <span>{item.label}</span>
+                <span className="truncate max-w-full px-0.5">{item.label}</span>
               </Link>
             );
           })}
@@ -215,4 +226,3 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-

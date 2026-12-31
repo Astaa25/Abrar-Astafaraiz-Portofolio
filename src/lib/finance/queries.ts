@@ -4,17 +4,27 @@ import { notFound } from 'next/navigation';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { requireAdmin } from '@/lib/auth/require-admin';
 import {
+  computeGoalTimeline,
   formatMonthLabel,
   getCurrentJakartaMonthKey,
+  getJakartaTodayISO,
+  getPreviousMonthKey,
   toBigIntAmount,
 } from '@/lib/finance/format';
 import type {
+  BudgetHealthStatus,
   FinanceActivityItem,
+  FinanceBudgetsPageData,
+  FinanceBudgetWithProgress,
   FinanceCategoryRow,
+  FinanceGoalsPageData,
   FinanceOverviewSnapshot,
+  FinanceSavingsEntryRow,
+  FinanceSavingsGoalWithProgress,
   FinanceTransactionsPageData,
   FinanceWalletRow,
   FinanceWalletWithBalance,
+  SavingsEntryDirection,
   TransactionType,
 } from '@/types/finance';
 
@@ -45,11 +55,21 @@ function isMissingFinanceTableError(err: { code?: string; message?: string } | n
   return msg.includes('could not find the table') || msg.includes('does not exist');
 }
 
+interface RawTransactionLite {
+  category_id: string | null;
+  transaction_type: TransactionType;
+  amountBig: bigint;
+  transaction_date: string;
+}
+
 interface RawLedgerData {
+  supabase: SupabaseClient;
+  ownerId: string;
   migrationRequired: boolean;
   wallets: FinanceWalletWithBalance[];
   categories: FinanceCategoryRow[];
   allEntries: FinanceActivityItem[];
+  rawTransactions: RawTransactionLite[];
   monthlyIncome: number;
   monthlyExpense: number;
   totalBalance: number;
@@ -70,9 +90,10 @@ async function loadOwnerLedger(targetMonthKey?: string): Promise<RawLedgerData> 
 
   const supabase: SupabaseClient = auth.supabase;
   const ownerId = auth.user.id;
-  const currentMonthKey = targetMonthKey && /^\d{4}-\d{2}$/.test(targetMonthKey)
-    ? targetMonthKey
-    : getCurrentJakartaMonthKey();
+  const currentMonthKey =
+    targetMonthKey && /^\d{4}-\d{2}$/.test(targetMonthKey)
+      ? targetMonthKey
+      : getCurrentJakartaMonthKey();
 
   const [walletsRes, categoriesRes, txRes, transfersRes] = await Promise.all([
     supabase
@@ -110,10 +131,13 @@ async function loadOwnerLedger(targetMonthKey?: string): Promise<RawLedgerData> 
     isMissingFinanceTableError(transfersRes.error)
   ) {
     return {
+      supabase,
+      ownerId,
       migrationRequired: true,
       wallets: [],
       categories: [],
       allEntries: [],
+      rawTransactions: [],
       monthlyIncome: 0,
       monthlyExpense: 0,
       totalBalance: 0,
@@ -124,7 +148,6 @@ async function loadOwnerLedger(targetMonthKey?: string): Promise<RawLedgerData> 
   const walletRows = (walletsRes.data || []) as FinanceWalletRow[];
   let categoryRows = (categoriesRes.data || []) as FinanceCategoryRow[];
 
-  // Auto-seed default categories under the user's own session if empty
   if (categoryRows.length === 0 && !categoriesRes.error) {
     const seedPayload = DEFAULT_CATEGORIES_SEED.map((c) => ({
       owner_id: ownerId,
@@ -142,12 +165,11 @@ async function loadOwnerLedger(targetMonthKey?: string): Promise<RawLedgerData> 
   const txRows = txRes.data || [];
   const transferRows = transfersRes.data || [];
 
-  // Map lookups
   const walletMap = new Map<string, FinanceWalletRow>();
   const balanceMap = new Map<string, bigint>();
   const countMap = new Map<string, number>();
 
-const ZERO = BigInt(0);
+  const ZERO = BigInt(0);
 
   for (const w of walletRows) {
     walletMap.set(w.id, w);
@@ -164,12 +186,21 @@ const ZERO = BigInt(0);
   let monthlyExpenseBig = ZERO;
 
   const activityEntries: FinanceActivityItem[] = [];
+  const rawTransactions: RawTransactionLite[] = [];
 
-  // 1. Aggregate transactions (BigInt exact arithmetic)
   for (const row of txRows) {
     const amt = toBigIntAmount(row.amount);
     const txType = row.transaction_type as TransactionType;
     const wId = String(row.wallet_id);
+    const txDate = String(row.transaction_date || '');
+    const catId = row.category_id ? String(row.category_id) : null;
+
+    rawTransactions.push({
+      category_id: catId,
+      transaction_type: txType,
+      amountBig: amt,
+      transaction_date: txDate,
+    });
 
     if (balanceMap.has(wId)) {
       const prev = balanceMap.get(wId) ?? ZERO;
@@ -181,7 +212,6 @@ const ZERO = BigInt(0);
       countMap.set(wId, (countMap.get(wId) || 0) + 1);
     }
 
-    const txDate = String(row.transaction_date || '');
     if (txDate.startsWith(currentMonthKey)) {
       if (txType === 'income') {
         monthlyIncomeBig += amt;
@@ -191,7 +221,7 @@ const ZERO = BigInt(0);
     }
 
     const wallet = walletMap.get(wId);
-    const category = row.category_id ? categoryMap.get(String(row.category_id)) : undefined;
+    const category = catId ? categoryMap.get(catId) : undefined;
 
     activityEntries.push({
       entry_kind: 'transaction',
@@ -204,7 +234,7 @@ const ZERO = BigInt(0);
       wallet_id: wId,
       wallet_name: wallet?.name || 'Dompet',
       wallet_color: wallet?.color || '#2B5400',
-      category_id: row.category_id ? String(row.category_id) : null,
+      category_id: catId,
       category_name:
         txType === 'opening'
           ? 'Saldo Awal'
@@ -216,7 +246,6 @@ const ZERO = BigInt(0);
     });
   }
 
-  // 2. Aggregate transfers (never counted in monthlyIncomeBig or monthlyExpenseBig!)
   for (const tr of transferRows) {
     const amt = toBigIntAmount(tr.amount);
     const fromId = String(tr.from_wallet_id);
@@ -248,7 +277,6 @@ const ZERO = BigInt(0);
     });
   }
 
-  // Sort combined activity feed newest first
   activityEntries.sort((a, b) => {
     if (a.date !== b.date) return b.date.localeCompare(a.date);
     return b.created_at.localeCompare(a.created_at);
@@ -268,10 +296,13 @@ const ZERO = BigInt(0);
   });
 
   return {
+    supabase,
+    ownerId,
     migrationRequired: false,
     wallets: walletsWithBalance,
     categories: categoryRows,
     allEntries: activityEntries,
+    rawTransactions,
     monthlyIncome: Number(monthlyIncomeBig),
     monthlyExpense: Number(monthlyExpenseBig),
     totalBalance: Number(totalActiveBalanceBig),
@@ -279,13 +310,280 @@ const ZERO = BigInt(0);
   };
 }
 
+/**
+ * Computes monthly category budgets and savings goal progress strictly from transactions & savings entries.
+ */
+async function loadPlanningSnapshot(
+  ledger: RawLedgerData,
+  periodMonth: string,
+  todayISO: string
+): Promise<{
+  planningMigrationRequired: boolean;
+  budgets: FinanceBudgetWithProgress[];
+  hasPreviousMonthBudgets: boolean;
+  totalBudgetLimit: number;
+  totalBudgetSpent: number;
+  totalMonthExpenseAllCategories: number;
+  overBudgetCount: number;
+  warningBudgetCount: number;
+  goals: FinanceSavingsGoalWithProgress[];
+  totalTargetAmount: number;
+  totalSavedAmount: number;
+  activeGoalsCount: number;
+  reachedGoalsCount: number;
+}> {
+  const ZERO = BigInt(0);
+  if (ledger.migrationRequired) {
+    return {
+      planningMigrationRequired: true,
+      budgets: [],
+      hasPreviousMonthBudgets: false,
+      totalBudgetLimit: 0,
+      totalBudgetSpent: 0,
+      totalMonthExpenseAllCategories: 0,
+      overBudgetCount: 0,
+      warningBudgetCount: 0,
+      goals: [],
+      totalTargetAmount: 0,
+      totalSavedAmount: 0,
+      activeGoalsCount: 0,
+      reachedGoalsCount: 0,
+    };
+  }
+
+  const prevMonth = getPreviousMonthKey(periodMonth);
+
+  const [budgetsRes, prevBudgetsRes, goalsRes, goalEntriesRes] = await Promise.all([
+    ledger.supabase
+      .from('finance_budgets')
+      .select('id, owner_id, category_id, period_month, limit_amount, alert_threshold_pct, note, created_at, updated_at')
+      .eq('owner_id', ledger.ownerId)
+      .eq('period_month', periodMonth),
+    ledger.supabase
+      .from('finance_budgets')
+      .select('id', { count: 'exact', head: true })
+      .eq('owner_id', ledger.ownerId)
+      .eq('period_month', prevMonth),
+    ledger.supabase
+      .from('finance_savings_goals')
+      .select('id, owner_id, wallet_id, name, target_amount, target_date, color, icon, note, is_archived, created_at, updated_at')
+      .eq('owner_id', ledger.ownerId)
+      .order('is_archived', { ascending: true })
+      .order('created_at', { ascending: false }),
+    ledger.supabase
+      .from('finance_savings_entries')
+      .select('id, owner_id, goal_id, transfer_id, direction, amount, note, entry_date, created_at')
+      .eq('owner_id', ledger.ownerId)
+      .order('entry_date', { ascending: false })
+      .order('created_at', { ascending: false }),
+  ]);
+
+  if (
+    isMissingFinanceTableError(budgetsRes.error) ||
+    isMissingFinanceTableError(goalsRes.error) ||
+    isMissingFinanceTableError(goalEntriesRes.error)
+  ) {
+    return {
+      planningMigrationRequired: true,
+      budgets: [],
+      hasPreviousMonthBudgets: false,
+      totalBudgetLimit: 0,
+      totalBudgetSpent: 0,
+      totalMonthExpenseAllCategories: 0,
+      overBudgetCount: 0,
+      warningBudgetCount: 0,
+      goals: [],
+      totalTargetAmount: 0,
+      totalSavedAmount: 0,
+      activeGoalsCount: 0,
+      reachedGoalsCount: 0,
+    };
+  }
+
+  // 1. Aggregate expense transactions for `periodMonth` by category_id
+  const spentByCat = new Map<string, bigint>();
+  let totalMonthExpenseAllBig = ZERO;
+
+  for (const tx of ledger.rawTransactions) {
+    if (tx.transaction_type === 'expense' && tx.transaction_date.startsWith(periodMonth)) {
+      totalMonthExpenseAllBig += tx.amountBig;
+      if (tx.category_id) {
+        spentByCat.set(tx.category_id, (spentByCat.get(tx.category_id) ?? ZERO) + tx.amountBig);
+      }
+    }
+  }
+
+  const categoryMap = new Map<string, FinanceCategoryRow>();
+  for (const c of ledger.categories) {
+    categoryMap.set(c.id, c);
+  }
+
+  let totalBudgetLimitBig = ZERO;
+  let totalBudgetSpentBig = ZERO;
+  let overBudgetCount = 0;
+  let warningBudgetCount = 0;
+
+  const budgets: FinanceBudgetWithProgress[] = (budgetsRes.data || []).map((row) => {
+    const limitBig = toBigIntAmount(row.limit_amount);
+    const catId = String(row.category_id);
+    const spentBig = spentByCat.get(catId) ?? ZERO;
+    const cat = categoryMap.get(catId);
+
+    totalBudgetLimitBig += limitBig;
+    totalBudgetSpentBig += spentBig;
+
+    const limitNum = Number(limitBig);
+    const spentNum = Number(spentBig);
+    const threshold = Number(row.alert_threshold_pct ?? 80);
+    const usagePct = limitNum > 0 ? Math.round((spentNum / limitNum) * 100) : 0;
+
+    let status: BudgetHealthStatus = 'safe';
+    if (spentBig > limitBig) {
+      status = 'over';
+      overBudgetCount += 1;
+    } else if (usagePct >= threshold) {
+      status = 'warning';
+      warningBudgetCount += 1;
+    }
+
+    return {
+      id: String(row.id),
+      owner_id: String(row.owner_id),
+      category_id: catId,
+      period_month: String(row.period_month),
+      limit_amount: limitNum,
+      alert_threshold_pct: threshold,
+      note: String(row.note || ''),
+      created_at: String(row.created_at || ''),
+      updated_at: String(row.updated_at || ''),
+      category_name: cat?.name || 'Kategori',
+      category_color: cat?.color || '#2B5400',
+      category_icon: cat?.icon || 'Tag',
+      spent_amount: spentNum,
+      remaining_amount: Number(limitBig - spentBig),
+      usage_pct: usagePct,
+      status,
+    };
+  });
+
+  // Sort budgets: highest usage percentage first so critical budgets appear at top
+  budgets.sort((a, b) => b.usage_pct - a.usage_pct || b.limit_amount - a.limit_amount);
+
+  // 2. Aggregate savings goal balances strictly from finance_savings_entries
+  const savedByGoal = new Map<string, bigint>();
+  const entriesByGoal = new Map<string, FinanceSavingsEntryRow[]>();
+
+  for (const er of goalEntriesRes.data || []) {
+    const gId = String(er.goal_id);
+    const amtBig = toBigIntAmount(er.amount);
+    const dir = er.direction as SavingsEntryDirection;
+    const current = savedByGoal.get(gId) ?? ZERO;
+    savedByGoal.set(gId, dir === 'deposit' ? current + amtBig : current - amtBig);
+
+    const list = entriesByGoal.get(gId) || [];
+    if (list.length < 15) {
+      list.push({
+        id: String(er.id),
+        owner_id: String(er.owner_id),
+        goal_id: gId,
+        transfer_id: er.transfer_id ? String(er.transfer_id) : null,
+        direction: dir,
+        amount: Number(amtBig),
+        note: String(er.note || ''),
+        entry_date: String(er.entry_date || ''),
+        created_at: String(er.created_at || ''),
+      });
+      entriesByGoal.set(gId, list);
+    }
+  }
+
+  const walletMap = new Map<string, FinanceWalletWithBalance>();
+  for (const w of ledger.wallets) {
+    walletMap.set(w.id, w);
+  }
+
+  let totalTargetBig = ZERO;
+  let totalSavedBig = ZERO;
+  let activeGoalsCount = 0;
+  let reachedGoalsCount = 0;
+
+  const goals: FinanceSavingsGoalWithProgress[] = (goalsRes.data || []).map((g) => {
+    const gId = String(g.id);
+    const targetBig = toBigIntAmount(g.target_amount);
+    const rawSavedBig = savedByGoal.get(gId) ?? ZERO;
+    const savedBig = rawSavedBig < ZERO ? ZERO : rawSavedBig;
+    const isArchived = Boolean(g.is_archived);
+    const isReached = savedBig >= targetBig;
+
+    if (!isArchived) {
+      totalTargetBig += targetBig;
+      totalSavedBig += savedBig;
+      if (isReached) reachedGoalsCount += 1;
+      else activeGoalsCount += 1;
+    }
+
+    const targetNum = Number(targetBig);
+    const savedNum = Number(savedBig);
+    const remainingNum = Math.max(0, targetNum - savedNum);
+    const progressPct =
+      targetNum > 0 ? Math.min(100, Math.round((savedNum / targetNum) * 100)) : 0;
+
+    const targetDate = g.target_date ? String(g.target_date) : null;
+    const timeline = computeGoalTimeline(targetDate, remainingNum, todayISO);
+    const linkedWallet = g.wallet_id ? walletMap.get(String(g.wallet_id)) : undefined;
+
+    return {
+      id: gId,
+      owner_id: String(g.owner_id),
+      wallet_id: g.wallet_id ? String(g.wallet_id) : null,
+      name: String(g.name),
+      target_amount: targetNum,
+      target_date: targetDate,
+      color: String(g.color || '#2B5400'),
+      icon: String(g.icon || 'Target'),
+      note: String(g.note || ''),
+      is_archived: isArchived,
+      created_at: String(g.created_at || ''),
+      updated_at: String(g.updated_at || ''),
+      wallet_name: linkedWallet?.name ?? null,
+      wallet_color: linkedWallet?.color ?? null,
+      saved_amount: savedNum,
+      remaining_amount: remainingNum,
+      progress_pct: progressPct,
+      is_reached: isReached,
+      days_remaining: timeline.daysRemaining,
+      suggested_monthly: timeline.suggestedMonthly,
+      recent_entries: entriesByGoal.get(gId) || [],
+    };
+  });
+
+  return {
+    planningMigrationRequired: false,
+    budgets,
+    hasPreviousMonthBudgets: (prevBudgetsRes.count || 0) > 0,
+    totalBudgetLimit: Number(totalBudgetLimitBig),
+    totalBudgetSpent: Number(totalBudgetSpentBig),
+    totalMonthExpenseAllCategories: Number(totalMonthExpenseAllBig),
+    overBudgetCount,
+    warningBudgetCount,
+    goals,
+    totalTargetAmount: Number(totalTargetBig),
+    totalSavedAmount: Number(totalSavedBig),
+    activeGoalsCount,
+    reachedGoalsCount,
+  };
+}
+
 export async function getFinanceOverviewData(): Promise<FinanceOverviewSnapshot> {
   await connection();
-  const monthKey = getCurrentJakartaMonthKey();
+  const todayISO = getJakartaTodayISO();
+  const monthKey = todayISO.slice(0, 7);
   const ledger = await loadOwnerLedger(monthKey);
+  const planning = await loadPlanningSnapshot(ledger, monthKey, todayISO);
 
   return {
     migrationRequired: ledger.migrationRequired,
+    planningMigrationRequired: planning.planningMigrationRequired,
     currentMonthLabel: formatMonthLabel(monthKey),
     currentMonthKey: monthKey,
     totalBalance: ledger.totalBalance,
@@ -295,6 +593,21 @@ export async function getFinanceOverviewData(): Promise<FinanceOverviewSnapshot>
     wallets: ledger.wallets,
     categories: ledger.categories,
     recentEntries: ledger.allEntries.slice(0, 10),
+    budgetSummary: {
+      totalLimit: planning.totalBudgetLimit,
+      totalSpent: planning.totalBudgetSpent,
+      count: planning.budgets.length,
+      overCount: planning.overBudgetCount,
+      warningCount: planning.warningBudgetCount,
+      topBudgets: planning.budgets.slice(0, 3),
+    },
+    goalsSummary: {
+      totalTarget: planning.totalTargetAmount,
+      totalSaved: planning.totalSavedAmount,
+      activeCount: planning.activeGoalsCount,
+      reachedCount: planning.reachedGoalsCount,
+      topGoals: planning.goals.filter((g) => !g.is_archived).slice(0, 3),
+    },
   };
 }
 
@@ -308,6 +621,58 @@ export async function getFinanceWalletsData(): Promise<{
   return {
     migrationRequired: ledger.migrationRequired,
     totalBalance: ledger.totalBalance,
+    wallets: ledger.wallets,
+  };
+}
+
+export async function getFinanceBudgetsPageData(monthParam?: string): Promise<FinanceBudgetsPageData> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const selectedMonth =
+    monthParam && /^\d{4}-(0[1-9]|1[0-2])$/.test(monthParam.trim())
+      ? monthParam.trim()
+      : todayISO.slice(0, 7);
+
+  const ledger = await loadOwnerLedger(selectedMonth);
+  const planning = await loadPlanningSnapshot(ledger, selectedMonth, todayISO);
+  const expenseCategories = ledger.categories.filter((c) => !c.is_archived && c.kind === 'expense');
+
+  return {
+    migrationRequired: ledger.migrationRequired,
+    planningMigrationRequired: planning.planningMigrationRequired,
+    selectedMonth,
+    selectedMonthLabel: formatMonthLabel(selectedMonth),
+    previousMonth: getPreviousMonthKey(selectedMonth),
+    hasPreviousMonthBudgets: planning.hasPreviousMonthBudgets,
+    totalBudgetLimit: planning.totalBudgetLimit,
+    totalBudgetSpent: planning.totalBudgetSpent,
+    totalMonthExpenseAllCategories: planning.totalMonthExpenseAllCategories,
+    unbudgetedSpent: Math.max(
+      0,
+      planning.totalMonthExpenseAllCategories - planning.totalBudgetSpent
+    ),
+    overBudgetCount: planning.overBudgetCount,
+    warningBudgetCount: planning.warningBudgetCount,
+    budgets: planning.budgets,
+    expenseCategories,
+  };
+}
+
+export async function getFinanceGoalsPageData(): Promise<FinanceGoalsPageData> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const monthKey = todayISO.slice(0, 7);
+  const ledger = await loadOwnerLedger(monthKey);
+  const planning = await loadPlanningSnapshot(ledger, monthKey, todayISO);
+
+  return {
+    migrationRequired: ledger.migrationRequired,
+    planningMigrationRequired: planning.planningMigrationRequired,
+    totalTargetAmount: planning.totalTargetAmount,
+    totalSavedAmount: planning.totalSavedAmount,
+    activeGoalsCount: planning.activeGoalsCount,
+    reachedGoalsCount: planning.reachedGoalsCount,
+    goals: planning.goals,
     wallets: ledger.wallets,
   };
 }
@@ -410,4 +775,3 @@ export async function getFinanceTransactionsPageData(filters?: {
     categories: ledger.categories,
   };
 }
-

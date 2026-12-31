@@ -61,6 +61,48 @@ export function getCurrentJakartaMonthKey(): string {
   return getJakartaTodayISO().slice(0, 7);
 }
 
+export function getPreviousMonthKey(monthKey: string): string {
+  const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
+  if (!match) return monthKey;
+  let year = Number(match[1]);
+  let month = Number(match[2]) - 1;
+  if (month <= 0) {
+    month = 12;
+    year -= 1;
+  }
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}`;
+}
+
+export function computeGoalTimeline(
+  targetDateISO: string | null,
+  remainingAmount: number,
+  todayISO: string
+): { daysRemaining: number | null; suggestedMonthly: number | null } {
+  if (!targetDateISO) {
+    return { daysRemaining: null, suggestedMonthly: null };
+  }
+  const tMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(targetDateISO);
+  const cMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(todayISO);
+  if (!tMatch || !cMatch) {
+    return { daysRemaining: null, suggestedMonthly: null };
+  }
+
+  const targetMs = Date.UTC(Number(tMatch[1]), Number(tMatch[2]) - 1, Number(tMatch[3]));
+  const todayMs = Date.UTC(Number(cMatch[1]), Number(cMatch[2]) - 1, Number(cMatch[3]));
+  const diffDays = Math.ceil((targetMs - todayMs) / (1000 * 60 * 60 * 24));
+
+  if (remainingAmount <= 0) {
+    return { daysRemaining: diffDays, suggestedMonthly: 0 };
+  }
+  if (diffDays <= 0) {
+    return { daysRemaining: diffDays, suggestedMonthly: remainingAmount };
+  }
+
+  const approxMonths = Math.max(1, diffDays / 30);
+  const suggestedMonthly = Math.ceil(remainingAmount / approxMonths);
+  return { daysRemaining: diffDays, suggestedMonthly };
+}
+
 export function formatMonthLabel(monthKey: string): string {
   const match = /^(\d{4})-(\d{2})$/.exec(monthKey);
   if (!match) return 'Semua Periode';
@@ -93,4 +135,3 @@ export const WALLET_TYPE_LABELS: Record<string, string> = {
   savings: 'Tabungan',
   other: 'Lainnya',
 };
-

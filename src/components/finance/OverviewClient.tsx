@@ -3,11 +3,14 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
+  AlertTriangle,
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
+  PieChart,
   Plus,
+  Target,
   TrendingUp,
   Wallet,
 } from 'lucide-react';
@@ -38,6 +41,16 @@ export function OverviewClient({ data }: { data: FinanceOverviewSnapshot }) {
     setSheetMode(tx.transaction_type === 'income' ? 'income' : 'expense');
     setSheetOpen(true);
   };
+
+  const budgetPct =
+    data.budgetSummary.totalLimit > 0
+      ? Math.round((data.budgetSummary.totalSpent / data.budgetSummary.totalLimit) * 100)
+      : 0;
+
+  const goalsPct =
+    data.goalsSummary.totalTarget > 0
+      ? Math.min(100, Math.round((data.goalsSummary.totalSaved / data.goalsSummary.totalTarget) * 100))
+      : 0;
 
   return (
     <div className="space-y-5">
@@ -187,7 +200,130 @@ export function OverviewClient({ data }: { data: FinanceOverviewSnapshot }) {
         </div>
       </section>
 
-      {/* 3. Latest 10 Transactions */}
+      {/* 3. Tahap 2 Planning Snapshot: Anggaran & Target Tabungan */}
+      {!data.migrationRequired && (
+        <section aria-label="Ringkasan Perencanaan" className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* Category Budgets Snapshot */}
+          <div className="rounded-2xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <PieChart className="w-4 h-4 text-[#2B5400] dark:text-[#C8FF3D]" />
+                <h3 className="text-xs font-bold">Anggaran Bulan Ini</h3>
+              </div>
+              <Link
+                href="/finance/budgets"
+                className="text-xs font-bold text-[#2B5400] dark:text-[#C8FF3D] hover:underline inline-flex items-center gap-1"
+              >
+                <span>{data.budgetSummary.count > 0 ? 'Detail' : 'Atur'}</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+
+            {data.planningMigrationRequired ? (
+              <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+                Jalankan migrasi Tahap 2 untuk mengaktifkan anggaran kategori.
+              </p>
+            ) : data.budgetSummary.count === 0 ? (
+              <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+                Belum ada anggaran bulan ini. Pasang batas pengeluaran per kategori dalam beberapa ketukan.
+              </p>
+            ) : (
+              <>
+                <div>
+                  <div className="flex items-baseline justify-between gap-2 text-xs mb-1">
+                    <span className="font-mono-tech font-extrabold tabular-nums">
+                      {formatRupiah(data.budgetSummary.totalSpent)}
+                    </span>
+                    <span className="font-mono-tech text-[11px] text-[#5B5954] dark:text-[#8C8C99] tabular-nums">
+                      / {formatRupiah(data.budgetSummary.totalLimit)} ({budgetPct}%)
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-[#EAE5D9] dark:bg-[#252532] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all motion-reduce:transition-none ${
+                        data.budgetSummary.totalSpent > data.budgetSummary.totalLimit
+                          ? 'bg-[#C43D4B]'
+                          : budgetPct >= 80
+                          ? 'bg-amber-500'
+                          : 'bg-[#2B5400] dark:bg-[#C8FF3D]'
+                      }`}
+                      style={{ width: `${Math.min(100, Math.max(0, budgetPct))}%` }}
+                    />
+                  </div>
+                </div>
+
+                {(data.budgetSummary.overCount > 0 || data.budgetSummary.warningCount > 0) && (
+                  <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {data.budgetSummary.overCount > 0
+                        ? `${data.budgetSummary.overCount} kategori melebihi anggaran`
+                        : `${data.budgetSummary.warningCount} kategori mendekati batas`}
+                    </span>
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Savings Goals Snapshot */}
+          <div className="rounded-2xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Target className="w-4 h-4 text-[#2B5400] dark:text-[#C8FF3D]" />
+                <h3 className="text-xs font-bold">Target Tabungan</h3>
+              </div>
+              <Link
+                href="/finance/goals"
+                className="text-xs font-bold text-[#2B5400] dark:text-[#C8FF3D] hover:underline inline-flex items-center gap-1"
+              >
+                <span>
+                  {data.goalsSummary.activeCount + data.goalsSummary.reachedCount > 0
+                    ? 'Kelola'
+                    : 'Buat'}
+                </span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+
+            {data.planningMigrationRequired ? (
+              <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+                Jalankan migrasi Tahap 2 untuk mengaktifkan target tabungan.
+              </p>
+            ) : data.goalsSummary.activeCount + data.goalsSummary.reachedCount === 0 ? (
+              <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
+                Belum ada target tabungan aktif. Buat target Dana Darurat atau impian Anda.
+              </p>
+            ) : (
+              <>
+                <div>
+                  <div className="flex items-baseline justify-between gap-2 text-xs mb-1">
+                    <span className="font-mono-tech font-extrabold tabular-nums">
+                      {formatRupiah(data.goalsSummary.totalSaved)}
+                    </span>
+                    <span className="font-mono-tech text-[11px] text-[#5B5954] dark:text-[#8C8C99] tabular-nums">
+                      / {formatRupiah(data.goalsSummary.totalTarget)} ({goalsPct}%)
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-[#EAE5D9] dark:bg-[#252532] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#2B5400] dark:bg-[#C8FF3D] transition-all motion-reduce:transition-none"
+                      style={{ width: `${goalsPct}%` }}
+                    />
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-[#5B5954] dark:text-[#8C8C99]">
+                  {data.goalsSummary.activeCount} target berjalan · {data.goalsSummary.reachedCount}{' '}
+                  tercapai
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 4. Latest 10 Transactions */}
       <section className="rounded-2xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] overflow-hidden">
         <div className="px-4 sm:px-5 py-3.5 border-b border-[#EAE5D9] dark:border-[#22222E] flex items-center justify-between">
           <div>
@@ -238,4 +374,3 @@ export function OverviewClient({ data }: { data: FinanceOverviewSnapshot }) {
     </div>
   );
 }
-

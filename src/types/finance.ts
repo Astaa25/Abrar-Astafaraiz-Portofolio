@@ -4,6 +4,10 @@ export type CategoryKind = 'income' | 'expense';
 
 export type TransactionType = 'income' | 'expense' | 'opening';
 
+export type SavingsEntryDirection = 'deposit' | 'withdraw';
+
+export type BudgetHealthStatus = 'safe' | 'warning' | 'over';
+
 export interface FinanceWalletRow {
   id: string;
   owner_id: string;
@@ -59,6 +63,67 @@ export interface FinanceTransferRow {
   updated_at: string;
 }
 
+export interface FinanceBudgetRow {
+  id: string;
+  owner_id: string;
+  category_id: string;
+  period_month: string; // YYYY-MM
+  limit_amount: number;
+  alert_threshold_pct: number;
+  note: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FinanceBudgetWithProgress extends FinanceBudgetRow {
+  category_name: string;
+  category_color: string;
+  category_icon: string;
+  spent_amount: number;
+  remaining_amount: number;
+  usage_pct: number;
+  status: BudgetHealthStatus;
+}
+
+export interface FinanceSavingsGoalRow {
+  id: string;
+  owner_id: string;
+  wallet_id: string | null;
+  name: string;
+  target_amount: number;
+  target_date: string | null;
+  color: string;
+  icon: string;
+  note: string;
+  is_archived: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FinanceSavingsEntryRow {
+  id: string;
+  owner_id: string;
+  goal_id: string;
+  transfer_id: string | null;
+  direction: SavingsEntryDirection;
+  amount: number;
+  note: string;
+  entry_date: string;
+  created_at: string;
+}
+
+export interface FinanceSavingsGoalWithProgress extends FinanceSavingsGoalRow {
+  wallet_name: string | null;
+  wallet_color: string | null;
+  saved_amount: number;
+  remaining_amount: number;
+  progress_pct: number;
+  is_reached: boolean;
+  days_remaining: number | null;
+  suggested_monthly: number | null;
+  recent_entries: FinanceSavingsEntryRow[];
+}
+
 export type FinanceActivityItem =
   | {
       entry_kind: 'transaction';
@@ -91,6 +156,7 @@ export type FinanceActivityItem =
 
 export interface FinanceOverviewSnapshot {
   migrationRequired: boolean;
+  planningMigrationRequired: boolean;
   currentMonthLabel: string;
   currentMonthKey: string; // YYYY-MM
   totalBalance: number;
@@ -100,6 +166,21 @@ export interface FinanceOverviewSnapshot {
   wallets: FinanceWalletWithBalance[];
   categories: FinanceCategoryRow[];
   recentEntries: FinanceActivityItem[];
+  budgetSummary: {
+    totalLimit: number;
+    totalSpent: number;
+    count: number;
+    overCount: number;
+    warningCount: number;
+    topBudgets: FinanceBudgetWithProgress[];
+  };
+  goalsSummary: {
+    totalTarget: number;
+    totalSaved: number;
+    activeCount: number;
+    reachedCount: number;
+    topGoals: FinanceSavingsGoalWithProgress[];
+  };
 }
 
 export interface FinanceTransactionsPageData {
@@ -116,9 +197,36 @@ export interface FinanceTransactionsPageData {
   categories: FinanceCategoryRow[];
 }
 
+export interface FinanceBudgetsPageData {
+  migrationRequired: boolean;
+  planningMigrationRequired: boolean;
+  selectedMonth: string; // YYYY-MM
+  selectedMonthLabel: string;
+  previousMonth: string;
+  hasPreviousMonthBudgets: boolean;
+  totalBudgetLimit: number;
+  totalBudgetSpent: number;
+  totalMonthExpenseAllCategories: number;
+  unbudgetedSpent: number;
+  overBudgetCount: number;
+  warningBudgetCount: number;
+  budgets: FinanceBudgetWithProgress[];
+  expenseCategories: FinanceCategoryRow[];
+}
+
+export interface FinanceGoalsPageData {
+  migrationRequired: boolean;
+  planningMigrationRequired: boolean;
+  totalTargetAmount: number;
+  totalSavedAmount: number;
+  activeGoalsCount: number;
+  reachedGoalsCount: number;
+  goals: FinanceSavingsGoalWithProgress[];
+  wallets: FinanceWalletWithBalance[];
+}
+
 export interface FinanceActionResult<T = undefined> {
   ok: boolean;
   error?: string;
   data?: T;
 }
-

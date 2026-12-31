@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
+const monthKeyRegex = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 export const walletTypeSchema = z.enum(['cash', 'bank', 'ewallet', 'savings', 'other']);
 export const categoryKindSchema = z.enum(['income', 'expense']);
@@ -22,6 +23,11 @@ export const isoDateSchema = z
   .string()
   .trim()
   .regex(isoDateRegex, 'Format tanggal wajib YYYY-MM-DD.');
+
+export const monthKeySchema = z
+  .string()
+  .trim()
+  .regex(monthKeyRegex, 'Format periode bulan wajib YYYY-MM.');
 
 // Never accept owner_id from client in any schema (.strict() rejects extra fields like owner_id)
 export const createWalletSchema = z
@@ -127,3 +133,108 @@ export const createTransferSchema = z
     path: ['to_wallet_id'],
   });
 
+// ============================================================================
+// Tahap 2: Planning Schemas (Budgets & Savings Goals)
+// ============================================================================
+export const upsertBudgetSchema = z
+  .object({
+    category_id: z.string().uuid('Pilih kategori pengeluaran.'),
+    period_month: monthKeySchema,
+    limit_amount: rupiahPositiveSchema,
+    alert_threshold_pct: z
+      .number()
+      .int()
+      .min(1, 'Ambang peringatan minimal 1%.')
+      .max(100, 'Ambang peringatan maksimal 100%.')
+      .default(80),
+    note: z.string().trim().max(200, 'Catatan maksimal 200 karakter.').default(''),
+  })
+  .strict();
+
+export const deleteBudgetSchema = z
+  .object({
+    id: z.string().uuid('ID anggaran tidak valid.'),
+  })
+  .strict();
+
+export const copyPreviousMonthBudgetsSchema = z
+  .object({
+    target_month: monthKeySchema,
+  })
+  .strict();
+
+export const createSavingsGoalSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Nama target tabungan wajib diisi.')
+      .max(80, 'Nama target maksimal 80 karakter.'),
+    target_amount: rupiahPositiveSchema,
+    target_date: isoDateSchema.nullable().optional(),
+    wallet_id: z.string().uuid('Dompet tertaut tidak valid.').nullable().optional(),
+    color: z
+      .string()
+      .trim()
+      .regex(/^#[0-9A-Fa-f]{6}$/, 'Warna target tidak valid.')
+      .default('#2B5400'),
+    icon: z.string().trim().min(1).max(40).default('Target'),
+    note: z.string().trim().max(240, 'Catatan maksimal 240 karakter.').default(''),
+  })
+  .strict();
+
+export const updateSavingsGoalSchema = z
+  .object({
+    id: z.string().uuid('ID target tabungan tidak valid.'),
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Nama target tabungan wajib diisi.')
+      .max(80, 'Nama target maksimal 80 karakter.'),
+    target_amount: rupiahPositiveSchema,
+    target_date: isoDateSchema.nullable().optional(),
+    wallet_id: z.string().uuid('Dompet tertaut tidak valid.').nullable().optional(),
+    color: z
+      .string()
+      .trim()
+      .regex(/^#[0-9A-Fa-f]{6}$/, 'Warna target tidak valid.'),
+    note: z.string().trim().max(240, 'Catatan maksimal 240 karakter.').default(''),
+    is_archived: z.boolean().optional(),
+  })
+  .strict();
+
+export const deleteSavingsGoalSchema = z
+  .object({
+    id: z.string().uuid('ID target tabungan tidak valid.'),
+  })
+  .strict();
+
+export const recordGoalEntrySchema = z
+  .object({
+    goal_id: z.string().uuid('ID target tabungan tidak valid.'),
+    direction: z.enum(['deposit', 'withdraw']),
+    amount: rupiahPositiveSchema,
+    entry_date: isoDateSchema,
+    note: z.string().trim().max(240, 'Catatan maksimal 240 karakter.').default(''),
+    from_wallet_id: z.string().uuid('Dompet asal tidak valid.').nullable().optional(),
+    to_wallet_id: z.string().uuid('Dompet tujuan tidak valid.').nullable().optional(),
+  })
+  .strict()
+  .refine(
+    (val) => {
+      const hasFrom = Boolean(val.from_wallet_id);
+      const hasTo = Boolean(val.to_wallet_id);
+      if (!hasFrom && !hasTo) return true;
+      return hasFrom && hasTo && val.from_wallet_id !== val.to_wallet_id;
+    },
+    {
+      message: 'Pilih dompet asal dan tujuan yang berbeda untuk transfer sekaligus.',
+      path: ['to_wallet_id'],
+    }
+  );
+
+export const deleteGoalEntrySchema = z
+  .object({
+    id: z.string().uuid('ID mutasi tabungan tidak valid.'),
+  })
+  .strict();
