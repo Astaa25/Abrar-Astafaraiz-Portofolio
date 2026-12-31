@@ -19,7 +19,11 @@ const ADMIN_THEME_KEY = 'abrar_admin_theme_pref';
 const THEME_EVENT = 'abrar-theme-change';
 
 function isAdminPath(pathname: string): boolean {
-  return pathname.startsWith('/admin') || pathname.startsWith('/adalah');
+  return (
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/adalah') ||
+    pathname.startsWith('/finance')
+  );
 }
 
 function subscribeTheme(callback: () => void) {

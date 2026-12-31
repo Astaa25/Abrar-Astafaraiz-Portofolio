@@ -111,7 +111,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var p = window.location.pathname;
-                  var isAdm = p.indexOf('/admin') === 0 || p.indexOf('/adalah') === 0;
+                  var isAdm = p.indexOf('/admin') === 0 || p.indexOf('/adalah') === 0 || p.indexOf('/finance') === 0;
                   var pub = localStorage.getItem('abrar_public_theme_pref');
                   var adm = localStorage.getItem('abrar_admin_theme_pref');
 

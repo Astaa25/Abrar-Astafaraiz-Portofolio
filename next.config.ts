@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
   ],
   experimental: {
     agentUpgrade: 'security',
+    authInterrupts: true,
+    ...(process.platform === 'win32'
+      ? { turbopackPluginRuntimeStrategy: 'forceWorkerThreads' as const }
+      : {}),
     instantInsights: {
       validationLevel: 'manual-warning',
     },
