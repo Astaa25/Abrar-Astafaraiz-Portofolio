@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   PROGRAMMATIC_SCROLL_EVENT,
   smoothScrollToSection,
@@ -9,7 +10,20 @@ import {
 const REFRESH_Y_KEY = 'abrar_portfolio_refresh_y';
 
 export function ScrollRestoration() {
+  const pathname = usePathname();
+
   useEffect(() => {
+    if (
+      pathname?.startsWith('/finance') ||
+      pathname?.startsWith('/admin') ||
+      pathname?.startsWith('/adalah')
+    ) {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'auto';
+      }
+      return;
+    }
+
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
@@ -130,7 +144,7 @@ export function ScrollRestoration() {
       window.removeEventListener('wheel', cancelAnimation);
       window.removeEventListener('touchstart', cancelAnimation);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

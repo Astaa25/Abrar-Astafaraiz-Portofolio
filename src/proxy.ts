@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
     return res;
   }
 
-  // Guard /admin, /admin/*, /adalah, and /adalah/* (requires valid session + admin_roles)
+  // Guard /admin, /admin/*, /adalah, /adalah/*, /finance, and /finance/* (requires valid session + admin_roles)
   const auth = await requireAdmin(request);
   if (!auth.ok || !auth.proxyResponse) {
     return NextResponse.rewrite(new URL('/_not-found', request.url), { status: 404 });
@@ -22,5 +22,12 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin', '/admin/:path*', '/adalah', '/adalah/:path*'],
+  matcher: [
+    '/admin',
+    '/admin/:path*',
+    '/adalah',
+    '/adalah/:path*',
+    '/finance',
+    '/finance/:path*',
+  ],
 };

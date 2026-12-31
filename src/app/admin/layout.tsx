@@ -22,6 +22,7 @@ import {
   Search,
   History,
   ShieldCheck,
+  Wallet,
   LogOut,
   Eye,
   ExternalLink,
@@ -102,6 +103,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'SEO Settings', href: '/admin/seo', icon: <Search className="w-4 h-4" /> },
     { label: 'Activity Logs', href: '/admin/activity-logs', icon: <History className="w-4 h-4" /> },
     { label: 'Account & Security', href: '/admin/security', icon: <ShieldCheck className="w-4 h-4" /> },
+    { label: 'Personal Finance', href: '/finance', icon: <Wallet className="w-4 h-4" /> },
   ];
 
   const handleQuickPublish = () => {
