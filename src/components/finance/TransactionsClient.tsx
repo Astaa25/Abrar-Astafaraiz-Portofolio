@@ -6,10 +6,12 @@ import {
   ArrowLeftRight,
   Plus,
   Search,
+  Tags,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { ActivityList } from '@/components/finance/ActivityList';
+import { CategoryManagerModal } from '@/components/finance/CategoryManagerModal';
 import { MigrationNotice } from '@/components/finance/MigrationNotice';
 import { QuickEntryMode, QuickEntrySheet } from '@/components/finance/QuickEntrySheet';
 import {
@@ -36,6 +38,7 @@ export function TransactionsClient({ data }: { data: FinanceTransactionsPageData
 
   const [searchInput, setSearchInput] = useState(data.searchQuery);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [sheetMode, setSheetMode] = useState<QuickEntryMode>('expense');
   const [editingTx, setEditingTx] = useState<
     Extract<FinanceActivityItem, { entry_kind: 'transaction' }> | null
@@ -91,6 +94,16 @@ export function TransactionsClient({ data }: { data: FinanceTransactionsPageData
           </p>
         </div>
         <div className="flex items-center gap-2">
+          {!data.migrationRequired && (
+            <Button
+              variant="outline"
+              size="sm"
+              leftIcon={<Tags className="w-3.5 h-3.5" />}
+              onClick={() => setCategoryModalOpen(true)}
+            >
+              Kategori
+            </Button>
+          )}
           {activeWallets.length >= 2 && (
             <Button
               variant="outline"
@@ -285,6 +298,13 @@ export function TransactionsClient({ data }: { data: FinanceTransactionsPageData
         categories={data.categories}
         initialMode={sheetMode}
         editingTransaction={editingTx}
+      />
+
+      <CategoryManagerModal
+        isOpen={categoryModalOpen}
+        onClose={() => setCategoryModalOpen(false)}
+        categories={data.categories}
+        initialKind="expense"
       />
     </div>
   );

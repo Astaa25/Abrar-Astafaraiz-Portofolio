@@ -90,6 +90,28 @@ export const createCategorySchema = z
   })
   .strict();
 
+export const updateCategorySchema = z
+  .object({
+    id: z.string().uuid('ID kategori tidak valid.'),
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Nama kategori wajib diisi.')
+      .max(60, 'Nama kategori maksimal 60 karakter.'),
+    color: z
+      .string()
+      .trim()
+      .regex(/^#[0-9A-Fa-f]{6}$/, 'Warna kategori tidak valid.'),
+    is_archived: z.boolean().optional(),
+  })
+  .strict();
+
+export const deleteCategorySchema = z
+  .object({
+    id: z.string().uuid('ID kategori tidak valid.'),
+  })
+  .strict();
+
 export const createTransactionSchema = z
   .object({
     wallet_id: z.string().uuid('Pilih dompet terlebih dahulu.'),

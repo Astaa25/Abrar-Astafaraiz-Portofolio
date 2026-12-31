@@ -18,6 +18,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/feedback/ToastContext';
 import { MigrationNotice } from '@/components/finance/MigrationNotice';
 import {
+  createCategoryAction,
   createRecurringAction,
   deleteRecurringAction,
   executeRecurringAction,
@@ -86,6 +87,8 @@ function RecurringFormBody({
     () => editingItem?.category_id || ''
   );
   const [note, setNote] = useState(() => editingItem?.note || '');
+  const [showNewCategory, setShowNewCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
 
   const visibleCategories = useMemo(
     () => categories.filter((c) => !c.is_archived && c.kind === txType),
@@ -100,6 +103,28 @@ function RecurringFormBody({
   }, [visibleCategories, selectedCategoryId]);
 
   const parsedAmount = parseRupiahDigits(amountInput);
+
+  const handleCreateInlineCategory = () => {
+    if (!newCategoryName.trim()) return;
+    startTransition(async () => {
+      const res = await createCategoryAction({
+        name: newCategoryName.trim(),
+        kind: txType,
+        color: txType === 'income' ? '#15803D' : '#0284C7',
+        icon: 'Tag',
+      });
+      if (!res.ok) {
+        error(res.error || 'Gagal membuat kategori.');
+        return;
+      }
+      if (res.data?.id) {
+        setSelectedCategoryId(res.data.id);
+      }
+      setNewCategoryName('');
+      setShowNewCategory(false);
+      success('Kategori baru ditambahkan.');
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -305,9 +330,40 @@ function RecurringFormBody({
         </div>
 
         <div>
-          <label htmlFor="rec-cat-select" className="block text-xs font-bold mb-1">
-            Kategori
-          </label>
+          <div className="flex items-center justify-between mb-1">
+            <label htmlFor="rec-cat-select" className="text-xs font-bold">
+              Kategori
+            </label>
+            <button
+              type="button"
+              onClick={() => setShowNewCategory((prev) => !prev)}
+              className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#2B5400] dark:text-[#C8FF3D] hover:underline cursor-pointer"
+            >
+              <Plus className="w-3 h-3" />
+              <span>Baru</span>
+            </button>
+          </div>
+          {showNewCategory && (
+            <div className="flex items-center gap-1.5 mb-1.5">
+              <input
+                type="text"
+                maxLength={60}
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+                placeholder="Kategori baru..."
+                className="flex-1 rounded-xl border border-[#DCD6C8] dark:border-[#2C2C3A] bg-[#F4F1EA] dark:bg-[#0B0B0F] px-2.5 py-1.5 text-xs"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                isLoading={isPending}
+                onClick={handleCreateInlineCategory}
+              >
+                +
+              </Button>
+            </div>
+          )}
           <select
             id="rec-cat-select"
             value={effectiveCategoryId}

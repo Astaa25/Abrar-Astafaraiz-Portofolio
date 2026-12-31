@@ -14,12 +14,14 @@ import {
   createWalletSchema,
   deleteAllocationRuleSchema,
   deleteBudgetSchema,
+  deleteCategorySchema,
   deleteEntrySchema,
   deleteGoalEntrySchema,
   deleteSavingsGoalSchema,
   executeRecurringSchema,
   recordGoalEntrySchema,
   recurringIdSchema,
+  updateCategorySchema,
   updateRecurringSchema,
   updateSavingsGoalSchema,
   updateTransactionSchema,
@@ -178,6 +180,70 @@ export async function createCategoryAction(
 
   revalidateFinanceRoutes();
   return { ok: true, data: { id: String(data.id) } };
+}
+
+export async function updateCategoryAction(rawInput: unknown): Promise<FinanceActionResult> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = updateCategorySchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const input = parsed.data;
+  const payload: Record<string, unknown> = {
+    name: input.name,
+    color: input.color,
+  };
+  if (typeof input.is_archived === 'boolean') {
+    payload.is_archived = input.is_archived;
+  }
+
+  const { error } = await auth.supabase
+    .from('finance_categories')
+    .update(payload)
+    .eq('id', input.id)
+    .eq('owner_id', auth.user.id);
+
+  if (error) {
+    if (error.code === '23505') {
+      return { ok: false, error: 'Kategori dengan nama tersebut sudah ada.' };
+    }
+    return { ok: false, error: 'Gagal memperbarui kategori.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true };
+}
+
+export async function deleteCategoryAction(rawInput: unknown): Promise<FinanceActionResult> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = deleteCategorySchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const { error } = await auth.supabase
+    .from('finance_categories')
+    .delete()
+    .eq('id', parsed.data.id)
+    .eq('owner_id', auth.user.id);
+
+  if (error) {
+    if (error.code === '23503') {
+      return {
+        ok: false,
+        error: 'Kategori ini sudah dipakai di transaksi/jadwal. Gunakan fitur Arsipkan atau Ubah Nama agar riwayat tetap rapi.',
+      };
+    }
+    return { ok: false, error: 'Gagal menghapus kategori.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true };
 }
 
 export async function createTransactionAction(
