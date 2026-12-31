@@ -8,6 +8,10 @@ export type SavingsEntryDirection = 'deposit' | 'withdraw';
 
 export type BudgetHealthStatus = 'safe' | 'warning' | 'over';
 
+export type RecurringFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly';
+
+export type FinanceAlertSeverity = 'danger' | 'warning' | 'success';
+
 export interface FinanceWalletRow {
   id: string;
   owner_id: string;
@@ -124,6 +128,67 @@ export interface FinanceSavingsGoalWithProgress extends FinanceSavingsGoalRow {
   recent_entries: FinanceSavingsEntryRow[];
 }
 
+export interface FinanceRecurringRow {
+  id: string;
+  owner_id: string;
+  wallet_id: string;
+  category_id: string | null;
+  title: string;
+  transaction_type: 'income' | 'expense';
+  amount: number;
+  frequency: RecurringFrequency;
+  next_due_date: string;
+  last_executed_date: string | null;
+  is_active: boolean;
+  note: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FinanceRecurringWithMeta extends FinanceRecurringRow {
+  wallet_name: string;
+  wallet_color: string;
+  category_name: string;
+  category_color: string;
+  days_until_due: number; // negative = overdue, 0 = today, positive = upcoming
+  is_due: boolean; // days_until_due <= 0 && is_active
+}
+
+export interface FinanceAllocationRuleRow {
+  id: string;
+  owner_id: string;
+  wallet_id: string | null;
+  name: string;
+  percentage: number;
+  color: string;
+  note: string;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FinanceAllocationRuleWithAmount extends FinanceAllocationRuleRow {
+  wallet_name: string | null;
+  wallet_balance: number | null;
+  allocated_monthly_amount: number;
+}
+
+export interface FinanceNotificationItem {
+  id: string;
+  severity: FinanceAlertSeverity;
+  title: string;
+  description: string;
+  href: string;
+  actionLabel: string;
+}
+
+export interface FinanceInsightItem {
+  id: string;
+  tone: 'positive' | 'neutral' | 'warning';
+  title: string;
+  detail: string;
+}
+
 export type FinanceActivityItem =
   | {
       entry_kind: 'transaction';
@@ -157,6 +222,7 @@ export type FinanceActivityItem =
 export interface FinanceOverviewSnapshot {
   migrationRequired: boolean;
   planningMigrationRequired: boolean;
+  advancedMigrationRequired: boolean;
   currentMonthLabel: string;
   currentMonthKey: string; // YYYY-MM
   totalBalance: number;
@@ -166,6 +232,9 @@ export interface FinanceOverviewSnapshot {
   wallets: FinanceWalletWithBalance[];
   categories: FinanceCategoryRow[];
   recentEntries: FinanceActivityItem[];
+  notifications: FinanceNotificationItem[];
+  insights: FinanceInsightItem[];
+  dueRecurringCount: number;
   budgetSummary: {
     totalLimit: number;
     totalSpent: number;
@@ -222,6 +291,92 @@ export interface FinanceGoalsPageData {
   activeGoalsCount: number;
   reachedGoalsCount: number;
   goals: FinanceSavingsGoalWithProgress[];
+  wallets: FinanceWalletWithBalance[];
+}
+
+export interface FinanceRecurringPageData {
+  migrationRequired: boolean;
+  advancedMigrationRequired: boolean;
+  todayISO: string;
+  dueCount: number;
+  estimatedMonthlyExpense: number;
+  estimatedMonthlyIncome: number;
+  items: FinanceRecurringWithMeta[];
+  wallets: FinanceWalletWithBalance[];
+  categories: FinanceCategoryRow[];
+}
+
+export interface FinanceCalendarDaySummary {
+  date: string; // YYYY-MM-DD
+  dayOfMonth: number;
+  income: number;
+  expense: number;
+  transferCount: number;
+  entries: FinanceActivityItem[];
+  recurringDue: FinanceRecurringWithMeta[];
+}
+
+export interface FinanceCalendarPageData {
+  migrationRequired: boolean;
+  advancedMigrationRequired: boolean;
+  todayISO: string;
+  selectedMonth: string; // YYYY-MM
+  selectedMonthLabel: string;
+  firstWeekdayOffset: number; // Monday=0 .. Sunday=6
+  daysInMonth: number;
+  monthlyIncome: number;
+  monthlyExpense: number;
+  activeDaysCount: number;
+  days: FinanceCalendarDaySummary[];
+  wallets: FinanceWalletWithBalance[];
+  categories: FinanceCategoryRow[];
+}
+
+export interface FinanceMonthlyTrendPoint {
+  monthKey: string;
+  shortLabel: string;
+  income: number;
+  expense: number;
+  net: number;
+  savingsRatePct: number;
+}
+
+export interface FinanceCategoryBreakdownItem {
+  category_id: string;
+  category_name: string;
+  category_color: string;
+  amount: number;
+  share_pct: number;
+  tx_count: number;
+}
+
+export interface FinanceReportsPageData {
+  migrationRequired: boolean;
+  selectedMonth: string;
+  selectedMonthLabel: string;
+  monthlyIncome: number;
+  monthlyExpense: number;
+  monthlyNet: number;
+  savingsRatePct: number;
+  dailyAverageExpense: number;
+  projectedMonthExpense: number;
+  prevMonthIncome: number;
+  prevMonthExpense: number;
+  expenseChangePct: number | null;
+  trend6Months: FinanceMonthlyTrendPoint[];
+  expenseByCategory: FinanceCategoryBreakdownItem[];
+  incomeByCategory: FinanceCategoryBreakdownItem[];
+  insights: FinanceInsightItem[];
+}
+
+export interface FinanceAllocationPageData {
+  migrationRequired: boolean;
+  advancedMigrationRequired: boolean;
+  currentMonthLabel: string;
+  monthlyIncomeBasis: number;
+  totalPercentage: number;
+  unallocatedPercentage: number;
+  rules: FinanceAllocationRuleWithAmount[];
   wallets: FinanceWalletWithBalance[];
 }
 

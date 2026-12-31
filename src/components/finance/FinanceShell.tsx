@@ -5,11 +5,15 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   ArrowLeft,
+  BarChart3,
+  CalendarDays,
+  Layers,
   LayoutGrid,
   ListOrdered,
   LogOut,
   Moon,
   PieChart,
+  Repeat,
   ShieldCheck,
   Sun,
   Target,
@@ -18,15 +22,33 @@ import {
 import { useAuth } from '@/lib/auth/auth-context';
 import { useTheme } from '@/lib/theme/theme-context';
 
-const NAV_ITEMS = [
+const ALL_NAV_ITEMS = [
   { label: 'Ringkasan', href: '/finance', icon: LayoutGrid },
   { label: 'Transaksi', href: '/finance/transactions', icon: ListOrdered },
+  { label: 'Kalender', href: '/finance/calendar', icon: CalendarDays },
+  { label: 'Berulang', href: '/finance/recurring', icon: Repeat },
   { label: 'Anggaran', href: '/finance/budgets', icon: PieChart },
   { label: 'Tabungan', href: '/finance/goals', icon: Target },
+  { label: 'Alokasi', href: '/finance/allocation', icon: Layers },
+  { label: 'Laporan', href: '/finance/reports', icon: BarChart3 },
   { label: 'Dompet', href: '/finance/wallets', icon: Wallet },
 ];
 
-export function FinanceShell({ children }: { children: React.ReactNode }) {
+const MOBILE_DOCK_ITEMS = [
+  { label: 'Ringkasan', href: '/finance', icon: LayoutGrid },
+  { label: 'Transaksi', href: '/finance/transactions', icon: ListOrdered },
+  { label: 'Kalender', href: '/finance/calendar', icon: CalendarDays },
+  { label: 'Anggaran', href: '/finance/budgets', icon: PieChart },
+  { label: 'Laporan', href: '/finance/reports', icon: BarChart3 },
+];
+
+export function FinanceShell({
+  children,
+  notificationSlot,
+}: {
+  children: React.ReactNode;
+  notificationSlot?: React.ReactNode;
+}) {
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const { adminTheme, toggleAdminTheme } = useTheme();
   const pathname = usePathname();
@@ -52,18 +74,10 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  const currentSectionLabel =
-    pathname === '/finance'
-      ? 'Ringkasan'
-      : pathname?.startsWith('/finance/transactions')
-      ? 'Transaksi'
-      : pathname?.startsWith('/finance/budgets')
-      ? 'Anggaran'
-      : pathname?.startsWith('/finance/goals')
-      ? 'Tabungan'
-      : pathname?.startsWith('/finance/wallets')
-      ? 'Dompet'
-      : 'Keuangan';
+  const matchedNav =
+    ALL_NAV_ITEMS.find((item) =>
+      item.href === '/finance' ? pathname === '/finance' : pathname?.startsWith(item.href)
+    ) || ALL_NAV_ITEMS[0];
 
   return (
     <div className="min-h-screen bg-[#F4F1EA] dark:bg-[#0B0B0F] text-[#121212] dark:text-[#F2F2EE] font-[family-name:var(--font-jakarta)] flex flex-col lg:flex-row">
@@ -84,8 +98,8 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <nav className="flex-1 p-3.5 space-y-1" aria-label="Navigasi Keuangan">
-          {NAV_ITEMS.map((item) => {
+        <nav className="flex-1 overflow-y-auto p-3.5 space-y-1" aria-label="Navigasi Keuangan">
+          {ALL_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =
               item.href === '/finance'
@@ -95,7 +109,7 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors motion-reduce:transition-none ${
+                className={`flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors motion-reduce:transition-none ${
                   isActive
                     ? 'bg-[#C8FF3D] text-[#0B0B0F] font-bold shadow-xs'
                     : 'text-[#5B5954] hover:text-[#121212] hover:bg-[#EAE5D9]/70 dark:text-[#B7B7C2] dark:hover:text-[#F2F2EE] dark:hover:bg-[#1C1C26]'
@@ -138,47 +152,77 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Wrapper */}
       <div className="flex-1 lg:pl-60 flex flex-col min-h-screen min-w-0">
         {/* Compact Sticky Topbar */}
-        <header className="h-14 bg-white/95 dark:bg-[#14141B]/95 backdrop-blur-md border-b border-[#DCD6C8] dark:border-[#252532] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Link
-              href="/admin"
-              aria-label="Kembali ke Admin CMS"
-              className="lg:hidden p-1.5 -ml-1.5 rounded-xl text-[#5B5954] hover:bg-[#EAE5D9] dark:text-[#B7B7C2] dark:hover:bg-[#1C1C26]"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-            <span className="lg:hidden inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#C8FF3D] text-[#0B0B0F] shrink-0">
-              <Wallet className="w-3.5 h-3.5" />
-            </span>
-            <div className="flex items-center gap-1.5 font-mono-tech text-xs truncate">
-              <span className="text-[#5B5954] dark:text-[#8C8C99] hidden sm:inline">finance /</span>
-              <span className="font-bold text-[#121212] dark:text-[#C8FF3D] truncate">
-                {currentSectionLabel}
+        <header className="bg-white/95 dark:bg-[#14141B]/95 backdrop-blur-md border-b border-[#DCD6C8] dark:border-[#252532] sticky top-0 z-20">
+          <div className="h-14 px-4 sm:px-6 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Link
+                href="/admin"
+                aria-label="Kembali ke Admin CMS"
+                className="lg:hidden p-1.5 -ml-1.5 rounded-xl text-[#5B5954] hover:bg-[#EAE5D9] dark:text-[#B7B7C2] dark:hover:bg-[#1C1C26]"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </Link>
+              <span className="lg:hidden inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#C8FF3D] text-[#0B0B0F] shrink-0">
+                <Wallet className="w-3.5 h-3.5" />
               </span>
+              <div className="flex items-center gap-1.5 font-mono-tech text-xs truncate">
+                <span className="text-[#5B5954] dark:text-[#8C8C99] hidden sm:inline">finance /</span>
+                <span className="font-bold text-[#121212] dark:text-[#C8FF3D] truncate">
+                  {matchedNav.label}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold bg-[#EAE5D9] dark:bg-[#1C1C26] text-[#5B5954] dark:text-[#B7B7C2] mr-1">
+                <ShieldCheck className="w-3 h-3 text-[#2B5400] dark:text-[#C8FF3D]" />
+                Idle lock 15m
+              </span>
+
+              {notificationSlot}
+
+              <button
+                type="button"
+                onClick={toggleAdminTheme}
+                aria-label="Ganti tema tampilan"
+                className="p-2 rounded-xl text-[#5B5954] hover:text-[#121212] hover:bg-[#EAE5D9] dark:text-[#B7B7C2] dark:hover:text-[#C8FF3D] dark:hover:bg-[#1C1C26] transition-colors motion-reduce:transition-none cursor-pointer"
+              >
+                {adminTheme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => logout()}
+                aria-label="Keluar sesi"
+                className="lg:hidden p-2 rounded-xl text-[#991B1B] dark:text-[#FCA5A5] hover:bg-[#FEE2E2] dark:hover:bg-[#3B1820] transition-colors motion-reduce:transition-none cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold bg-[#EAE5D9] dark:bg-[#1C1C26] text-[#5B5954] dark:text-[#B7B7C2]">
-              <ShieldCheck className="w-3 h-3 text-[#2B5400] dark:text-[#C8FF3D]" />
-              Idle lock 15m
-            </span>
-            <button
-              type="button"
-              onClick={toggleAdminTheme}
-              aria-label="Ganti tema tampilan"
-              className="p-2 rounded-xl text-[#5B5954] hover:text-[#121212] hover:bg-[#EAE5D9] dark:text-[#B7B7C2] dark:hover:text-[#C8FF3D] dark:hover:bg-[#1C1C26] transition-colors motion-reduce:transition-none cursor-pointer"
-            >
-              {adminTheme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => logout()}
-              aria-label="Keluar sesi"
-              className="lg:hidden p-2 rounded-xl text-[#991B1B] dark:text-[#FCA5A5] hover:bg-[#FEE2E2] dark:hover:bg-[#3B1820] transition-colors motion-reduce:transition-none cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+          {/* Mobile Scrollable Quick Menu Pills (All 9 Modules 1-Tap Accessible) */}
+          <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 no-scrollbar">
+            {ALL_NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                item.href === '/finance'
+                  ? pathname === '/finance'
+                  : pathname?.startsWith(item.href);
+              return (
+                <Link
+                  key={`pill-${item.href}`}
+                  href={item.href}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 border transition-colors motion-reduce:transition-none ${
+                    isActive
+                      ? 'bg-[#121212] text-[#C8FF3D] border-[#121212] dark:bg-[#C8FF3D] dark:text-[#0B0B0F] dark:border-[#C8FF3D] font-bold'
+                      : 'bg-[#F4F1EA] dark:bg-[#0B0B0F] border-[#DCD6C8] dark:border-[#252532] text-[#5B5954] dark:text-[#B7B7C2]'
+                  }`}
+                >
+                  <Icon className="w-3 h-3" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
           </div>
         </header>
 
@@ -188,13 +232,13 @@ export function FinanceShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      {/* Mobile 5-Tab Bottom Navigation Bar */}
+      {/* Mobile 5-Tab Primary Bottom Dock */}
       <nav
         aria-label="Navigasi Bawah Keuangan"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#14141B]/95 backdrop-blur-md border-t border-[#DCD6C8] dark:border-[#252532] px-1 pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-5 h-15 max-w-lg mx-auto">
-          {NAV_ITEMS.map((item) => {
+          {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =
               item.href === '/finance'

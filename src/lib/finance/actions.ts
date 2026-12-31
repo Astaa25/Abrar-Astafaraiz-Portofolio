@@ -4,31 +4,43 @@ import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/auth/require-admin';
 import { getJakartaTodayISO, getPreviousMonthKey } from '@/lib/finance/format';
 import {
+  applyPresetAllocationSchema,
   copyPreviousMonthBudgetsSchema,
   createCategorySchema,
+  createRecurringSchema,
   createSavingsGoalSchema,
   createTransactionSchema,
   createTransferSchema,
   createWalletSchema,
+  deleteAllocationRuleSchema,
   deleteBudgetSchema,
   deleteEntrySchema,
   deleteGoalEntrySchema,
   deleteSavingsGoalSchema,
+  executeRecurringSchema,
   recordGoalEntrySchema,
+  recurringIdSchema,
+  updateRecurringSchema,
   updateSavingsGoalSchema,
   updateTransactionSchema,
   updateWalletSchema,
+  upsertAllocationRuleSchema,
   upsertBudgetSchema,
   walletIdSchema,
 } from '@/lib/finance/schemas';
 import type { FinanceActionResult } from '@/types/finance';
 
 function revalidateFinanceRoutes() {
+  revalidatePath('/finance', 'layout');
   revalidatePath('/finance');
   revalidatePath('/finance/transactions');
   revalidatePath('/finance/wallets');
   revalidatePath('/finance/budgets');
   revalidatePath('/finance/goals');
+  revalidatePath('/finance/recurring');
+  revalidatePath('/finance/calendar');
+  revalidatePath('/finance/reports');
+  revalidatePath('/finance/allocation');
 }
 
 function formatZodError(issues: Array<{ message: string }>): string {
@@ -122,7 +134,7 @@ export async function deleteWalletAction(rawInput: unknown): Promise<FinanceActi
     if (error.code === '23503') {
       return {
         ok: false,
-        error: 'Dompet sudah memiliki riwayat atau tertaut ke target. Gunakan Arsipkan agar riwayat tetap utuh.',
+        error: 'Dompet sudah memiliki riwayat atau tertaut ke target/jadwal. Gunakan Arsipkan agar riwayat tetap utuh.',
       };
     }
     return { ok: false, error: 'Gagal menghapus dompet.' };
@@ -628,6 +640,360 @@ export async function deleteSavingsGoalEntryAction(rawInput: unknown): Promise<F
 
   if (error) {
     return { ok: false, error: 'Gagal menghapus mutasi tabungan.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true };
+}
+
+// ============================================================================
+// Tahap 3 Actions: Recurring Transactions & Fund Allocation Rules
+// ============================================================================
+export async function createRecurringAction(
+  rawInput: unknown
+): Promise<FinanceActionResult<{ id: string }>> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = createRecurringSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const input = parsed.data;
+  const ownerId = auth.user.id;
+
+  if (input.category_id) {
+    const { data: cat } = await auth.supabase
+      .from('finance_categories')
+      .select('id, kind')
+      .eq('id', input.category_id)
+      .eq('owner_id', ownerId)
+      .maybeSingle();
+    if (!cat || cat.kind !== input.transaction_type) {
+      return { ok: false, error: 'Kategori tidak sesuai dengan jenis jadwal.' };
+    }
+  }
+
+  const { data, error } = await auth.supabase
+    .from('finance_recurring_templates')
+    .insert({
+      owner_id: ownerId,
+      wallet_id: input.wallet_id,
+      category_id: input.category_id,
+      title: input.title,
+      transaction_type: input.transaction_type,
+      amount: input.amount,
+      frequency: input.frequency,
+      next_due_date: input.next_due_date,
+      note: input.note,
+    })
+    .select('id')
+    .single();
+
+  if (error || !data) {
+    return { ok: false, error: 'Gagal membuat jadwal transaksi berulang.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true, data: { id: String(data.id) } };
+}
+
+export async function updateRecurringAction(rawInput: unknown): Promise<FinanceActionResult> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = updateRecurringSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const input = parsed.data;
+  const ownerId = auth.user.id;
+
+  if (input.category_id) {
+    const { data: cat } = await auth.supabase
+      .from('finance_categories')
+      .select('id, kind')
+      .eq('id', input.category_id)
+      .eq('owner_id', ownerId)
+      .maybeSingle();
+    if (!cat || cat.kind !== input.transaction_type) {
+      return { ok: false, error: 'Kategori tidak sesuai dengan jenis jadwal.' };
+    }
+  }
+
+  const payload: Record<string, unknown> = {
+    title: input.title,
+    wallet_id: input.wallet_id,
+    category_id: input.category_id,
+    transaction_type: input.transaction_type,
+    amount: input.amount,
+    frequency: input.frequency,
+    next_due_date: input.next_due_date,
+    note: input.note,
+    updated_at: new Date().toISOString(),
+  };
+  if (typeof input.is_active === 'boolean') {
+    payload.is_active = input.is_active;
+  }
+
+  const { error } = await auth.supabase
+    .from('finance_recurring_templates')
+    .update(payload)
+    .eq('id', input.id)
+    .eq('owner_id', ownerId);
+
+  if (error) {
+    return { ok: false, error: 'Gagal memperbarui jadwal berulang.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true };
+}
+
+export async function deleteRecurringAction(rawInput: unknown): Promise<FinanceActionResult> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = recurringIdSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const { error } = await auth.supabase
+    .from('finance_recurring_templates')
+    .delete()
+    .eq('id', parsed.data.id)
+    .eq('owner_id', auth.user.id);
+
+  if (error) {
+    return { ok: false, error: 'Gagal menghapus jadwal berulang.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true };
+}
+
+export async function executeRecurringAction(
+  rawInput: unknown
+): Promise<FinanceActionResult<{ transactionId: string }>> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = executeRecurringSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const { data: txId, error } = await auth.supabase.rpc('finance_execute_recurring_atomic', {
+    p_recurring_id: parsed.data.id,
+    p_execution_date: parsed.data.execution_date ?? null,
+  });
+
+  if (error || !txId) {
+    return { ok: false, error: 'Gagal mengeksekusi jadwal transaksi berulang.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true, data: { transactionId: String(txId) } };
+}
+
+export async function upsertAllocationRuleAction(
+  rawInput: unknown
+): Promise<FinanceActionResult<{ id: string }>> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = upsertAllocationRuleSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const input = parsed.data;
+  const ownerId = auth.user.id;
+
+  const { data: existingRules, error: listErr } = await auth.supabase
+    .from('finance_allocation_rules')
+    .select('id, percentage')
+    .eq('owner_id', ownerId);
+
+  if (listErr) {
+    return { ok: false, error: 'Gagal memeriksa total persentase alokasi.' };
+  }
+
+  const otherPctSum = (existingRules || [])
+    .filter((r) => String(r.id) !== input.id)
+    .reduce((acc, r) => acc + Number(r.percentage || 0), 0);
+
+  if (otherPctSum + input.percentage > 100) {
+    return {
+      ok: false,
+      error: `Total alokasi tidak boleh melebihi 100% (sisa kuota tersedia: ${Math.max(0, 100 - otherPctSum)}%).`,
+    };
+  }
+
+  if (input.wallet_id) {
+    const { data: w } = await auth.supabase
+      .from('finance_wallets')
+      .select('id')
+      .eq('id', input.wallet_id)
+      .eq('owner_id', ownerId)
+      .maybeSingle();
+    if (!w) {
+      return { ok: false, error: 'Dompet tertaut tidak ditemukan.' };
+    }
+  }
+
+  if (input.id) {
+    const { error: updErr } = await auth.supabase
+      .from('finance_allocation_rules')
+      .update({
+        name: input.name,
+        percentage: input.percentage,
+        wallet_id: input.wallet_id ?? null,
+        color: input.color,
+        note: input.note,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', input.id)
+      .eq('owner_id', ownerId);
+
+    if (updErr) {
+      if (updErr.code === '23505') {
+        return { ok: false, error: 'Pos alokasi dengan nama tersebut sudah ada.' };
+      }
+      return { ok: false, error: 'Gagal memperbarui pos alokasi.' };
+    }
+
+    revalidateFinanceRoutes();
+    return { ok: true, data: { id: input.id } };
+  }
+
+  const nextSort = (existingRules?.length || 0) + 1;
+  const { data, error } = await auth.supabase
+    .from('finance_allocation_rules')
+    .insert({
+      owner_id: ownerId,
+      name: input.name,
+      percentage: input.percentage,
+      wallet_id: input.wallet_id ?? null,
+      color: input.color,
+      note: input.note,
+      sort_order: input.sort_order ?? nextSort,
+    })
+    .select('id')
+    .single();
+
+  if (error || !data) {
+    if (error?.code === '23505') {
+      return { ok: false, error: 'Pos alokasi dengan nama tersebut sudah ada.' };
+    }
+    return { ok: false, error: 'Gagal menambah pos alokasi dana.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true, data: { id: String(data.id) } };
+}
+
+export async function deleteAllocationRuleAction(rawInput: unknown): Promise<FinanceActionResult> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = deleteAllocationRuleSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const { error } = await auth.supabase
+    .from('finance_allocation_rules')
+    .delete()
+    .eq('id', parsed.data.id)
+    .eq('owner_id', auth.user.id);
+
+  if (error) {
+    return { ok: false, error: 'Gagal menghapus pos alokasi.' };
+  }
+
+  revalidateFinanceRoutes();
+  return { ok: true };
+}
+
+export async function applyAllocationPresetAction(
+  rawInput: unknown
+): Promise<FinanceActionResult> {
+  const auth = await requireAdmin();
+  if (!auth.ok) return { ok: false, error: 'Akses ditolak.' };
+
+  const parsed = applyPresetAllocationSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return { ok: false, error: formatZodError(parsed.error.issues) };
+  }
+
+  const ownerId = auth.user.id;
+  const rows =
+    parsed.data.preset === '50-30-20'
+      ? [
+          {
+            owner_id: ownerId,
+            name: 'Kebutuhan Pokok (Needs)',
+            percentage: 50,
+            color: '#2B5400',
+            note: 'Makan, transportasi, tagihan wajib, kampus',
+            sort_order: 1,
+          },
+          {
+            owner_id: ownerId,
+            name: 'Keinginan & Gaya Hidup (Wants)',
+            percentage: 30,
+            color: '#2563EB',
+            note: 'Hiburan, hobi, belanja fleksibel',
+            sort_order: 2,
+          },
+          {
+            owner_id: ownerId,
+            name: 'Tabungan & Investasi (Savings)',
+            percentage: 20,
+            color: '#15803D',
+            note: 'Dana darurat, perangkat, investasi masa depan',
+            sort_order: 3,
+          },
+        ]
+      : [
+          {
+            owner_id: ownerId,
+            name: 'Operasional & Kebutuhan Utama',
+            percentage: 60,
+            color: '#2B5400',
+            note: 'Biaya hidup rutin bulanan',
+            sort_order: 1,
+          },
+          {
+            owner_id: ownerId,
+            name: 'Tabungan & Dana Darurat',
+            percentage: 20,
+            color: '#15803D',
+            note: 'Simpanan jangka menengah & panjang',
+            sort_order: 2,
+          },
+          {
+            owner_id: ownerId,
+            name: 'Pengembangan Diri & Fleksibel',
+            percentage: 20,
+            color: '#7C3AED',
+            note: 'Buku, kursus, sosial, hiburan',
+            sort_order: 3,
+          },
+        ];
+
+  await auth.supabase
+    .from('finance_allocation_rules')
+    .delete()
+    .eq('owner_id', ownerId);
+
+  const { error } = await auth.supabase.from('finance_allocation_rules').insert(rows);
+  if (error) {
+    return { ok: false, error: 'Gagal menerapkan formula preset alokasi.' };
   }
 
   revalidateFinanceRoutes();

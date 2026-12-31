@@ -5,25 +5,43 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { requireAdmin } from '@/lib/auth/require-admin';
 import {
   computeGoalTimeline,
+  diffDaysBetweenISO,
   formatMonthLabel,
+  formatRupiah,
+  formatShortDate,
+  formatShortMonthLabel,
   getCurrentJakartaMonthKey,
   getJakartaTodayISO,
+  getLastNMonthKeys,
+  getMonthCalendarGridMeta,
   getPreviousMonthKey,
   toBigIntAmount,
 } from '@/lib/finance/format';
 import type {
   BudgetHealthStatus,
   FinanceActivityItem,
+  FinanceAllocationPageData,
+  FinanceAllocationRuleWithAmount,
   FinanceBudgetsPageData,
   FinanceBudgetWithProgress,
+  FinanceCalendarDaySummary,
+  FinanceCalendarPageData,
+  FinanceCategoryBreakdownItem,
   FinanceCategoryRow,
   FinanceGoalsPageData,
+  FinanceInsightItem,
+  FinanceMonthlyTrendPoint,
+  FinanceNotificationItem,
   FinanceOverviewSnapshot,
+  FinanceRecurringPageData,
+  FinanceRecurringWithMeta,
+  FinanceReportsPageData,
   FinanceSavingsEntryRow,
   FinanceSavingsGoalWithProgress,
   FinanceTransactionsPageData,
   FinanceWalletRow,
   FinanceWalletWithBalance,
+  RecurringFrequency,
   SavingsEntryDirection,
   TransactionType,
 } from '@/types/finance';
@@ -310,9 +328,6 @@ async function loadOwnerLedger(targetMonthKey?: string): Promise<RawLedgerData> 
   };
 }
 
-/**
- * Computes monthly category budgets and savings goal progress strictly from transactions & savings entries.
- */
 async function loadPlanningSnapshot(
   ledger: RawLedgerData,
   periodMonth: string,
@@ -400,7 +415,6 @@ async function loadPlanningSnapshot(
     };
   }
 
-  // 1. Aggregate expense transactions for `periodMonth` by category_id
   const spentByCat = new Map<string, bigint>();
   let totalMonthExpenseAllBig = ZERO;
 
@@ -466,10 +480,8 @@ async function loadPlanningSnapshot(
     };
   });
 
-  // Sort budgets: highest usage percentage first so critical budgets appear at top
   budgets.sort((a, b) => b.usage_pct - a.usage_pct || b.limit_amount - a.limit_amount);
 
-  // 2. Aggregate savings goal balances strictly from finance_savings_entries
   const savedByGoal = new Map<string, bigint>();
   const entriesByGoal = new Map<string, FinanceSavingsEntryRow[]>();
 
@@ -574,16 +586,460 @@ async function loadPlanningSnapshot(
   };
 }
 
+async function loadRecurringSnapshot(
+  ledger: RawLedgerData,
+  todayISO: string
+): Promise<{
+  advancedMigrationRequired: boolean;
+  items: FinanceRecurringWithMeta[];
+  dueCount: number;
+  estimatedMonthlyExpense: number;
+  estimatedMonthlyIncome: number;
+}> {
+  if (ledger.migrationRequired) {
+    return {
+      advancedMigrationRequired: true,
+      items: [],
+      dueCount: 0,
+      estimatedMonthlyExpense: 0,
+      estimatedMonthlyIncome: 0,
+    };
+  }
+
+  const { data, error } = await ledger.supabase
+    .from('finance_recurring_templates')
+    .select('id, owner_id, wallet_id, category_id, title, transaction_type, amount, frequency, next_due_date, last_executed_date, is_active, note, created_at, updated_at')
+    .eq('owner_id', ledger.ownerId)
+    .order('is_active', { ascending: false })
+    .order('next_due_date', { ascending: true });
+
+  if (isMissingFinanceTableError(error)) {
+    return {
+      advancedMigrationRequired: true,
+      items: [],
+      dueCount: 0,
+      estimatedMonthlyExpense: 0,
+      estimatedMonthlyIncome: 0,
+    };
+  }
+
+  const walletMap = new Map(ledger.wallets.map((w) => [w.id, w]));
+  const categoryMap = new Map(ledger.categories.map((c) => [c.id, c]));
+
+  let dueCount = 0;
+  let estExpense = 0;
+  let estIncome = 0;
+
+  const items: FinanceRecurringWithMeta[] = (data || []).map((r) => {
+    const amt = Number(toBigIntAmount(r.amount));
+    const freq = r.frequency as RecurringFrequency;
+    const isActive = Boolean(r.is_active);
+    const dueDate = String(r.next_due_date);
+    const daysUntil = diffDaysBetweenISO(todayISO, dueDate);
+    const isDue = isActive && daysUntil <= 0;
+
+    if (isDue) dueCount += 1;
+
+    if (isActive) {
+      const monthlyEq =
+        freq === 'daily'
+          ? amt * 30
+          : freq === 'weekly'
+          ? Math.round((amt * 52) / 12)
+          : freq === 'yearly'
+          ? Math.round(amt / 12)
+          : amt;
+
+      if (r.transaction_type === 'expense') estExpense += monthlyEq;
+      else estIncome += monthlyEq;
+    }
+
+    const w = walletMap.get(String(r.wallet_id));
+    const c = r.category_id ? categoryMap.get(String(r.category_id)) : undefined;
+
+    return {
+      id: String(r.id),
+      owner_id: String(r.owner_id),
+      wallet_id: String(r.wallet_id),
+      category_id: r.category_id ? String(r.category_id) : null,
+      title: String(r.title),
+      transaction_type: r.transaction_type as 'income' | 'expense',
+      amount: amt,
+      frequency: freq,
+      next_due_date: dueDate,
+      last_executed_date: r.last_executed_date ? String(r.last_executed_date) : null,
+      is_active: isActive,
+      note: String(r.note || ''),
+      created_at: String(r.created_at || ''),
+      updated_at: String(r.updated_at || ''),
+      wallet_name: w?.name || 'Dompet',
+      wallet_color: w?.color || '#2B5400',
+      category_name: c?.name || (r.transaction_type === 'income' ? 'Pemasukan' : 'Pengeluaran'),
+      category_color: c?.color || '#2B5400',
+      days_until_due: daysUntil,
+      is_due: isDue,
+    };
+  });
+
+  return {
+    advancedMigrationRequired: false,
+    items,
+    dueCount,
+    estimatedMonthlyExpense: estExpense,
+    estimatedMonthlyIncome: estIncome,
+  };
+}
+
+function buildSmartNotifications(params: {
+  wallets: FinanceWalletWithBalance[];
+  budgets: FinanceBudgetWithProgress[];
+  goals: FinanceSavingsGoalWithProgress[];
+  recurringItems: FinanceRecurringWithMeta[];
+}): FinanceNotificationItem[] {
+  const alerts: FinanceNotificationItem[] = [];
+
+  // 1. Overdue & upcoming recurring bills
+  for (const rec of params.recurringItems) {
+    if (!rec.is_active) continue;
+    if (rec.days_until_due <= 0) {
+      alerts.push({
+        id: `rec-due-${rec.id}`,
+        severity: 'danger',
+        title: `Jatuh Tempo: ${rec.title}`,
+        description: `${rec.transaction_type === 'expense' ? 'Tagihan' : 'Pemasukan'} ${formatRupiah(rec.amount)} jatuh tempo ${formatShortDate(rec.next_due_date)}.`,
+        href: '/finance/recurring',
+        actionLabel: 'Eksekusi',
+      });
+    } else if (rec.days_until_due <= 3) {
+      alerts.push({
+        id: `rec-soon-${rec.id}`,
+        severity: 'warning',
+        title: `Segera Jatuh Tempo: ${rec.title}`,
+        description: `${formatRupiah(rec.amount)} dalam ${rec.days_until_due} hari (${formatShortDate(rec.next_due_date)}).`,
+        href: '/finance/recurring',
+        actionLabel: 'Lihat Jadwal',
+      });
+    }
+  }
+
+  // 2. Over-budget & warning budgets
+  for (const b of params.budgets) {
+    if (b.status === 'over') {
+      alerts.push({
+        id: `budget-over-${b.id}`,
+        severity: 'danger',
+        title: `Over Budget: ${b.category_name}`,
+        description: `Terpakai ${formatRupiah(b.spent_amount)} dari batas ${formatRupiah(b.limit_amount)} (${b.usage_pct}%).`,
+        href: '/finance/budgets',
+        actionLabel: 'Cek Anggaran',
+      });
+    } else if (b.status === 'warning') {
+      alerts.push({
+        id: `budget-warn-${b.id}`,
+        severity: 'warning',
+        title: `Anggaran Waspada: ${b.category_name}`,
+        description: `Pemakaian mencapai ${b.usage_pct}% (sisa ${formatRupiah(b.remaining_amount)}).`,
+        href: '/finance/budgets',
+        actionLabel: 'Cek Anggaran',
+      });
+    }
+  }
+
+  // 3. Negative active wallet balances
+  for (const w of params.wallets) {
+    if (!w.is_archived && w.computed_balance < 0) {
+      alerts.push({
+        id: `wallet-neg-${w.id}`,
+        severity: 'danger',
+        title: `Saldo Dompet Negatif: ${w.name}`,
+        description: `Saldo terhitung saat ini ${formatRupiah(w.computed_balance)}. Periksa mutasi atau lakukan transfer.`,
+        href: '/finance/wallets',
+        actionLabel: 'Cek Dompet',
+      });
+    }
+  }
+
+  // 4. Savings goal deadlines & milestones
+  for (const g of params.goals) {
+    if (g.is_archived) continue;
+    if (g.is_reached) {
+      alerts.push({
+        id: `goal-reached-${g.id}`,
+        severity: 'success',
+        title: `Target Tercapai: ${g.name}`,
+        description: `Tabungan ${formatRupiah(g.saved_amount)} telah memenuhi target ${formatRupiah(g.target_amount)}.`,
+        href: '/finance/goals',
+        actionLabel: 'Lihat Target',
+      });
+    } else if (g.days_remaining !== null && g.days_remaining <= 14) {
+      alerts.push({
+        id: `goal-deadline-${g.id}`,
+        severity: g.days_remaining < 0 ? 'danger' : 'warning',
+        title:
+          g.days_remaining < 0
+            ? `Tenggat Target Terlewat: ${g.name}`
+            : `Tenggat Target Dekat: ${g.name}`,
+        description: `Masih kurang ${formatRupiah(g.remaining_amount)} (${g.progress_pct}% terkumpul).`,
+        href: '/finance/goals',
+        actionLabel: 'Setor Tabungan',
+      });
+    }
+  }
+
+  return alerts;
+}
+
+function computeAnalyticsAndInsights(params: {
+  rawTransactions: RawTransactionLite[];
+  categories: FinanceCategoryRow[];
+  selectedMonth: string;
+  todayISO: string;
+}): {
+  monthlyIncome: number;
+  monthlyExpense: number;
+  monthlyNet: number;
+  savingsRatePct: number;
+  dailyAverageExpense: number;
+  projectedMonthExpense: number;
+  prevMonthIncome: number;
+  prevMonthExpense: number;
+  expenseChangePct: number | null;
+  trend6Months: FinanceMonthlyTrendPoint[];
+  expenseByCategory: FinanceCategoryBreakdownItem[];
+  incomeByCategory: FinanceCategoryBreakdownItem[];
+  insights: FinanceInsightItem[];
+} {
+  const ZERO = BigInt(0);
+  const prevMonth = getPreviousMonthKey(params.selectedMonth);
+  const monthKeys6 = getLastNMonthKeys(params.selectedMonth, 6);
+  const monthBuckets = new Map<string, { income: bigint; expense: bigint }>();
+  for (const mk of monthKeys6) {
+    monthBuckets.set(mk, { income: ZERO, expense: ZERO });
+  }
+
+  let prevIncomeBig = ZERO;
+  let prevExpenseBig = ZERO;
+  const expCatMap = new Map<string, { amount: bigint; count: number }>();
+  const incCatMap = new Map<string, { amount: bigint; count: number }>();
+
+  for (const tx of params.rawTransactions) {
+    const mk = tx.transaction_date.slice(0, 7);
+    const bucket = monthBuckets.get(mk);
+    if (bucket) {
+      if (tx.transaction_type === 'income') bucket.income += tx.amountBig;
+      else if (tx.transaction_type === 'expense') bucket.expense += tx.amountBig;
+    }
+
+    if (mk === prevMonth) {
+      if (tx.transaction_type === 'income') prevIncomeBig += tx.amountBig;
+      else if (tx.transaction_type === 'expense') prevExpenseBig += tx.amountBig;
+    }
+
+    if (mk === params.selectedMonth) {
+      const catKey = tx.category_id || '__uncategorized__';
+      if (tx.transaction_type === 'expense') {
+        const cur = expCatMap.get(catKey) || { amount: ZERO, count: 0 };
+        expCatMap.set(catKey, { amount: cur.amount + tx.amountBig, count: cur.count + 1 });
+      } else if (tx.transaction_type === 'income') {
+        const cur = incCatMap.get(catKey) || { amount: ZERO, count: 0 };
+        incCatMap.set(catKey, { amount: cur.amount + tx.amountBig, count: cur.count + 1 });
+      }
+    }
+  }
+
+  const selectedBucket = monthBuckets.get(params.selectedMonth) || { income: ZERO, expense: ZERO };
+  const monthlyIncome = Number(selectedBucket.income);
+  const monthlyExpense = Number(selectedBucket.expense);
+  const monthlyNet = monthlyIncome - monthlyExpense;
+  const savingsRatePct =
+    monthlyIncome > 0 ? Math.round(((monthlyIncome - monthlyExpense) / monthlyIncome) * 100) : 0;
+
+  const prevMonthIncome = Number(prevIncomeBig);
+  const prevMonthExpense = Number(prevExpenseBig);
+  const expenseChangePct =
+    prevMonthExpense > 0
+      ? Math.round(((monthlyExpense - prevMonthExpense) / prevMonthExpense) * 100)
+      : null;
+
+  const { daysInMonth } = getMonthCalendarGridMeta(params.selectedMonth);
+  const isCurrentMonth = params.todayISO.startsWith(params.selectedMonth);
+  const elapsedDays = isCurrentMonth
+    ? Math.max(1, Math.min(daysInMonth, Number(params.todayISO.slice(8, 10)) || 1))
+    : daysInMonth;
+  const dailyAverageExpense = Math.round(monthlyExpense / elapsedDays);
+  const projectedMonthExpense = isCurrentMonth
+    ? dailyAverageExpense * daysInMonth
+    : monthlyExpense;
+
+  const trend6Months: FinanceMonthlyTrendPoint[] = monthKeys6.map((mk) => {
+    const b = monthBuckets.get(mk) || { income: ZERO, expense: ZERO };
+    const inc = Number(b.income);
+    const exp = Number(b.expense);
+    return {
+      monthKey: mk,
+      shortLabel: formatShortMonthLabel(mk),
+      income: inc,
+      expense: exp,
+      net: inc - exp,
+      savingsRatePct: inc > 0 ? Math.round(((inc - exp) / inc) * 100) : 0,
+    };
+  });
+
+  const catLookup = new Map(params.categories.map((c) => [c.id, c]));
+
+  const buildBreakdown = (
+    map: Map<string, { amount: bigint; count: number }>,
+    total: number,
+    fallbackName: string
+  ): FinanceCategoryBreakdownItem[] => {
+    const rows: FinanceCategoryBreakdownItem[] = [];
+    for (const [catId, stat] of map.entries()) {
+      const cat = catLookup.get(catId);
+      const amt = Number(stat.amount);
+      rows.push({
+        category_id: catId,
+        category_name: cat?.name || fallbackName,
+        category_color: cat?.color || '#57534E',
+        amount: amt,
+        share_pct: total > 0 ? Math.round((amt / total) * 100) : 0,
+        tx_count: stat.count,
+      });
+    }
+    rows.sort((a, b) => b.amount - a.amount);
+    return rows;
+  };
+
+  const expenseByCategory = buildBreakdown(expCatMap, monthlyExpense, 'Tanpa Kategori');
+  const incomeByCategory = buildBreakdown(incCatMap, monthlyIncome, 'Pemasukan Lain');
+
+  // Automated Smart Financial Insights
+  const insights: FinanceInsightItem[] = [];
+
+  if (monthlyIncome > 0) {
+    if (savingsRatePct >= 20) {
+      insights.push({
+        id: 'savings-rate-good',
+        tone: 'positive',
+        title: `Rasio Tabungan Sehat (${savingsRatePct}%)`,
+        detail: `Anda menyisihkan ${formatRupiah(monthlyNet)} dari pemasukan periode ini, melampaui patokan sehat 20%.`,
+      });
+    } else if (savingsRatePct >= 0) {
+      insights.push({
+        id: 'savings-rate-thin',
+        tone: 'warning',
+        title: `Rasio Tabungan Tipis (${savingsRatePct}%)`,
+        detail: `Surplus saat ini ${formatRupiah(monthlyNet)}. Pertimbangkan menekan pos non-prioritas agar mencapai minimal 20%.`,
+      });
+    } else {
+      insights.push({
+        id: 'savings-rate-deficit',
+        tone: 'warning',
+        title: 'Arus Kas Defisit Periode Ini',
+        detail: `Pengeluaran melebihi pemasukan sebesar ${formatRupiah(Math.abs(monthlyNet))}. Evaluasi pos pengeluaran terbesar Anda.`,
+      });
+    }
+  }
+
+  if (expenseByCategory.length > 0) {
+    const top = expenseByCategory[0];
+    insights.push({
+      id: 'top-expense-category',
+      tone: top.share_pct >= 50 ? 'warning' : 'neutral',
+      title: `Pos Terbesar: ${top.category_name} (${top.share_pct}%)`,
+      detail: `Menyerap ${formatRupiah(top.amount)} dari ${top.tx_count} transaksi pengeluaran pada periode ini.`,
+    });
+  }
+
+  if (expenseChangePct !== null) {
+    insights.push({
+      id: 'mom-expense-delta',
+      tone: expenseChangePct <= 0 ? 'positive' : 'warning',
+      title:
+        expenseChangePct <= 0
+          ? `Pengeluaran Turun ${Math.abs(expenseChangePct)}% vs Bulan Lalu`
+          : `Pengeluaran Naik ${expenseChangePct}% vs Bulan Lalu`,
+      detail: `Periode ini ${formatRupiah(monthlyExpense)} dibanding ${formatRupiah(prevMonthExpense)} pada bulan sebelumnya.`,
+    });
+  }
+
+  if (monthlyExpense > 0 && isCurrentMonth) {
+    insights.push({
+      id: 'daily-burn-rate',
+      tone: 'neutral',
+      title: `Laju Harian ${formatRupiah(dailyAverageExpense)}/hari`,
+      detail: `Berdasarkan ${elapsedDays} hari berjalan, estimasi total pengeluaran akhir bulan sekitar ${formatRupiah(projectedMonthExpense)}.`,
+    });
+  }
+
+  return {
+    monthlyIncome,
+    monthlyExpense,
+    monthlyNet,
+    savingsRatePct,
+    dailyAverageExpense,
+    projectedMonthExpense,
+    prevMonthIncome,
+    prevMonthExpense,
+    expenseChangePct,
+    trend6Months,
+    expenseByCategory,
+    incomeByCategory,
+    insights,
+  };
+}
+
+// ============================================================================
+// Exported Server Data Loaders (All call `await connection()` first!)
+// ============================================================================
+export async function getFinanceNotificationsData(): Promise<FinanceNotificationItem[]> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const monthKey = todayISO.slice(0, 7);
+  const ledger = await loadOwnerLedger(monthKey);
+  if (ledger.migrationRequired) return [];
+
+  const [planning, recurring] = await Promise.all([
+    loadPlanningSnapshot(ledger, monthKey, todayISO),
+    loadRecurringSnapshot(ledger, todayISO),
+  ]);
+
+  return buildSmartNotifications({
+    wallets: ledger.wallets,
+    budgets: planning.budgets,
+    goals: planning.goals,
+    recurringItems: recurring.items,
+  });
+}
+
 export async function getFinanceOverviewData(): Promise<FinanceOverviewSnapshot> {
   await connection();
   const todayISO = getJakartaTodayISO();
   const monthKey = todayISO.slice(0, 7);
   const ledger = await loadOwnerLedger(monthKey);
-  const planning = await loadPlanningSnapshot(ledger, monthKey, todayISO);
+
+  const [planning, recurring] = await Promise.all([
+    loadPlanningSnapshot(ledger, monthKey, todayISO),
+    loadRecurringSnapshot(ledger, todayISO),
+  ]);
+
+  const notifications = buildSmartNotifications({
+    wallets: ledger.wallets,
+    budgets: planning.budgets,
+    goals: planning.goals,
+    recurringItems: recurring.items,
+  });
+
+  const analytics = computeAnalyticsAndInsights({
+    rawTransactions: ledger.rawTransactions,
+    categories: ledger.categories,
+    selectedMonth: monthKey,
+    todayISO,
+  });
 
   return {
     migrationRequired: ledger.migrationRequired,
     planningMigrationRequired: planning.planningMigrationRequired,
+    advancedMigrationRequired: recurring.advancedMigrationRequired,
     currentMonthLabel: formatMonthLabel(monthKey),
     currentMonthKey: monthKey,
     totalBalance: ledger.totalBalance,
@@ -593,6 +1049,9 @@ export async function getFinanceOverviewData(): Promise<FinanceOverviewSnapshot>
     wallets: ledger.wallets,
     categories: ledger.categories,
     recentEntries: ledger.allEntries.slice(0, 10),
+    notifications,
+    insights: analytics.insights.slice(0, 3),
+    dueRecurringCount: recurring.dueCount,
     budgetSummary: {
       totalLimit: planning.totalBudgetLimit,
       totalSpent: planning.totalBudgetSpent,
@@ -673,6 +1132,196 @@ export async function getFinanceGoalsPageData(): Promise<FinanceGoalsPageData> {
     activeGoalsCount: planning.activeGoalsCount,
     reachedGoalsCount: planning.reachedGoalsCount,
     goals: planning.goals,
+    wallets: ledger.wallets,
+  };
+}
+
+export async function getFinanceRecurringPageData(): Promise<FinanceRecurringPageData> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const ledger = await loadOwnerLedger(todayISO.slice(0, 7));
+  const recurring = await loadRecurringSnapshot(ledger, todayISO);
+
+  return {
+    migrationRequired: ledger.migrationRequired,
+    advancedMigrationRequired: recurring.advancedMigrationRequired,
+    todayISO,
+    dueCount: recurring.dueCount,
+    estimatedMonthlyExpense: recurring.estimatedMonthlyExpense,
+    estimatedMonthlyIncome: recurring.estimatedMonthlyIncome,
+    items: recurring.items,
+    wallets: ledger.wallets,
+    categories: ledger.categories,
+  };
+}
+
+export async function getFinanceCalendarPageData(monthParam?: string): Promise<FinanceCalendarPageData> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const selectedMonth =
+    monthParam && /^\d{4}-(0[1-9]|1[0-2])$/.test(monthParam.trim())
+      ? monthParam.trim()
+      : todayISO.slice(0, 7);
+
+  const ledger = await loadOwnerLedger(selectedMonth);
+  const recurring = await loadRecurringSnapshot(ledger, todayISO);
+  const meta = getMonthCalendarGridMeta(selectedMonth);
+
+  const dayMap = new Map<string, FinanceCalendarDaySummary>();
+  for (let d = 1; d <= meta.daysInMonth; d += 1) {
+    const iso = `${selectedMonth}-${String(d).padStart(2, '0')}`;
+    dayMap.set(iso, {
+      date: iso,
+      dayOfMonth: d,
+      income: 0,
+      expense: 0,
+      transferCount: 0,
+      entries: [],
+      recurringDue: [],
+    });
+  }
+
+  for (const entry of ledger.allEntries) {
+    if (!entry.date.startsWith(selectedMonth)) continue;
+    const cell = dayMap.get(entry.date);
+    if (!cell) continue;
+    cell.entries.push(entry);
+    if (entry.entry_kind === 'transaction') {
+      if (entry.transaction_type === 'income') cell.income += entry.amount;
+      else if (entry.transaction_type === 'expense') cell.expense += entry.amount;
+    } else {
+      cell.transferCount += 1;
+    }
+  }
+
+  for (const rec of recurring.items) {
+    if (!rec.is_active || !rec.next_due_date.startsWith(selectedMonth)) continue;
+    const cell = dayMap.get(rec.next_due_date);
+    if (cell) {
+      cell.recurringDue.push(rec);
+    }
+  }
+
+  const days = Array.from(dayMap.values());
+  const activeDaysCount = days.filter(
+    (d) => d.entries.length > 0 || d.recurringDue.length > 0
+  ).length;
+
+  return {
+    migrationRequired: ledger.migrationRequired,
+    advancedMigrationRequired: recurring.advancedMigrationRequired,
+    todayISO,
+    selectedMonth,
+    selectedMonthLabel: formatMonthLabel(selectedMonth),
+    firstWeekdayOffset: meta.firstWeekdayOffset,
+    daysInMonth: meta.daysInMonth,
+    monthlyIncome: ledger.monthlyIncome,
+    monthlyExpense: ledger.monthlyExpense,
+    activeDaysCount,
+    days,
+    wallets: ledger.wallets,
+    categories: ledger.categories,
+  };
+}
+
+export async function getFinanceReportsPageData(monthParam?: string): Promise<FinanceReportsPageData> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const selectedMonth =
+    monthParam && /^\d{4}-(0[1-9]|1[0-2])$/.test(monthParam.trim())
+      ? monthParam.trim()
+      : todayISO.slice(0, 7);
+
+  const ledger = await loadOwnerLedger(selectedMonth);
+  const analytics = computeAnalyticsAndInsights({
+    rawTransactions: ledger.rawTransactions,
+    categories: ledger.categories,
+    selectedMonth,
+    todayISO,
+  });
+
+  return {
+    migrationRequired: ledger.migrationRequired,
+    selectedMonth,
+    selectedMonthLabel: formatMonthLabel(selectedMonth),
+    ...analytics,
+  };
+}
+
+export async function getFinanceAllocationPageData(): Promise<FinanceAllocationPageData> {
+  await connection();
+  const todayISO = getJakartaTodayISO();
+  const monthKey = todayISO.slice(0, 7);
+  const ledger = await loadOwnerLedger(monthKey);
+
+  if (ledger.migrationRequired) {
+    return {
+      migrationRequired: true,
+      advancedMigrationRequired: true,
+      currentMonthLabel: formatMonthLabel(monthKey),
+      monthlyIncomeBasis: 0,
+      totalPercentage: 0,
+      unallocatedPercentage: 100,
+      rules: [],
+      wallets: [],
+    };
+  }
+
+  const { data, error } = await ledger.supabase
+    .from('finance_allocation_rules')
+    .select('id, owner_id, wallet_id, name, percentage, color, note, sort_order, created_at, updated_at')
+    .eq('owner_id', ledger.ownerId)
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: true });
+
+  if (isMissingFinanceTableError(error)) {
+    return {
+      migrationRequired: false,
+      advancedMigrationRequired: true,
+      currentMonthLabel: formatMonthLabel(monthKey),
+      monthlyIncomeBasis: ledger.monthlyIncome,
+      totalPercentage: 0,
+      unallocatedPercentage: 100,
+      rules: [],
+      wallets: ledger.wallets,
+    };
+  }
+
+  const walletMap = new Map(ledger.wallets.map((w) => [w.id, w]));
+  const basisBig = BigInt(ledger.monthlyIncome);
+  let totalPct = 0;
+
+  const rules: FinanceAllocationRuleWithAmount[] = (data || []).map((r) => {
+    const pct = Number(r.percentage || 0);
+    totalPct += pct;
+    const w = r.wallet_id ? walletMap.get(String(r.wallet_id)) : undefined;
+    const allocAmount = Number((basisBig * BigInt(pct)) / BigInt(100));
+
+    return {
+      id: String(r.id),
+      owner_id: String(r.owner_id),
+      wallet_id: r.wallet_id ? String(r.wallet_id) : null,
+      name: String(r.name),
+      percentage: pct,
+      color: String(r.color || '#2B5400'),
+      note: String(r.note || ''),
+      sort_order: Number(r.sort_order || 0),
+      created_at: String(r.created_at || ''),
+      updated_at: String(r.updated_at || ''),
+      wallet_name: w?.name ?? null,
+      wallet_balance: w?.computed_balance ?? null,
+      allocated_monthly_amount: allocAmount,
+    };
+  });
+
+  return {
+    migrationRequired: false,
+    advancedMigrationRequired: false,
+    currentMonthLabel: formatMonthLabel(monthKey),
+    monthlyIncomeBasis: ledger.monthlyIncome,
+    totalPercentage: totalPct,
+    unallocatedPercentage: Math.max(0, 100 - totalPct),
+    rules,
     wallets: ledger.wallets,
   };
 }

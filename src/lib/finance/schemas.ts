@@ -6,6 +6,7 @@ const monthKeyRegex = /^\d{4}-(0[1-9]|1[0-2])$/;
 export const walletTypeSchema = z.enum(['cash', 'bank', 'ewallet', 'savings', 'other']);
 export const categoryKindSchema = z.enum(['income', 'expense']);
 export const userTransactionTypeSchema = z.enum(['income', 'expense']);
+export const recurringFrequencySchema = z.enum(['daily', 'weekly', 'monthly', 'yearly']);
 
 export const rupiahPositiveSchema = z
   .number({ invalid_type_error: 'Nominal wajib berupa angka Rupiah bulat.' })
@@ -236,5 +237,93 @@ export const recordGoalEntrySchema = z
 export const deleteGoalEntrySchema = z
   .object({
     id: z.string().uuid('ID mutasi tabungan tidak valid.'),
+  })
+  .strict();
+
+// ============================================================================
+// Tahap 3: Advanced Schemas (Recurring Templates & Fund Allocation Rules)
+// ============================================================================
+export const createRecurringSchema = z
+  .object({
+    title: z
+      .string()
+      .trim()
+      .min(1, 'Nama jadwal berulang wajib diisi.')
+      .max(80, 'Nama jadwal maksimal 80 karakter.'),
+    wallet_id: z.string().uuid('Pilih dompet.'),
+    category_id: z.string().uuid('Pilih kategori.').nullable(),
+    transaction_type: userTransactionTypeSchema,
+    amount: rupiahPositiveSchema,
+    frequency: recurringFrequencySchema,
+    next_due_date: isoDateSchema,
+    note: z.string().trim().max(240, 'Catatan maksimal 240 karakter.').default(''),
+  })
+  .strict();
+
+export const updateRecurringSchema = z
+  .object({
+    id: z.string().uuid('ID jadwal berulang tidak valid.'),
+    title: z
+      .string()
+      .trim()
+      .min(1, 'Nama jadwal berulang wajib diisi.')
+      .max(80, 'Nama jadwal maksimal 80 karakter.'),
+    wallet_id: z.string().uuid('Pilih dompet.'),
+    category_id: z.string().uuid('Pilih kategori.').nullable(),
+    transaction_type: userTransactionTypeSchema,
+    amount: rupiahPositiveSchema,
+    frequency: recurringFrequencySchema,
+    next_due_date: isoDateSchema,
+    note: z.string().trim().max(240, 'Catatan maksimal 240 karakter.').default(''),
+    is_active: z.boolean().optional(),
+  })
+  .strict();
+
+export const recurringIdSchema = z
+  .object({
+    id: z.string().uuid('ID jadwal berulang tidak valid.'),
+  })
+  .strict();
+
+export const executeRecurringSchema = z
+  .object({
+    id: z.string().uuid('ID jadwal berulang tidak valid.'),
+    execution_date: isoDateSchema.optional(),
+  })
+  .strict();
+
+export const upsertAllocationRuleSchema = z
+  .object({
+    id: z.string().uuid('ID pos alokasi tidak valid.').optional(),
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Nama pos alokasi wajib diisi.')
+      .max(60, 'Nama pos maksimal 60 karakter.'),
+    percentage: z
+      .number({ invalid_type_error: 'Persentase wajib berupa angka bulat.' })
+      .int('Persentase wajib bilangan bulat.')
+      .min(1, 'Persentase minimal 1%.')
+      .max(100, 'Persentase maksimal 100%.'),
+    wallet_id: z.string().uuid('Dompet tertaut tidak valid.').nullable().optional(),
+    color: z
+      .string()
+      .trim()
+      .regex(/^#[0-9A-Fa-f]{6}$/, 'Warna pos tidak valid.')
+      .default('#2B5400'),
+    note: z.string().trim().max(200, 'Catatan maksimal 200 karakter.').default(''),
+    sort_order: z.number().int().min(0).max(100).optional(),
+  })
+  .strict();
+
+export const deleteAllocationRuleSchema = z
+  .object({
+    id: z.string().uuid('ID pos alokasi tidak valid.'),
+  })
+  .strict();
+
+export const applyPresetAllocationSchema = z
+  .object({
+    preset: z.enum(['50-30-20', '60-20-20']),
   })
   .strict();

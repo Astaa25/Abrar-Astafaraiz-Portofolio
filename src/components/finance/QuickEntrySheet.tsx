@@ -38,6 +38,7 @@ interface QuickEntrySheetProps {
   wallets: FinanceWalletWithBalance[];
   categories: FinanceCategoryRow[];
   initialMode?: QuickEntryMode;
+  initialDate?: string;
   editingTransaction?: Extract<FinanceActivityItem, { entry_kind: 'transaction' }> | null;
 }
 
@@ -48,12 +49,14 @@ function QuickEntryFormBody({
   activeWallets,
   categories,
   initialMode,
+  initialDate,
   editingTransaction,
 }: {
   onClose: () => void;
   activeWallets: FinanceWalletWithBalance[];
   categories: FinanceCategoryRow[];
   initialMode: QuickEntryMode;
+  initialDate?: string;
   editingTransaction: Extract<FinanceActivityItem, { entry_kind: 'transaction' }> | null;
 }) {
   const { success, error } = useToast();
@@ -77,7 +80,7 @@ function QuickEntryFormBody({
     () => editingTransaction?.category_id || ''
   );
   const [date, setDate] = useState(
-    () => editingTransaction?.date || getJakartaTodayISO()
+    () => editingTransaction?.date || initialDate || getJakartaTodayISO()
   );
   const [note, setNote] = useState(() => editingTransaction?.note || '');
 
@@ -501,6 +504,7 @@ export function QuickEntrySheet({
   wallets,
   categories,
   initialMode = 'expense',
+  initialDate,
   editingTransaction = null,
 }: QuickEntrySheetProps) {
   const activeWallets = useMemo(
@@ -509,7 +513,7 @@ export function QuickEntrySheet({
   );
 
   const isEditingOpening = editingTransaction?.transaction_type === 'opening';
-  const formKey = `${editingTransaction?.id || 'new'}-${initialMode}-${isOpen ? 'open' : 'closed'}`;
+  const formKey = `${editingTransaction?.id || 'new'}-${initialMode}-${initialDate || 'today'}-${isOpen ? 'open' : 'closed'}`;
 
   return (
     <Modal
@@ -541,6 +545,7 @@ export function QuickEntrySheet({
           activeWallets={activeWallets}
           categories={categories}
           initialMode={initialMode}
+          initialDate={initialDate}
           editingTransaction={editingTransaction}
         />
       )}
