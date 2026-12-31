@@ -88,9 +88,15 @@ export function ImageUploadField({
       return;
     }
 
-    const isImageByExt = /\.(jpe?g|png|webp|gif|svg|ico)$/i.test(file.name);
+    const isSvg = /\.svgz?$/i.test(file.name) || file.type.toLowerCase().includes('svg');
+    if (isSvg) {
+      showError('File SVG tidak diizinkan demi keamanan. Gunakan JPG, PNG, WebP, GIF, atau ICO.');
+      return;
+    }
+
+    const isImageByExt = /\.(jpe?g|png|webp|gif|ico)$/i.test(file.name);
     if (!file.type.startsWith('image/') && !isImageByExt) {
-      showError('Harap pilih file gambar (JPG, PNG, WebP, SVG, ICO).');
+      showError('Harap pilih file gambar (JPG, PNG, WebP, GIF, ICO).');
       return;
     }
 
@@ -107,13 +113,14 @@ export function ImageUploadField({
 
       const res = await fetch('/api/upload', {
         method: 'POST',
+        credentials: 'same-origin',
         body: formData,
       });
 
       const data = await res.json();
       if (!res.ok) {
-        if (res.status === 400) {
-          showError(data.error || 'Format atau ukuran file tidak valid.');
+        if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 413) {
+          showError(data.error || 'Unggah foto ditolak oleh server.');
           return;
         }
         throw new Error(data.error || 'Gagal mengunggah foto');
@@ -169,7 +176,7 @@ export function ImageUploadField({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*,.ico,.svg,.png,.jpg,.jpeg,.webp"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/x-icon,.ico,.png,.jpg,.jpeg,.webp,.gif"
         className="hidden"
         onClick={(e) => e.stopPropagation()}
         onChange={(e) => {
@@ -224,7 +231,7 @@ export function ImageUploadField({
                   Klik untuk unggah atau seret foto ke sini
                 </p>
                 <p className="text-[11px] text-[#5B5954] dark:text-[#8C8C99] mt-0.5">
-                  Mendukung JPG, PNG, WebP, SVG (Maks. 8MB)
+                  Mendukung JPG, PNG, WebP, GIF, ICO (Maks. 8MB)
                 </p>
               </div>
             </>

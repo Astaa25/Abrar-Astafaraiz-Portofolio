@@ -1,11 +1,12 @@
 import crypto from 'crypto';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
 import { DataService } from '@/services/data-service';
 import { ServerDataService } from '@/services/server-data-service';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/lib/auth/require-admin';
 import {
   Achievement,
   Experience,
@@ -23,15 +24,18 @@ export async function GET() {
         'Cache-Control': 'no-store, no-cache, max-age=0, must-revalidate',
       },
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.stack || err.message : String(err) },
+      { error: 'Gagal memuat konten publik.' },
       { status: 500 }
     );
   }
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     if (!body) {
@@ -263,9 +267,9 @@ export async function POST(req: Request) {
       success: true,
       message: 'Konten berhasil diperbarui dan disinkronkan ke Supabase secara langsung.',
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal menyimpan konten ke server' },
+      { error: 'Gagal menyimpan konten ke server.' },
       { status: 500 }
     );
   }

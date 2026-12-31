@@ -2070,6 +2070,7 @@ function saveToStorage(store: ContentStoreState, skipRemoteSync = false) {
         // Sync immediately to server disk via /api/content
         fetch('/api/content', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(store),
         }).catch(() => {});
@@ -2085,7 +2086,23 @@ export class DataService {
    * Updates in-memory store on server from /api/content sync
    */
   static syncFromServerStore(store: ContentStoreState) {
-    memoryStore = store;
+    memoryStore = {
+      ...memoryStore,
+      ...store,
+      published: {
+        ...memoryStore.published,
+        ...(store.published || {}),
+      },
+      draft: {
+        ...memoryStore.draft,
+        ...(store.draft || store.published || {}),
+      },
+      logs: Array.isArray(store.logs) ? store.logs : memoryStore.logs || [],
+      versionCount:
+        typeof store.versionCount === 'number'
+          ? store.versionCount
+          : memoryStore.versionCount || 1,
+    };
   }
 
   /**
@@ -2142,6 +2159,7 @@ export class DataService {
       try {
         const res = await fetch('/api/content', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(store),
         });
@@ -2637,6 +2655,9 @@ export class DataService {
       metadata: metadata || null,
       created_at: new Date().toISOString(),
     };
+    if (!Array.isArray(store.logs)) {
+      store.logs = [];
+    }
     store.logs.unshift(newLog);
     // Keep last 100 logs
     if (store.logs.length > 100) {

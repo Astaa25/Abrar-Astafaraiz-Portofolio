@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import { Database, CheckCircle2, AlertCircle, RefreshCw, Key, ExternalLink, X, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/components/feedback/ToastContext';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { DataService } from '@/services/data-service';
 
 interface SupabaseStatus {
@@ -20,12 +19,6 @@ interface SupabaseStatus {
     achievements: number;
     experiences: number;
   };
-  env?: {
-    hasUrl: boolean;
-    hasAnonKey: boolean;
-    hasServiceRole: boolean;
-    url: string;
-  };
 }
 
 export function SupabaseSyncModal() {
@@ -33,20 +26,15 @@ export function SupabaseSyncModal() {
   const [status, setStatus] = useState<SupabaseStatus | null>(null);
   const [loading, setLoading] = useState(false);
   const [syncing, setSyncing] = useState(false);
-  const [savingConfig, setSavingConfig] = useState(false);
   const [activeTab, setActiveTab] = useState<'status' | 'config'>('status');
-
-  // Form states
-  const [url, setUrl] = useState('');
-  const [anonKey, setAnonKey] = useState('');
-  const [serviceRoleKey, setServiceRoleKey] = useState('');
 
   const { success, error } = useToast();
 
   const fetchStatus = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/admin/supabase');
+      const res = await fetch('/api/admin/supabase', { credentials: 'same-origin' });
+      if (!res.ok) return;
       const data = await res.json();
       setStatus(data);
       if (!data.configured) {
@@ -61,10 +49,10 @@ export function SupabaseSyncModal() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/supabase')
-      .then((res) => res.json())
+    fetch('/api/admin/supabase', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!active) return;
+        if (!active || !data) return;
         setStatus(data);
         if (!data.configured) {
           setActiveTab('config');
@@ -83,6 +71,7 @@ export function SupabaseSyncModal() {
     try {
       const res = await fetch('/api/admin/supabase', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(DataService.getDraftContent()),
       });
@@ -97,39 +86,6 @@ export function SupabaseSyncModal() {
       error('Gagal menghubungi server untuk sinkronisasi.');
     } finally {
       setSyncing(false);
-    }
-  };
-
-  const handleSaveConfig = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!url.trim() || !anonKey.trim()) {
-      error('Project URL dan Anon Key wajib diisi!');
-      return;
-    }
-
-    setSavingConfig(true);
-    try {
-      const res = await fetch('/api/admin/supabase', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          url: url.trim(),
-          anonKey: anonKey.trim(),
-          serviceRoleKey: serviceRoleKey.trim() || undefined,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        success('Kredensial Supabase berhasil disimpan!');
-        setActiveTab('status');
-        fetchStatus();
-      } else {
-        error(data.error || 'Gagal menyimpan kredensial.');
-      }
-    } catch {
-      error('Terjadi kesalahan saat menyimpan kredensial.');
-    } finally {
-      setSavingConfig(false);
     }
   };
 
@@ -339,61 +295,33 @@ export function SupabaseSyncModal() {
               </div>
             )}
 
-            {/* Tab 2: Config Keys */}
+            {/* Tab 2: Config Guide (Read-Only, No Env File Write Over HTTP) */}
             {activeTab === 'config' && (
-              <form onSubmit={handleSaveConfig} className="space-y-3.5">
-                <div className="p-3 rounded-2xl bg-[#F7F5FF] dark:bg-[#1A1624] border border-[#E6E0F1] dark:border-[#3B334D] text-xs text-[#706981] dark:text-[#A096B5] flex items-center justify-between">
-                  <span>Dapatkan URL & API Key dari Supabase Project:</span>
+              <div className="space-y-3.5 text-xs text-[#5B5954] dark:text-[#B7B7C2]">
+                <div className="p-3.5 rounded-2xl bg-[#F4F1EA] dark:bg-[#0B0B0F] border border-[#DCD6C8] dark:border-[#252532] flex items-center justify-between gap-2">
+                  <span>Konfigurasi kunci API dikelola langsung lewat server environment:</span>
                   <a
                     href="https://supabase.com/dashboard"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#7966D9] dark:text-[#B7A7FF] font-bold hover:underline"
+                    className="inline-flex items-center gap-1 text-[#2B5400] dark:text-[#C8FF3D] font-bold hover:underline shrink-0"
                   >
                     <span>Supabase Dashboard</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
 
-                <Input
-                  label="Project URL (NEXT_PUBLIC_SUPABASE_URL)"
-                  placeholder="https://xyzabcdefghijklm.supabase.co"
-                  value={url}
-                  onChange={(e) => setUrl(e.target.value)}
-                  required
-                />
-
-                <Input
-                  label="Anon / Public API Key (NEXT_PUBLIC_SUPABASE_ANON_KEY)"
-                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-                  type="password"
-                  value={anonKey}
-                  onChange={(e) => setAnonKey(e.target.value)}
-                  required
-                />
-
-                <Input
-                  label="Service Role Key (Opsional - SUPABASE_SERVICE_ROLE_KEY)"
-                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-                  type="password"
-                  value={serviceRoleKey}
-                  onChange={(e) => setServiceRoleKey(e.target.value)}
-                  helperText="Direkomendasikan agar sinkronisasi admin ke database PostgreSQL dapat berjalan tanpa hambatan RLS."
-                />
-
-                <div className="flex justify-end gap-2 pt-2">
-                  <Button
-                    type="submit"
-                    variant="admin-primary"
-                    size="md"
-                    isLoading={savingConfig}
-                    leftIcon={<CheckCircle2 className="w-4 h-4" />}
-                    className="font-bold text-xs px-5"
-                  >
-                    Simpan Kredensial & Hubungkan
-                  </Button>
+                <div className="p-3.5 rounded-2xl bg-[#14141B] text-[#F2F2EE] font-mono text-[11px] space-y-1 overflow-x-auto border border-[#252532]">
+                  <div className="text-[#C8FF3D]"># Set di .env.local atau Vercel Environment Variables:</div>
+                  <div>NEXT_PUBLIC_SUPABASE_URL=https://&lt;project-ref&gt;.supabase.co</div>
+                  <div>NEXT_PUBLIC_SUPABASE_ANON_KEY=&lt;anon-key&gt;</div>
+                  <div>SUPABASE_SERVICE_ROLE_KEY=&lt;service-role-key&gt;</div>
                 </div>
-              </form>
+
+                <p className="leading-relaxed text-[11px]">
+                  Demi keamanan, penulisan kredensial ke <code>.env.local</code> melalui HTTP dinonaktifkan. Simpan kunci langsung pada environment server lalu jalankan ulang aplikasi.
+                </p>
+              </div>
             )}
           </div>
         </div>

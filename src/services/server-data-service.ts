@@ -62,8 +62,8 @@ export class ServerDataService {
             await Promise.allSettled([
               supabase.from('skills').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
               supabase.from('projects').select('*').eq('is_visible', true).eq('publication_status', 'published').order('sort_order', { ascending: true }),
-              supabase.from('achievements').select('*').order('sort_order', { ascending: true }),
-              supabase.from('experiences').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
+              supabase.from('achievements').select('*').eq('is_visible', true).eq('publication_status', 'published').order('sort_order', { ascending: true }),
+              supabase.from('experiences').select('*').eq('is_visible', true).eq('publication_status', 'published').order('sort_order', { ascending: true }),
               supabase.from('social_links').select('*').eq('is_visible', true).order('sort_order', { ascending: true }),
               supabase.from('section_settings').select('*').order('sort_order', { ascending: true }),
               supabase.from('site_settings').select('*'),

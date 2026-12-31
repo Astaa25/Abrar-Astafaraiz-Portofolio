@@ -4,6 +4,7 @@ import path from 'path';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/lib/auth/require-admin';
 import { DataService } from '@/services/data-service';
 import { Achievement } from '@/types/database';
 import { WebsiteContent } from '@/types/content';
@@ -76,7 +77,10 @@ function revalidatePortfolioPaths() {
   } catch {}
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const supabase = createAdminClient();
     if (supabase) {
@@ -110,15 +114,18 @@ export async function GET() {
         },
       }
     );
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal memuat daftar sertifikat.' },
+      { error: 'Gagal memuat daftar sertifikat.' },
       { status: 500 }
     );
   }
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     const item = body?.achievement || body;
@@ -184,7 +191,7 @@ export async function POST(req: NextRequest) {
       if (sbError) {
         console.error('Supabase achievement upsert error:', sbError);
         return NextResponse.json(
-          { error: `Gagal menyimpan ke Supabase: ${sbError.message}` },
+          { error: 'Gagal menyimpan sertifikat ke database.' },
           { status: 500 }
         );
       }
@@ -208,15 +215,18 @@ export async function POST(req: NextRequest) {
       supabaseSaved,
       achievement: payload,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal menyimpan sertifikat.' },
+      { error: 'Gagal menyimpan sertifikat.' },
       { status: 500 }
     );
   }
 }
 
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     let id = req.nextUrl.searchParams.get('id')?.trim() || '';
     if (!id) {
@@ -237,7 +247,7 @@ export async function DELETE(req: NextRequest) {
       if (sbError) {
         console.error('Supabase achievement delete error:', sbError);
         return NextResponse.json(
-          { error: `Gagal menghapus sertifikat di Supabase: ${sbError.message}` },
+          { error: 'Gagal menghapus sertifikat di database.' },
           { status: 500 }
         );
       }
@@ -252,9 +262,9 @@ export async function DELETE(req: NextRequest) {
       supabaseDeleted,
       deletedId: id,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal menghapus sertifikat.' },
+      { error: 'Gagal menghapus sertifikat.' },
       { status: 500 }
     );
   }

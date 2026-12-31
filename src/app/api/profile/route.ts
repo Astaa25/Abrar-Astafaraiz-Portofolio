@@ -1,8 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/lib/auth/require-admin';
 import { DataService, INITIAL_PROFILE } from '@/services/data-service';
 import { ServerDataService } from '@/services/server-data-service';
 
@@ -10,15 +11,18 @@ export async function GET() {
   try {
     const content = await ServerDataService.getPublishedContent();
     return NextResponse.json(content.profile || INITIAL_PROFILE);
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal memuat profil' },
+      { error: 'Gagal memuat profil.' },
       { status: 500 }
     );
   }
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     const profile = body.profile || body;
@@ -75,7 +79,11 @@ export async function POST(req: Request) {
         fs.mkdirSync(dataDir, { recursive: true });
       }
       const filePath = path.join(dataDir, 'published-content.json');
-      let currentFileContent: any = {};
+      let currentFileContent: {
+        published?: Record<string, unknown>;
+        draft?: Record<string, unknown>;
+        [key: string]: unknown;
+      } = {};
       if (fs.existsSync(filePath)) {
         try {
           currentFileContent = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -119,9 +127,9 @@ export async function POST(req: Request) {
       profile: profilePayload,
       message: 'Profil dan foto berhasil diperbarui!',
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal memperbarui profil' },
+      { error: 'Gagal memperbarui profil.' },
       { status: 500 }
     );
   }

@@ -1,24 +1,28 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
 import { DataService, INITIAL_SETTINGS } from '@/services/data-service';
 import { ServerDataService } from '@/services/server-data-service';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/lib/auth/require-admin';
 
 export async function GET() {
   try {
     const content = await ServerDataService.getPublishedContent();
     return NextResponse.json(content.settings || INITIAL_SETTINGS);
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal memuat pengaturan' },
+      { error: 'Gagal memuat pengaturan.' },
       { status: 500 }
     );
   }
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     if (!body) {
@@ -76,7 +80,11 @@ export async function POST(req: Request) {
         fs.mkdirSync(dataDir, { recursive: true });
       }
       const filePath = path.join(dataDir, 'published-content.json');
-      let currentFileContent: any = {};
+      let currentFileContent: {
+        published?: Record<string, unknown>;
+        draft?: Record<string, unknown>;
+        [key: string]: unknown;
+      } = {};
       if (fs.existsSync(filePath)) {
         try {
           currentFileContent = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -166,9 +174,9 @@ export async function POST(req: Request) {
       settings: updatedSettings,
       message: 'Pengaturan berhasil disimpan!',
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal menyimpan pengaturan' },
+      { error: 'Gagal menyimpan pengaturan.' },
       { status: 500 }
     );
   }

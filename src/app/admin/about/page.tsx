@@ -149,6 +149,7 @@ export default function AdminAboutPage() {
 
     const res = await fetch('/api/settings', {
       method: 'POST',
+      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ appearance: updatedAppearance }),
     });
@@ -176,14 +177,18 @@ export default function AdminAboutPage() {
         ...baseAppearance,
         fun_facts: funFacts,
       };
-      await fetch('/api/settings', {
+      const setRes = await fetch('/api/settings', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           about_highlights: highlights,
           appearance: updatedAppearance,
         }),
       });
+      if (!setRes.ok) {
+        throw new Error('Gagal menyimpan pengaturan About ke server.');
+      }
       setAppearance(updatedAppearance);
       DataService.updateDraftSettings('appearance', updatedAppearance);
 

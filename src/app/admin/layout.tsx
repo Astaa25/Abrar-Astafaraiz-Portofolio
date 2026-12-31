@@ -112,6 +112,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       if (res.success) {
         fetch('/api/admin/supabase', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(DataService.getDraftContent()),
         }).catch(() => {});
