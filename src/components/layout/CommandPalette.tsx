@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from '@/lib/theme/theme-context';
 import { Project, SectionSetting } from '@/types/database';
+import { smoothScrollToSection, smoothScrollToTop } from '@/lib/utils/smooth-scroll';
 import {
   Search,
   Hash,
@@ -59,9 +60,7 @@ export function CommandPalette({
     const navigateToSection = (sectionKey: string) => {
       onClose();
       if (pathname === '/' || pathname === '/preview') {
-        const el = document.getElementById(sectionKey);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+        if (smoothScrollToSection(sectionKey, { updateHistory: 'push' })) {
           return;
         }
       }
@@ -121,7 +120,7 @@ export function CommandPalette({
         icon: <ArrowUp className="w-4 h-4 text-[var(--pub-accent-text)]" aria-hidden="true" />,
         onSelect: () => {
           onClose();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          smoothScrollToTop({ updateHistory: 'replace' });
         },
       },
     ];

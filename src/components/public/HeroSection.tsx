@@ -14,6 +14,7 @@ import {
 } from 'framer-motion';
 import { CoverPhotoItem, Profile, Project } from '@/types/database';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { smoothScrollToSection } from '@/lib/utils/smooth-scroll';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -233,6 +234,13 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   href={profile.primary_cta_target || '#projects'}
+                  onClick={(e) => {
+                    const target = profile.primary_cta_target || '#projects';
+                    if (target.startsWith('#')) {
+                      e.preventDefault();
+                      smoothScrollToSection(target, { updateHistory: 'push' });
+                    }
+                  }}
                   className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-[var(--pub-accent)] hover:bg-[var(--pub-accent-hover)] text-[var(--pub-accent-ink)] transition-colors cursor-pointer"
                 >
                   <FolderGit2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -243,6 +251,13 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   href={profile.secondary_cta_target || '#contact'}
+                  onClick={(e) => {
+                    const target = profile.secondary_cta_target || '#contact';
+                    if (target.startsWith('#')) {
+                      e.preventDefault();
+                      smoothScrollToSection(target, { updateHistory: 'push' });
+                    }
+                  }}
                   className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-[var(--pub-surface)] hover:bg-[var(--pub-surface-soft)] text-[var(--pub-text)] border border-[var(--pub-border-strong)] transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -384,6 +399,10 @@ export function HeroSection({ profile, projects = [], coverPhotos }: HeroSection
             <div className="mt-6 sm:mt-10 flex justify-center">
               <a
                 href="#showcase"
+                onClick={(e) => {
+                  e.preventDefault();
+                  smoothScrollToSection('showcase', { updateHistory: 'push' });
+                }}
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--pub-border)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] font-mono-tech text-[11px] text-[var(--pub-text-secondary)] hover:text-[var(--pub-text)] transition-colors"
               >
                 <span>Scroll to preview projects</span>

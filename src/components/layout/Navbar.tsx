@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from '@/lib/theme/theme-context';
@@ -8,6 +8,11 @@ import { Moon, Sun, Menu, X, Search } from 'lucide-react';
 import { Project, SectionSetting } from '@/types/database';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { CommandPalette } from '@/components/layout/CommandPalette';
+import {
+  PROGRAMMATIC_SCROLL_EVENT,
+  isProgrammaticScrollActive,
+  smoothScrollToSection,
+} from '@/lib/utils/smooth-scroll';
 
 interface NavbarProps {
   sections: SectionSetting[];
@@ -52,37 +57,88 @@ export function Navbar({
   }, []);
 
   // Track scroll position & active section on home
+  const hashSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
-
-      if (!isHomePage) return;
-
-      const scrollPos = window.scrollY + 150;
-      const sectionElements = sections.map((s) => document.getElementById(s.section_key));
-
-      for (let i = sectionElements.length - 1; i >= 0; i--) {
-        const el = sectionElements[i];
-        if (el && el.offsetTop <= scrollPos) {
-          const currentKey = sections[i].section_key;
-          setActiveSection(currentKey);
-
-          if (typeof window !== 'undefined' && window.location.pathname === '/') {
-            const currentHash = window.location.hash.replace('#', '');
-            if (currentHash !== currentKey && currentKey !== 'hero') {
-              history.replaceState(null, '', `#${currentKey}`);
-            } else if (currentKey === 'hero' && currentHash) {
-              history.replaceState(null, '', window.location.pathname);
-            }
-          }
-          break;
-        }
+    const handleProgrammaticNav = (e: Event) => {
+      const custom = e as CustomEvent<{ sectionKey?: string }>;
+      if (custom.detail?.sectionKey) {
+        setActiveSection(custom.detail.sectionKey);
       }
     };
 
+    window.addEventListener(PROGRAMMATIC_SCROLL_EVENT, handleProgrammaticNav);
+    return () => {
+      window.removeEventListener(PROGRAMMATIC_SCROLL_EVENT, handleProgrammaticNav);
+    };
+  }, []);
+
+  useEffect(() => {
+    const syncUrlHashDebounced = (currentKey: string) => {
+      if (hashSyncTimerRef.current) {
+        clearTimeout(hashSyncTimerRef.current);
+      }
+      hashSyncTimerRef.current = setTimeout(() => {
+        if (
+          typeof window === 'undefined' ||
+          window.location.pathname !== '/' ||
+          isProgrammaticScrollActive()
+        ) {
+          return;
+        }
+        const currentHash = window.location.hash.replace('#', '');
+        if (currentKey !== 'hero' && currentHash !== currentKey) {
+          history.replaceState(null, '', `#${currentKey}`);
+        } else if (currentKey === 'hero' && currentHash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }, 180);
+    };
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 16);
+
+      if (!isHomePage || isProgrammaticScrollActive()) return;
+
+      let matchedKey = sections[0]?.section_key || 'hero';
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const key = sections[i].section_key;
+        const el = document.getElementById(key);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= 160) {
+            matchedKey = key;
+            break;
+          }
+        }
+      }
+
+      setActiveSection(matchedKey);
+      syncUrlHashDebounced(matchedKey);
+    };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (hashSyncTimerRef.current) {
+        clearTimeout(hashSyncTimerRef.current);
+      }
+    };
   }, [sections, isHomePage]);
+
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, sectionKey: string) => {
+      if (!isHomePage) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+      e.preventDefault();
+      setMobileMenuOpen(false);
+      setActiveSection(sectionKey);
+      smoothScrollToSection(sectionKey, { updateHistory: 'push' });
+    },
+    [isHomePage]
+  );
 
   const handleClosePalette = useCallback(() => {
     setPaletteOpen(false);
@@ -104,6 +160,7 @@ export function Navbar({
             {/* Compact Brand Identity */}
             <Link
               href={isHomePage ? '#hero' : '/'}
+              onClick={(e) => handleNavClick(e, 'hero')}
               className="flex items-center gap-2 sm:gap-2.5 min-w-0 group focus:outline-none"
             >
               {siteLogoUrl ? (
@@ -143,6 +200,7 @@ export function Navbar({
                   <Link
                     key={item.id}
                     href={href}
+                    onClick={(e) => handleNavClick(e, item.section_key)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 ${
                       isActive
                         ? 'text-[var(--pub-text)] bg-[var(--pub-surface)] border border-[var(--pub-border)]'
@@ -214,7 +272,7 @@ export function Navbar({
                     <Link
                       key={item.id}
                       href={href}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => handleNavClick(e, item.section_key)}
                       className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center justify-between ${
                         isActive
                           ? 'bg-[var(--pub-accent-soft)] text-[var(--pub-text)] font-semibold'

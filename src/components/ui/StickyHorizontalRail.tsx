@@ -39,17 +39,25 @@ export function HorizontalRailCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const metricsRef = useRef({ left: 0, width: 420 });
+  const [metrics, setMetrics] = useState({ left: 0, width: 420, measured: false });
 
   useEffect(() => {
     const el = cardRef.current;
     if (!el) return;
 
     const measure = () => {
-      metricsRef.current = {
-        left: el.offsetLeft,
-        width: el.offsetWidth || 420,
-      };
+      const nextLeft = el.offsetLeft;
+      const nextWidth = el.offsetWidth || 420;
+      setMetrics((prev) => {
+        if (
+          prev.measured &&
+          Math.abs(prev.left - nextLeft) <= 1 &&
+          Math.abs(prev.width - nextWidth) <= 1
+        ) {
+          return prev;
+        }
+        return { left: nextLeft, width: nextWidth, measured: true };
+      });
     };
 
     measure();
@@ -60,22 +68,27 @@ export function HorizontalRailCard({
       ro.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [ctx?.overflowPx, ctx?.viewportWidth]);
+  }, [ctx?.enableStickyScroll, ctx?.overflowPx, ctx?.viewportWidth]);
 
   // Compute smooth per-card visibility (0..1) as the rail glides sideways
   const computeVisibility = (progress: number): number => {
-    if (!ctx || !ctx.enableStickyScroll || ctx.overflowPx <= 0 || ctx.viewportWidth <= 0) {
+    if (
+      !ctx ||
+      !ctx.enableStickyScroll ||
+      !metrics.measured ||
+      ctx.overflowPx <= 0 ||
+      ctx.viewportWidth <= 0
+    ) {
       return 1;
     }
-    const { left, width } = metricsRef.current;
     const shift = progress * ctx.overflowPx;
-    const visLeft = left - shift;
-    const visRight = left + width - shift;
+    const visLeft = metrics.left - shift;
+    const visRight = metrics.left + metrics.width - shift;
     const overlap = Math.max(
       0,
       Math.min(visRight, ctx.viewportWidth) - Math.max(visLeft, 0)
     );
-    const threshold = Math.max(120, Math.min(width * 0.72, ctx.viewportWidth * 0.52));
+    const threshold = Math.max(100, Math.min(metrics.width * 0.65, ctx.viewportWidth * 0.45));
     return Math.min(1, Math.max(0, overlap / threshold));
   };
 
@@ -86,42 +99,35 @@ export function HorizontalRailCard({
   const opacity = useTransform(sourceProgress, (p) => {
     if (prefersReducedMotion || !ctx?.enableStickyScroll) return 1;
     const v = computeVisibility(p);
-    // Smooth cubic curve so cards fade out gently near viewport edges and pop crisp inside
     const eased = v * v * (3 - 2 * v);
-    return 0.14 + eased * 0.86;
+    return 0.32 + eased * 0.68;
   });
 
   const scale = useTransform(sourceProgress, (p) => {
     if (prefersReducedMotion || !ctx?.enableStickyScroll) return 1;
     const v = computeVisibility(p);
     const eased = v * v * (3 - 2 * v);
-    return 0.91 + eased * 0.09;
+    return 0.94 + eased * 0.06;
   });
 
   const y = useTransform(sourceProgress, (p) => {
     if (prefersReducedMotion || !ctx?.enableStickyScroll) return 0;
     const v = computeVisibility(p);
     const eased = v * v * (3 - 2 * v);
-    return (1 - eased) * 26;
+    return (1 - eased) * 16;
   });
 
   if (!ctx?.enableStickyScroll || prefersReducedMotion) {
     return (
-      <motion.div
-        ref={cardRef}
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
-        className={className}
-      >
+      <div key="flow-rail-card" ref={cardRef} className={className}>
         {children}
-      </motion.div>
+      </div>
     );
   }
 
   return (
     <motion.div
+      key="sticky-rail-card"
       ref={cardRef}
       style={{ opacity, scale, y }}
       className={`will-change-transform ${className}`}
@@ -313,7 +319,7 @@ export function StickyHorizontalRail({
               <motion.div
                 ref={trackRef}
                 style={enableStickyScroll ? { x } : undefined}
-                className="flex items-stretch gap-3.5 sm:gap-5 w-max pr-4 sm:pr-6 lg:pr-0 will-change-transform"
+                className="relative flex items-stretch gap-3.5 sm:gap-5 w-max pr-4 sm:pr-6 lg:pr-0 will-change-transform"
               >
                 {children}
               </motion.div>

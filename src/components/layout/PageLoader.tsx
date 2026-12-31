@@ -62,6 +62,7 @@ export function PageLoader() {
           initial={{ y: 0, opacity: 1 }}
           exit={{
             y: '-100%',
+            pointerEvents: 'none',
             transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
           aria-hidden="true"

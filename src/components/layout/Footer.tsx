@@ -5,6 +5,7 @@ import { ArrowUp, Mail, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/ui/SocialIcons';
 import { SocialLink } from '@/types/database';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { smoothScrollToTop } from '@/lib/utils/smooth-scroll';
 
 interface FooterProps {
   socialLinks: SocialLink[];
@@ -24,7 +25,7 @@ export function Footer({
   siteLogoShape = 'rounded',
 }: FooterProps) {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollToTop({ updateHistory: 'replace' });
   };
 
   const getIcon = (name: string) => {

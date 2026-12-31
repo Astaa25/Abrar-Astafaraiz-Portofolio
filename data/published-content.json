@@ -1854,14 +1854,14 @@
         "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
         "achievement_date": "December 2026",
         "description": "Served as Mentor and Chief Organizer (Chair of the Organizing Committee) for the Study Group and Mentoring Web Development program at Politeknik Negeri Lhokseumawe (Cert. No. 093/II/KOMIT-PNL/XII/2026, December 14, 2026).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525950804-4nta8l.jpg",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "3e8bb423-2e8d-4322-8e55-0e8ef683ad1a",
@@ -1869,14 +1869,14 @@
         "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
         "achievement_date": "June 2026",
         "description": "Served as an Organizing Committee member for the KOMIT Tech Class Series 2026 \"Bangun Web Profesional dengan Laravel\" at Politeknik Negeri Lhokseumawe (Cert. No. 007/II/KOMIT-PNL/VI/2026, June 26, 2026).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525967735-ec6dnc.jpg",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "c3a91e44-5b21-4d8a-9c31-2f7b4e81d303",
@@ -1884,14 +1884,14 @@
         "organizer": "HIMATIK, Politeknik Negeri Lhokseumawe",
         "achievement_date": "May 2025",
         "description": "Completed the Integrated Basic Leadership Training (Pelatihan Dasar Kepemimpinan Terpadu / PDKT) of the Information and Communication Technology Department for the 2024/2025 term (Cert. No. 1748/PL20.6.6/KM.00.01/2025, May 23–25, 2025).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525863099-dptz18.png",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d4b02f55-6c32-4e9b-8d42-3a8c5f92e404",
@@ -1899,14 +1899,14 @@
         "organizer": "Politeknik Negeri Lhokseumawe",
         "achievement_date": "August 2024",
         "description": "Completed the 2024 New Student Campus Life Introduction (PKKMB) for the Bachelor of Applied Science (D-IV) in Informatics Engineering under the theme \"Menuju Generasi Emas yang Beretika, Inovatif dan Kreatif Melalui Peradaban Kampus yang Berdaya Saing Global\" (Cert. No. 5045/PL/KM.01/2024, August 26–29, 2024).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525930872-ydoymq.jpg",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 4,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d7aa6b76-0bba-448e-a627-2a8eaf388ff8",
@@ -1920,8 +1920,8 @@
         "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "0e41087f-7c84-4cba-85e7-842686190fcf",
@@ -1935,8 +1935,8 @@
         "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "67aac165-ff0f-400e-8600-ef7f8f09556d",
@@ -1950,8 +1950,8 @@
         "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "4b7f8a12-3c9e-4d5a-9b14-6e8f2a71c404",
@@ -1965,8 +1965,8 @@
         "sort_order": 8,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "5c8e9b23-4d0f-4e6b-8c25-7f9a3b82d505",
@@ -1980,8 +1980,8 @@
         "sort_order": 9,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d712e4f1-186e-4cf7-9cd1-8d44ea326c3e",
@@ -1995,8 +1995,8 @@
         "sort_order": 10,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "7e0a1d45-6f2b-4a8d-9e47-9b1c5d04f707",
@@ -2010,8 +2010,8 @@
         "sort_order": 11,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "b225ad82-f317-4005-bf05-12dfe820a5c6",
@@ -2025,8 +2025,8 @@
         "sort_order": 12,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "9f2c3e67-8a4d-4c0f-8a69-1d3e7f26b909",
@@ -2040,8 +2040,8 @@
         "sort_order": 13,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d4eeac4b-de4e-47d2-a16e-7a210f4fe3e7",
@@ -2055,13 +2055,13 @@
         "sort_order": 14,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       }
     ],
     "experiences": [
       {
-        "id": "32153a3a-6a30-4fbc-bb75-6944e4b56411",
+        "id": "f533dbff-6dc1-4b42-9a85-a24e3e9e7601",
         "position": "General Secretary",
         "organization": "Generasi Baru Indonesia (GenBI) Komisariat PNL",
         "start_date": "May 2026",
@@ -2073,55 +2073,55 @@
           "Coordinate workflow, timelines, and program reporting across all five strategic divisions.",
           "Architected and maintain the official GenBI Komisariat PNL web portal, RBAC CMS, e-voting, and QR attendance system."
         ],
+        "logo_path": null,
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "71967dc1-e0c9-49ca-9edf-2c7adc2ee0d7",
+        "id": "802bca14-3cf1-49b5-abca-6a754676f894",
         "position": "Secretary of Communication & Information Department (KOMINFO)",
         "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
-        "start_date": "January 2026",
-        "end_date": null,
-        "is_current": true,
+        "start_date": "Januari 2026",
+        "end_date": "November 2026",
+        "is_current": false,
         "description": "Oversee departmental documentation, editorial schedules, and digital communication workflows within HIMATIK PNL to keep student announcements and public branding structured and consistent.",
         "responsibilities": [
           "Coordinate publication calendars, creative briefs, and official correspondence for the KOMINFO department.",
           "Document departmental meetings, program evaluations, and creative asset archives.",
           "Support digital campaigns, event coverage, and student community information channels."
         ],
+        "logo_path": null,
         "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "85f3bf84-e429-49c7-81c9-1af065ccd648",
+        "id": "da2ae665-6eef-4c86-a2df-899a87f1203c",
         "position": "Secretary of Education Division",
         "organization": "Komunitas Mahasiswa IT (KOMIT)",
-        "start_date": "December 2025",
-        "end_date": null,
-        "is_current": true,
+        "start_date": "Januari 2025",
+        "end_date": "Desember 2026",
+        "is_current": false,
         "description": "Coordinate administrative planning, workshop schedules, and learning material documentation for KOMIT’s technical education programs and student peer-learning sessions.",
         "responsibilities": [
           "Plan and document technical study sessions, coding workshops, and curriculum roadmaps.",
           "Track participant attendance, feedback reports, and mentor coordination.",
           "Maintain structured internal guides and learning archives for community members."
         ],
+        "logo_path": null,
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "c84dbf09-a26c-4467-ba04-1e5f80959aba",
+        "id": "dcb85ba6-45be-459a-9e24-1b56de59ba75",
         "position": "Member Internship of Regeneration Division",
         "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
         "start_date": "September 2026",
@@ -2133,15 +2133,15 @@
           "Supported member engagement tracking and mentoring activities during the regeneration period.",
           "Collaborated with division officers to prepare event rundowns and post-event evaluations."
         ],
+        "logo_path": null,
         "sort_order": 4,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
+        "id": "ef776dcf-a3ed-4255-9daa-f29eec00820e",
         "position": "Member Internship of Infocom Division",
         "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
         "start_date": "July 2026",
@@ -2153,15 +2153,15 @@
           "Captured and organized photo/video documentation for internal and public events.",
           "Assisted in maintaining consistent visual branding across digital communication channels."
         ],
+        "logo_path": null,
         "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "29cfb7c2-cc8c-4bd7-8143-dbe403f37f4f",
+        "id": "be5fa29c-7e55-4388-860a-e863a0421b6a",
         "position": "Member of Communication & Information Department (KOMINFO)",
         "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
         "start_date": "June 2025",
@@ -2173,15 +2173,15 @@
           "Handled live documentation and publication coverage for departmental seminars and ceremonies.",
           "Collaborated across divisions to ensure timely and accurate information delivery."
         ],
+        "logo_path": null,
         "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "044a91d3-f57f-4e6f-a579-6369199de88f",
+        "id": "93b4ccc0-3737-4e7b-9304-8e4a2bf36973",
         "position": "Member of Education Division",
         "organization": "Komunitas Mahasiswa IT (KOMIT)",
         "start_date": "May 2025",
@@ -2193,12 +2193,12 @@
           "Assisted fellow students during web development and programming fundamentals clinics.",
           "Helped curate technical references and project-based learning resources for the community."
         ],
+        "logo_path": null,
         "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       }
     ],
     "socialLinks": [
@@ -4286,14 +4286,14 @@
         "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
         "achievement_date": "December 2026",
         "description": "Served as Mentor and Chief Organizer (Chair of the Organizing Committee) for the Study Group and Mentoring Web Development program at Politeknik Negeri Lhokseumawe (Cert. No. 093/II/KOMIT-PNL/XII/2026, December 14, 2026).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525950804-4nta8l.jpg",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "3e8bb423-2e8d-4322-8e55-0e8ef683ad1a",
@@ -4301,14 +4301,14 @@
         "organizer": "IT Student Community (KOMIT), Politeknik Negeri Lhokseumawe",
         "achievement_date": "June 2026",
         "description": "Served as an Organizing Committee member for the KOMIT Tech Class Series 2026 \"Bangun Web Profesional dengan Laravel\" at Politeknik Negeri Lhokseumawe (Cert. No. 007/II/KOMIT-PNL/VI/2026, June 26, 2026).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525967735-ec6dnc.jpg",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "c3a91e44-5b21-4d8a-9c31-2f7b4e81d303",
@@ -4316,14 +4316,14 @@
         "organizer": "HIMATIK, Politeknik Negeri Lhokseumawe",
         "achievement_date": "May 2025",
         "description": "Completed the Integrated Basic Leadership Training (Pelatihan Dasar Kepemimpinan Terpadu / PDKT) of the Information and Communication Technology Department for the 2024/2025 term (Cert. No. 1748/PL20.6.6/KM.00.01/2025, May 23–25, 2025).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525863099-dptz18.png",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d4b02f55-6c32-4e9b-8d42-3a8c5f92e404",
@@ -4331,14 +4331,14 @@
         "organizer": "Politeknik Negeri Lhokseumawe",
         "achievement_date": "August 2024",
         "description": "Completed the 2024 New Student Campus Life Introduction (PKKMB) for the Bachelor of Applied Science (D-IV) in Informatics Engineering under the theme \"Menuju Generasi Emas yang Beretika, Inovatif dan Kreatif Melalui Peradaban Kampus yang Berdaya Saing Global\" (Cert. No. 5045/PL/KM.01/2024, August 26–29, 2024).",
-        "image_path": null,
+        "image_path": "https://jgvfdetdjnofvmkqcpbk.supabase.co/storage/v1/object/public/portfolio-assets/achievements/1797525930872-ydoymq.jpg",
         "verification_url": null,
         "category": "Certificate",
         "sort_order": 4,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-17T16:35:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-17T16:37:40.18501+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d7aa6b76-0bba-448e-a627-2a8eaf388ff8",
@@ -4352,8 +4352,8 @@
         "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "0e41087f-7c84-4cba-85e7-842686190fcf",
@@ -4367,8 +4367,8 @@
         "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "67aac165-ff0f-400e-8600-ef7f8f09556d",
@@ -4382,8 +4382,8 @@
         "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "4b7f8a12-3c9e-4d5a-9b14-6e8f2a71c404",
@@ -4397,8 +4397,8 @@
         "sort_order": 8,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "5c8e9b23-4d0f-4e6b-8c25-7f9a3b82d505",
@@ -4412,8 +4412,8 @@
         "sort_order": 9,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d712e4f1-186e-4cf7-9cd1-8d44ea326c3e",
@@ -4427,8 +4427,8 @@
         "sort_order": 10,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "7e0a1d45-6f2b-4a8d-9e47-9b1c5d04f707",
@@ -4442,8 +4442,8 @@
         "sort_order": 11,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "b225ad82-f317-4005-bf05-12dfe820a5c6",
@@ -4457,8 +4457,8 @@
         "sort_order": 12,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "9f2c3e67-8a4d-4c0f-8a69-1d3e7f26b909",
@@ -4472,8 +4472,8 @@
         "sort_order": 13,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-16T16:50:00.000Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-16T16:56:56.230746+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       },
       {
         "id": "d4eeac4b-de4e-47d2-a16e-7a210f4fe3e7",
@@ -4487,13 +4487,13 @@
         "sort_order": 14,
         "is_visible": true,
         "publication_status": "published",
-        "created_at": "2026-12-15T14:50:55.037Z",
-        "updated_at": "2026-12-17T16:35:00.000Z"
+        "created_at": "2026-12-15T14:50:55.037+00:00",
+        "updated_at": "2026-12-17T16:49:44.21+00:00"
       }
     ],
     "experiences": [
       {
-        "id": "32153a3a-6a30-4fbc-bb75-6944e4b56411",
+        "id": "f533dbff-6dc1-4b42-9a85-a24e3e9e7601",
         "position": "General Secretary",
         "organization": "Generasi Baru Indonesia (GenBI) Komisariat PNL",
         "start_date": "May 2026",
@@ -4505,55 +4505,55 @@
           "Coordinate workflow, timelines, and program reporting across all five strategic divisions.",
           "Architected and maintain the official GenBI Komisariat PNL web portal, RBAC CMS, e-voting, and QR attendance system."
         ],
+        "logo_path": null,
         "sort_order": 1,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "71967dc1-e0c9-49ca-9edf-2c7adc2ee0d7",
+        "id": "802bca14-3cf1-49b5-abca-6a754676f894",
         "position": "Secretary of Communication & Information Department (KOMINFO)",
         "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
-        "start_date": "January 2026",
-        "end_date": null,
-        "is_current": true,
+        "start_date": "Januari 2026",
+        "end_date": "November 2026",
+        "is_current": false,
         "description": "Oversee departmental documentation, editorial schedules, and digital communication workflows within HIMATIK PNL to keep student announcements and public branding structured and consistent.",
         "responsibilities": [
           "Coordinate publication calendars, creative briefs, and official correspondence for the KOMINFO department.",
           "Document departmental meetings, program evaluations, and creative asset archives.",
           "Support digital campaigns, event coverage, and student community information channels."
         ],
+        "logo_path": null,
         "sort_order": 2,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "85f3bf84-e429-49c7-81c9-1af065ccd648",
+        "id": "da2ae665-6eef-4c86-a2df-899a87f1203c",
         "position": "Secretary of Education Division",
         "organization": "Komunitas Mahasiswa IT (KOMIT)",
-        "start_date": "December 2025",
-        "end_date": null,
-        "is_current": true,
+        "start_date": "Januari 2025",
+        "end_date": "Desember 2026",
+        "is_current": false,
         "description": "Coordinate administrative planning, workshop schedules, and learning material documentation for KOMIT’s technical education programs and student peer-learning sessions.",
         "responsibilities": [
           "Plan and document technical study sessions, coding workshops, and curriculum roadmaps.",
           "Track participant attendance, feedback reports, and mentor coordination.",
           "Maintain structured internal guides and learning archives for community members."
         ],
+        "logo_path": null,
         "sort_order": 3,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "c84dbf09-a26c-4467-ba04-1e5f80959aba",
+        "id": "dcb85ba6-45be-459a-9e24-1b56de59ba75",
         "position": "Member Internship of Regeneration Division",
         "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
         "start_date": "September 2026",
@@ -4565,15 +4565,15 @@
           "Supported member engagement tracking and mentoring activities during the regeneration period.",
           "Collaborated with division officers to prepare event rundowns and post-event evaluations."
         ],
+        "logo_path": null,
         "sort_order": 4,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "365b2f1e-c361-47b9-b534-fe0adbf170e3",
+        "id": "ef776dcf-a3ed-4255-9daa-f29eec00820e",
         "position": "Member Internship of Infocom Division",
         "organization": "UKM Improving English Club of Polytechnic (IECLOP)",
         "start_date": "July 2026",
@@ -4585,15 +4585,15 @@
           "Captured and organized photo/video documentation for internal and public events.",
           "Assisted in maintaining consistent visual branding across digital communication channels."
         ],
+        "logo_path": null,
         "sort_order": 5,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "29cfb7c2-cc8c-4bd7-8143-dbe403f37f4f",
+        "id": "be5fa29c-7e55-4388-860a-e863a0421b6a",
         "position": "Member of Communication & Information Department (KOMINFO)",
         "organization": "Himpunan Mahasiswa Teknologi Informasi dan Komputer (HIMATIK) PNL",
         "start_date": "June 2025",
@@ -4605,15 +4605,15 @@
           "Handled live documentation and publication coverage for departmental seminars and ceremonies.",
           "Collaborated across divisions to ensure timely and accurate information delivery."
         ],
+        "logo_path": null,
         "sort_order": 6,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       },
       {
-        "id": "044a91d3-f57f-4e6f-a579-6369199de88f",
+        "id": "93b4ccc0-3737-4e7b-9304-8e4a2bf36973",
         "position": "Member of Education Division",
         "organization": "Komunitas Mahasiswa IT (KOMIT)",
         "start_date": "May 2025",
@@ -4625,12 +4625,12 @@
           "Assisted fellow students during web development and programming fundamentals clinics.",
           "Helped curate technical references and project-based learning resources for the community."
         ],
+        "logo_path": null,
         "sort_order": 7,
         "is_visible": true,
         "publication_status": "published",
-        "logo_path": null,
-        "created_at": "2026-12-14T18:27:06.971Z",
-        "updated_at": "2026-12-14T18:27:06.971Z"
+        "created_at": "2026-12-17T16:49:46.008198+00:00",
+        "updated_at": "2026-12-17T16:49:45.847+00:00"
       }
     ],
     "socialLinks": [
@@ -4862,5 +4862,6 @@
         }
       ]
     }
-  }
+  },
+  "lastPublishedAt": "2026-12-31T07:24:45.180Z"
 }

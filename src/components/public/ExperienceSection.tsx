@@ -66,23 +66,34 @@ function parseExperienceDate(dateStr?: string | null): ParsedDate {
 
   const parts = dateStr.trim().split(/\s+/);
   let month = 1;
+  let hasMonth = false;
   let year = new Date().getFullYear();
+  let hasYear = false;
 
   for (const part of parts) {
     const clean = part.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (MONTH_MAP[clean]) {
       month = MONTH_MAP[clean];
+      hasMonth = true;
     } else if (/^\d{4}$/.test(clean)) {
       year = parseInt(clean, 10);
+      hasYear = true;
     }
   }
+
+  const formatted =
+    hasMonth && hasYear
+      ? `${MONTH_NAMES[month - 1]} ${year}`
+      : hasYear
+      ? `${year}`
+      : dateStr;
 
   return {
     month,
     year,
     sortVal: year * 12 + month,
     monthName: MONTH_NAMES[month - 1] || 'January',
-    raw: dateStr,
+    raw: formatted,
   };
 }
 
@@ -151,22 +162,29 @@ export function ExperienceSection({
 }: ExperienceSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [filterType, setFilterType] = useState<'all' | 'current' | string>('all');
-  const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
+  const [sortMode, setSortMode] = useState<'featured' | 'desc' | 'asc'>('featured');
 
   const visibleExperiences = useMemo(
-    () => (experiences || []).filter((e) => e.is_visible !== false),
+    () =>
+      (experiences || []).filter(
+        (e) =>
+          e.is_visible !== false &&
+          e.publication_status !== 'draft' &&
+          e.publication_status !== 'archived'
+      ),
     [experiences]
   );
 
   const enrichedExperiences = useMemo(() => {
-    return visibleExperiences.map((exp) => {
+    return visibleExperiences.map((exp, index) => {
       const startParsed = parseExperienceDate(exp.start_date);
-      const endParsed = exp.is_current ? null : parseExperienceDate(exp.end_date);
+      const endParsed = exp.is_current ? null : exp.end_date ? parseExperienceDate(exp.end_date) : null;
       const duration = getDurationText(exp.start_date, exp.end_date, exp.is_current);
       const roleTier = getRoleTier(exp.position, exp.organization);
 
       return {
         ...exp,
+        effectiveOrder: exp.sort_order ?? index + 1,
         startParsed,
         endParsed,
         duration,
@@ -197,13 +215,26 @@ export function ExperienceSection({
     }
 
     result.sort((a, b) => {
-      return sortDirection === 'desc'
-        ? b.startParsed.sortVal - a.startParsed.sortVal
-        : a.startParsed.sortVal - b.startParsed.sortVal;
+      if (sortMode === 'featured') {
+        if (a.effectiveOrder !== b.effectiveOrder) {
+          return a.effectiveOrder - b.effectiveOrder;
+        }
+        return b.startParsed.sortVal - a.startParsed.sortVal;
+      }
+      if (sortMode === 'desc') {
+        if (b.startParsed.sortVal !== a.startParsed.sortVal) {
+          return b.startParsed.sortVal - a.startParsed.sortVal;
+        }
+        return a.effectiveOrder - b.effectiveOrder;
+      }
+      if (a.startParsed.sortVal !== b.startParsed.sortVal) {
+        return a.startParsed.sortVal - b.startParsed.sortVal;
+      }
+      return a.effectiveOrder - b.effectiveOrder;
     });
 
     return result;
-  }, [enrichedExperiences, filterType, sortDirection]);
+  }, [enrichedExperiences, filterType, sortMode]);
 
   if (visibleExperiences.length === 0) return null;
 
@@ -263,11 +294,21 @@ export function ExperienceSection({
 
           <button
             type="button"
-            onClick={() => setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
+            onClick={() =>
+              setSortMode((prev) =>
+                prev === 'featured' ? 'desc' : prev === 'desc' ? 'asc' : 'featured'
+              )
+            }
             className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-lg font-mono-tech text-xs font-semibold border border-[var(--pub-border-strong)] bg-[var(--pub-surface)] hover:border-[var(--pub-accent-text)] text-[var(--pub-text)] transition-colors cursor-pointer shrink-0"
           >
             <ArrowUpDown className="w-3.5 h-3.5 text-[var(--pub-accent-text)]" />
-            <span>{sortDirection === 'desc' ? 'Newest' : 'Oldest'}</span>
+            <span>
+              {sortMode === 'featured'
+                ? 'Featured'
+                : sortMode === 'desc'
+                ? 'Newest'
+                : 'Oldest'}
+            </span>
           </button>
         </div>
       </div>
@@ -296,7 +337,7 @@ export function ExperienceSection({
       header={header}
       bgClassName="bg-[var(--sec-experience-bg)]"
       ambientBackground={ambientBackground}
-      measureKey={`${filterType}-${sortDirection}-${processedExperiences.length}`}
+      measureKey={`${filterType}-${sortMode}-${processedExperiences.length}`}
     >
       {processedExperiences.map((exp, idx) => (
         <HorizontalRailCard
@@ -342,7 +383,7 @@ export function ExperienceSection({
               <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] text-[var(--pub-accent-text)] font-semibold">
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="w-3 h-3" aria-hidden="true" />
-                  {exp.start_date} — {exp.is_current ? 'Present' : exp.end_date || 'Completed'}
+                  {exp.startParsed.raw} — {exp.is_current ? 'Present' : exp.endParsed?.raw || 'Completed'}
                 </span>
                 {exp.duration && (
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--pub-surface-soft)] text-[var(--pub-text-muted)] text-[10px]">
