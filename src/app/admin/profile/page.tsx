@@ -110,6 +110,7 @@ export default function AdminProfilePage() {
 
       const res = await fetch('/api/settings', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ appearance: updatedAppearance }),
       });
@@ -153,6 +154,7 @@ export default function AdminProfilePage() {
     try {
       const res = await fetch('/api/profile', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(profile),
       });
@@ -182,6 +184,7 @@ export default function AdminProfilePage() {
     try {
       const res = await fetch('/api/profile', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updated),
       });

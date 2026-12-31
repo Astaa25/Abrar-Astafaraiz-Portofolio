@@ -82,6 +82,7 @@ export default function AdminAppearancePage() {
       // 1. Direct persistence to /api/settings endpoint
       const res = await fetch('/api/settings', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ appearance }),
       });
@@ -106,11 +107,13 @@ export default function AdminAppearancePage() {
 
     // Instant auto-save for convenient logo update
     try {
-      await fetch('/api/settings', {
+      const res = await fetch('/api/settings', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ appearance: updated }),
       });
+      if (!res.ok) throw new Error('Gagal menyimpan logo.');
       DataService.updateDraftSettings('appearance', updated);
       success(url ? 'Logo website berhasil diperbarui dan disimpan!' : 'Logo website berhasil dihapus.');
     } catch (err) {
@@ -123,11 +126,13 @@ export default function AdminAppearancePage() {
     setAppearance(updated);
 
     try {
-      await fetch('/api/settings', {
+      const res = await fetch('/api/settings', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ appearance: updated }),
       });
+      if (!res.ok) throw new Error('Gagal menyimpan gaya logo.');
       DataService.updateDraftSettings('appearance', updated);
       success(
         shape === 'circle'
@@ -144,11 +149,13 @@ export default function AdminAppearancePage() {
     setAppearance(updated);
 
     try {
-      await fetch('/api/settings', {
+      const res = await fetch('/api/settings', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ appearance: updated }),
       });
+      if (!res.ok) throw new Error('Gagal menyimpan favicon.');
       DataService.updateDraftSettings('appearance', updated);
       success(url ? 'Favicon tab browser berhasil diperbarui!' : 'Favicon berhasil direset ke bawaan.');
     } catch (err) {

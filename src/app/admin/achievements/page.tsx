@@ -45,6 +45,7 @@ export default function AdminAchievementsPage() {
       try {
         const res = await fetch('/api/achievements', {
           cache: 'no-store',
+          credentials: 'same-origin',
           headers: { 'Cache-Control': 'no-cache' },
         });
         if (res.ok) {
@@ -107,6 +108,7 @@ export default function AdminAchievementsPage() {
         setIsSaving(true);
         const res = await fetch(`/api/achievements?id=${encodeURIComponent(id)}`, {
           method: 'DELETE',
+          credentials: 'same-origin',
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
@@ -157,6 +159,7 @@ export default function AdminAchievementsPage() {
       setIsSaving(true);
       const res = await fetch('/api/achievements', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });

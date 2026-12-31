@@ -1,28 +1,26 @@
 import crypto from 'crypto';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/lib/auth/require-admin';
 import { DataService } from '@/services/data-service';
 
-export async function GET() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)?.trim();
+export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
 
-  const envStatus = {
-    hasUrl: Boolean(supabaseUrl && supabaseUrl.length > 5),
-    hasAnonKey: Boolean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()),
-    hasServiceRole: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()),
-    url: supabaseUrl ? supabaseUrl.replace(/^(https?:\/\/)([^.]+)(.*)$/, '$1$2...') : '',
-  };
+  const hasUrl = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim());
+  const hasKey = Boolean(
+    (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)?.trim()
+  );
 
-  if (!envStatus.hasUrl || (!envStatus.hasAnonKey && !envStatus.hasServiceRole)) {
+  if (!hasUrl || !hasKey) {
     return NextResponse.json({
       configured: false,
       connected: false,
-      message: 'Supabase belum terkonfigurasi. Kunci API atau URL masih kosong.',
-      env: envStatus,
+      message: 'Supabase belum terkonfigurasi pada environment server.',
     });
   }
 
@@ -33,11 +31,9 @@ export async function GET() {
         configured: false,
         connected: false,
         message: 'Gagal membuat Supabase client.',
-        env: envStatus,
       });
     }
 
-    // Test query
     const { data: profileData, error: profileErr } = await supabase
       .from('profiles')
       .select('id, display_name')
@@ -59,12 +55,10 @@ export async function GET() {
         migrationNeeded: isMissingTable,
         error: isMissingTable
           ? 'Tabel database belum dibuat di Supabase. Silakan jalankan file SQL migrasi di SQL Editor Supabase.'
-          : profileErr.message,
-        env: envStatus,
+          : 'Koneksi database gagal diverifikasi.',
       });
     }
 
-    // Collect counts
     const [skillsCount, projectsCount, achievementsCount, experiencesCount] = await Promise.all([
       supabase.from('skills').select('id', { count: 'exact', head: true }),
       supabase.from('projects').select('id', { count: 'exact', head: true }),
@@ -83,19 +77,19 @@ export async function GET() {
         achievements: achievementsCount.count || 0,
         experiences: experiencesCount.count || 0,
       },
-      env: envStatus,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json({
       configured: true,
       connected: false,
-      error: err instanceof Error ? err.message : String(err),
-      env: envStatus,
+      error: 'Gagal memeriksa status koneksi Supabase.',
     });
   }
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const supabase = createAdminClient();
     if (!supabase) {
@@ -300,57 +294,9 @@ export async function POST(req: Request) {
       message: 'Seluruh konten berhasil disinkronisasi ke database Supabase!',
       syncedAt: new Date().toISOString(),
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal sinkronisasi data ke Supabase' },
-      { status: 500 }
-    );
-  }
-}
-
-export async function PUT(req: Request) {
-  try {
-    const { url, anonKey, serviceRoleKey } = await req.json();
-    if (!url || !anonKey) {
-      return NextResponse.json({ error: 'URL dan Anon Key wajib diisi' }, { status: 400 });
-    }
-
-    const envPath = path.join(process.cwd(), '.env.local');
-    let envContent = '';
-    if (fs.existsSync(envPath)) {
-      envContent = fs.readFileSync(envPath, 'utf-8');
-    }
-
-    const updateOrAppend = (content: string, key: string, value: string) => {
-      const regex = new RegExp(`^${key}=.*$`, 'm');
-      if (regex.test(content)) {
-        return content.replace(regex, `${key}=${value}`);
-      }
-      return `${content}\n${key}=${value}`;
-    };
-
-    let updated = updateOrAppend(envContent, 'NEXT_PUBLIC_SUPABASE_URL', url.trim());
-    updated = updateOrAppend(updated, 'NEXT_PUBLIC_SUPABASE_ANON_KEY', anonKey.trim());
-    if (serviceRoleKey) {
-      updated = updateOrAppend(updated, 'SUPABASE_SERVICE_ROLE_KEY', serviceRoleKey.trim());
-    }
-
-    fs.writeFileSync(envPath, updated, 'utf-8');
-
-    // Update process.env in-memory immediately
-    process.env.NEXT_PUBLIC_SUPABASE_URL = url.trim();
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = anonKey.trim();
-    if (serviceRoleKey) {
-      process.env.SUPABASE_SERVICE_ROLE_KEY = serviceRoleKey.trim();
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: 'Kredensial Supabase berhasil disimpan ke .env.local!',
-    });
-  } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Gagal menyimpan kredensial' },
+      { error: 'Gagal sinkronisasi data ke Supabase.' },
       { status: 500 }
     );
   }
