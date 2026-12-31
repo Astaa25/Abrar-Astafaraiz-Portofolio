@@ -54,12 +54,14 @@ const DEFAULT_CATEGORIES_SEED: Array<{
   sort_order: number;
 }> = [
   { name: 'Makan & Minum', kind: 'expense', color: '#D97706', icon: 'Utensils', sort_order: 1 },
-  { name: 'Transportasi', kind: 'expense', color: '#2563EB', icon: 'Car', sort_order: 2 },
-  { name: 'Belanja Harian', kind: 'expense', color: '#DB2777', icon: 'ShoppingBag', sort_order: 3 },
-  { name: 'Tagihan & Kuota', kind: 'expense', color: '#7C3AED', icon: 'Zap', sort_order: 4 },
-  { name: 'Kampus & Buku', kind: 'expense', color: '#0891B2', icon: 'GraduationCap', sort_order: 5 },
-  { name: 'Kesehatan', kind: 'expense', color: '#DC2626', icon: 'HeartPulse', sort_order: 6 },
-  { name: 'Pengeluaran Lain', kind: 'expense', color: '#57534E', icon: 'MoreHorizontal', sort_order: 7 },
+  { name: 'Jajan / Ngopi', kind: 'expense', color: '#B45309', icon: 'Coffee', sort_order: 2 },
+  { name: 'Transportasi', kind: 'expense', color: '#2563EB', icon: 'Car', sort_order: 3 },
+  { name: 'Laundry', kind: 'expense', color: '#0284C7', icon: 'Shirt', sort_order: 4 },
+  { name: 'Belanja Harian', kind: 'expense', color: '#DB2777', icon: 'ShoppingBag', sort_order: 5 },
+  { name: 'Tagihan & Kuota', kind: 'expense', color: '#7C3AED', icon: 'Zap', sort_order: 6 },
+  { name: 'Kampus & Buku', kind: 'expense', color: '#0891B2', icon: 'GraduationCap', sort_order: 7 },
+  { name: 'Kesehatan', kind: 'expense', color: '#DC2626', icon: 'HeartPulse', sort_order: 8 },
+  { name: 'Pengeluaran Lain', kind: 'expense', color: '#57534E', icon: 'MoreHorizontal', sort_order: 9 },
   { name: 'Gaji & Uang Saku', kind: 'income', color: '#15803D', icon: 'Wallet', sort_order: 1 },
   { name: 'Proyek & Freelance', kind: 'income', color: '#2B5400', icon: 'Code2', sort_order: 2 },
   { name: 'Beasiswa & Hadiah', kind: 'income', color: '#0D9488', icon: 'Award', sort_order: 3 },
@@ -177,6 +179,50 @@ async function loadOwnerLedger(targetMonthKey?: string): Promise<RawLedgerData> 
       .select('id, owner_id, name, kind, color, icon, sort_order, is_archived, created_at');
     if (Array.isArray(insertedCats) && insertedCats.length > 0) {
       categoryRows = insertedCats as FinanceCategoryRow[];
+    }
+  } else if (!categoriesRes.error && categoryRows.length <= 11) {
+    // One-time user-session backfill of "Jajan / Ngopi" and "Laundry" for accounts seeded with initial 11 categories
+    const existingLower = new Set(categoryRows.map((c) => c.name.trim().toLowerCase()));
+    const backfillItems: Array<{
+      owner_id: string;
+      name: string;
+      kind: 'expense';
+      color: string;
+      icon: string;
+      sort_order: number;
+    }> = [];
+
+    if (!existingLower.has('jajan / ngopi') && !existingLower.has('jajan & ngopi')) {
+      backfillItems.push({
+        owner_id: ownerId,
+        name: 'Jajan / Ngopi',
+        kind: 'expense',
+        color: '#B45309',
+        icon: 'Coffee',
+        sort_order: 2,
+      });
+    }
+    if (!existingLower.has('laundry') && !existingLower.has('loundry')) {
+      backfillItems.push({
+        owner_id: ownerId,
+        name: 'Laundry',
+        kind: 'expense',
+        color: '#0284C7',
+        icon: 'Shirt',
+        sort_order: 4,
+      });
+    }
+
+    if (backfillItems.length > 0) {
+      const { data: addedCats } = await supabase
+        .from('finance_categories')
+        .insert(backfillItems)
+        .select('id, owner_id, name, kind, color, icon, sort_order, is_archived, created_at');
+      if (Array.isArray(addedCats) && addedCats.length > 0) {
+        categoryRows = [...categoryRows, ...(addedCats as FinanceCategoryRow[])].sort(
+          (a, b) => a.kind.localeCompare(b.kind) || a.sort_order - b.sort_order || a.name.localeCompare(b.name)
+        );
+      }
     }
   }
 
@@ -1114,6 +1160,7 @@ export async function getFinanceBudgetsPageData(monthParam?: string): Promise<Fi
     warningBudgetCount: planning.warningBudgetCount,
     budgets: planning.budgets,
     expenseCategories,
+    allCategories: ledger.categories,
   };
 }
 

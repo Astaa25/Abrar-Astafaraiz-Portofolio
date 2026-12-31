@@ -9,6 +9,7 @@ import {
   Pencil,
   PieChart,
   Plus,
+  Tags,
   Trash2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -16,7 +17,12 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/feedback/ToastContext';
 import { MigrationNotice } from '@/components/finance/MigrationNotice';
 import {
+  CATEGORY_COLORS,
+  CategoryManagerModal,
+} from '@/components/finance/CategoryManagerModal';
+import {
   copyPreviousMonthBudgetsAction,
+  createCategoryAction,
   deleteBudgetAction,
   upsertBudgetAction,
 } from '@/lib/finance/actions';
@@ -33,13 +39,14 @@ import type {
   FinanceCategoryRow,
 } from '@/types/finance';
 
-const QUICK_BUDGET_PRESETS = [250_000, 500_000, 1_000_000, 2_000_000];
+const QUICK_BUDGET_PRESETS = [150_000, 300_000, 500_000, 1_000_000, 2_000_000];
 const THRESHOLD_OPTIONS = [70, 80, 90, 100];
 
 function BudgetFormBody({
   periodMonth,
   periodMonthLabel,
   expenseCategories,
+  existingBudgets,
   initialCategoryId,
   editingBudget,
   onClose,
@@ -47,6 +54,7 @@ function BudgetFormBody({
   periodMonth: string;
   periodMonthLabel: string;
   expenseCategories: FinanceCategoryRow[];
+  existingBudgets: FinanceBudgetWithProgress[];
   initialCategoryId: string;
   editingBudget: FinanceBudgetWithProgress | null;
   onClose: () => void;
@@ -54,23 +62,89 @@ function BudgetFormBody({
   const { success, error } = useToast();
   const [isPending, startTransition] = useTransition();
 
-  const [categoryId, setCategoryId] = useState(
-    () => editingBudget?.category_id || initialCategoryId || expenseCategories[0]?.id || ''
+  const budgetByCatMap = useMemo(
+    () => new Map(existingBudgets.map((b) => [b.category_id, b])),
+    [existingBudgets]
   );
+
+  const unbudgeted = useMemo(
+    () => expenseCategories.filter((c) => !budgetByCatMap.has(c.id)),
+    [expenseCategories, budgetByCatMap]
+  );
+
+  const alreadyBudgeted = useMemo(
+    () => expenseCategories.filter((c) => budgetByCatMap.has(c.id)),
+    [expenseCategories, budgetByCatMap]
+  );
+
+  const [categoryId, setCategoryId] = useState(
+    () =>
+      editingBudget?.category_id ||
+      initialCategoryId ||
+      unbudgeted[0]?.id ||
+      expenseCategories[0]?.id ||
+      ''
+  );
+
+  const initialMatchedBudget =
+    editingBudget || (categoryId ? budgetByCatMap.get(categoryId) ?? null : null);
+
   const [limitInput, setLimitInput] = useState(() =>
-    editingBudget ? formatPlainThousand(editingBudget.limit_amount) : ''
+    initialMatchedBudget ? formatPlainThousand(initialMatchedBudget.limit_amount) : ''
   );
   const [thresholdPct, setThresholdPct] = useState<number>(
-    () => editingBudget?.alert_threshold_pct ?? 80
+    () => initialMatchedBudget?.alert_threshold_pct ?? 80
   );
-  const [note, setNote] = useState(() => editingBudget?.note || '');
+  const [note, setNote] = useState(() => initialMatchedBudget?.note || '');
 
+  // Inline create new category inside Budget form
+  const [showNewCat, setShowNewCat] = useState(false);
+  const [newCatName, setNewCatName] = useState('');
+  const [newCatColor, setNewCatColor] = useState('#0284C7');
+
+  const selectedExistingBudget = !editingBudget ? budgetByCatMap.get(categoryId) : null;
   const parsedLimit = parseRupiahDigits(limitInput);
+
+  const handleCategoryChange = (nextCatId: string) => {
+    setCategoryId(nextCatId);
+    const existing = budgetByCatMap.get(nextCatId);
+    if (existing) {
+      setLimitInput(formatPlainThousand(existing.limit_amount));
+      setThresholdPct(existing.alert_threshold_pct);
+      setNote(existing.note || '');
+    }
+  };
+
+  const handleCreateInlineCategory = () => {
+    if (!newCatName.trim()) {
+      error('Masukkan nama kategori baru.');
+      return;
+    }
+    startTransition(async () => {
+      const res = await createCategoryAction({
+        name: newCatName.trim(),
+        kind: 'expense',
+        color: newCatColor,
+        icon: 'Tag',
+      });
+      if (!res.ok) {
+        error(res.error || 'Gagal membuat kategori.');
+        return;
+      }
+      if (res.data?.id) {
+        setCategoryId(res.data.id);
+        setLimitInput('');
+      }
+      setNewCatName('');
+      setShowNewCat(false);
+      success('Kategori baru dibuat & siap dianggarkan.');
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!categoryId) {
-      error('Pilih kategori pengeluaran terlebih dahulu.');
+      error('Pilih atau buat kategori pengeluaran terlebih dahulu.');
       return;
     }
     if (parsedLimit <= 0) {
@@ -90,7 +164,11 @@ function BudgetFormBody({
         error(res.error || 'Gagal menyimpan anggaran.');
         return;
       }
-      success(editingBudget ? 'Anggaran diperbarui.' : 'Anggaran kategori disimpan.');
+      success(
+        editingBudget || selectedExistingBudget
+          ? 'Batas anggaran kategori diperbarui.'
+          : 'Anggaran kategori disimpan.'
+      );
       onClose();
     });
   };
@@ -98,26 +176,108 @@ function BudgetFormBody({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
-        Periode anggaran: <strong className="text-[#121212] dark:text-[#F2F2EE]">{periodMonthLabel}</strong>
+        Periode anggaran:{' '}
+        <strong className="text-[#121212] dark:text-[#F2F2EE]">{periodMonthLabel}</strong>{' '}
+        <span className="text-[11px]">(1 anggaran bulanan per kategori)</span>
       </p>
 
       <div>
-        <label htmlFor="budget-category-select" className="block text-xs font-bold mb-1.5">
-          Kategori Pengeluaran
-        </label>
+        <div className="flex items-center justify-between mb-1.5">
+          <label htmlFor="budget-category-select" className="text-xs font-bold">
+            Kategori Pengeluaran
+          </label>
+          {!editingBudget && (
+            <button
+              type="button"
+              onClick={() => setShowNewCat((prev) => !prev)}
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2B5400] dark:text-[#C8FF3D] hover:underline cursor-pointer"
+            >
+              <Plus className="w-3 h-3" />
+              <span>Tambah Kategori Baru</span>
+            </button>
+          )}
+        </div>
+
+        {showNewCat && !editingBudget && (
+          <div className="rounded-xl bg-[#F4F1EA] dark:bg-[#0B0B0F] border border-[#DCD6C8] dark:border-[#252532] p-3 mb-2.5 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                maxLength={60}
+                value={newCatName}
+                onChange={(e) => setNewCatName(e.target.value)}
+                placeholder="Nama kategori baru (mis. Laundry, Kos)..."
+                className="flex-1 rounded-xl border border-[#DCD6C8] dark:border-[#2C2C3A] bg-white dark:bg-[#14141B] px-3 py-1.5 text-xs font-semibold"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                isLoading={isPending}
+                onClick={handleCreateInlineCategory}
+              >
+                Simpan Kategori
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CATEGORY_COLORS.map((hex) => (
+                <button
+                  key={hex}
+                  type="button"
+                  onClick={() => setNewCatColor(hex)}
+                  className={`w-5 h-5 rounded-full border-2 cursor-pointer ${
+                    newCatColor === hex
+                      ? 'border-[#121212] dark:border-[#C8FF3D] scale-110'
+                      : 'border-transparent'
+                  }`}
+                  style={{ backgroundColor: hex }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
         <select
           id="budget-category-select"
           disabled={Boolean(editingBudget)}
           value={categoryId}
-          onChange={(e) => setCategoryId(e.target.value)}
+          onChange={(e) => handleCategoryChange(e.target.value)}
           className="w-full rounded-xl border border-[#DCD6C8] dark:border-[#2C2C3A] bg-white dark:bg-[#14141B] px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#2B5400] dark:focus:ring-[#C8FF3D] disabled:opacity-70"
         >
-          {expenseCategories.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.name}
-            </option>
-          ))}
+          {editingBudget ? (
+            <option value={editingBudget.category_id}>{editingBudget.category_name}</option>
+          ) : (
+            <>
+              {unbudgeted.length > 0 && (
+                <optgroup label="Belum Dianggarkan Bulan Ini">
+                  {unbudgeted.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {alreadyBudgeted.length > 0 && (
+                <optgroup label="Sudah Dianggarkan (Pilih untuk Ubah Batas)">
+                  {alreadyBudgeted.map((cat) => {
+                    const b = budgetByCatMap.get(cat.id);
+                    return (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.name} ({formatRupiah(b?.limit_amount || 0)})
+                      </option>
+                    );
+                  })}
+                </optgroup>
+              )}
+            </>
+          )}
         </select>
+
+        {selectedExistingBudget && (
+          <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-1.5 font-medium">
+            Kategori ini sudah punya anggaran {formatRupiah(selectedExistingBudget.limit_amount)} bulan ini — menyimpan akan memperbarui nominal batasnya.
+          </p>
+        )}
       </div>
 
       <div className="rounded-2xl bg-[#F4F1EA] dark:bg-[#0B0B0F] border border-[#DCD6C8] dark:border-[#252532] p-3.5">
@@ -196,7 +356,7 @@ function BudgetFormBody({
           maxLength={200}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Mis. Maksimal makan luar 2x seminggu..."
+          placeholder="Mis. Maksimal ngopi 2x seminggu..."
           className="w-full rounded-xl border border-[#DCD6C8] dark:border-[#2C2C3A] bg-white dark:bg-[#14141B] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#2B5400] dark:focus:ring-[#C8FF3D]"
         />
       </div>
@@ -212,7 +372,7 @@ function BudgetFormBody({
           isLoading={isPending}
           className="font-bold"
         >
-          Simpan Anggaran
+          {editingBudget || selectedExistingBudget ? 'Perbarui Anggaran' : 'Simpan Anggaran'}
         </Button>
       </div>
     </form>
@@ -226,6 +386,7 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
   const [isPending, startTransition] = useTransition();
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const [editingBudget, setEditingBudget] = useState<FinanceBudgetWithProgress | null>(null);
   const [preselectedCategoryId, setPreselectedCategoryId] = useState('');
 
@@ -308,7 +469,7 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
         <div>
           <h2 className="font-display text-lg sm:text-xl font-extrabold">Anggaran Kategori</h2>
           <p className="text-xs text-[#5B5954] dark:text-[#8C8C99]">
-            Realisasi dihitung otomatis dari transaksi pengeluaran · {data.selectedMonthLabel}
+            1 anggaran bulanan per kategori · bebas tambah &amp; sesuaikan kategori · {data.selectedMonthLabel}
           </p>
         </div>
 
@@ -320,6 +481,17 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
             onChange={(e) => handleMonthChange(e.target.value)}
             className="rounded-xl border border-[#DCD6C8] dark:border-[#2C2C3A] bg-white dark:bg-[#14141B] px-3 py-1.5 text-xs font-mono-tech font-semibold focus:outline-none focus:ring-2 focus:ring-[#2B5400] dark:focus:ring-[#C8FF3D]"
           />
+
+          {!data.migrationRequired && (
+            <Button
+              variant="outline"
+              size="sm"
+              leftIcon={<Tags className="w-3.5 h-3.5" />}
+              onClick={() => setCategoryModalOpen(true)}
+            >
+              Kelola Kategori
+            </Button>
+          )}
 
           {data.hasPreviousMonthBudgets && unbudgetedCategories.length > 0 && (
             <Button
@@ -333,7 +505,7 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
             </Button>
           )}
 
-          {!data.planningMigrationRequired && data.expenseCategories.length > 0 && (
+          {!data.planningMigrationRequired && (
             <Button
               variant="admin-primary"
               size="sm"
@@ -426,12 +598,25 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
         </section>
       )}
 
-      {/* 1-Tap Quick Chips for Unbudgeted Categories */}
-      {!data.planningMigrationRequired && unbudgetedCategories.length > 0 && (
+      {/* 1-Tap Quick Chips for Unbudgeted Categories + Add Custom Category Chip */}
+      {!data.planningMigrationRequired && (
         <div className="rounded-2xl bg-white dark:bg-[#14141B] border border-[#DCD6C8] dark:border-[#252532] p-3.5">
-          <span className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#5B5954] dark:text-[#8C8C99] mb-2">
-            Pasang Cepat (1 Ketuk) · Kategori Belum Dianggarkan
-          </span>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-[11px] font-mono-tech uppercase tracking-wider text-[#5B5954] dark:text-[#8C8C99]">
+              {unbudgetedCategories.length > 0
+                ? 'Pasang Cepat (1 Ketuk) · Kategori Belum Dianggarkan'
+                : 'Semua kategori aktif sudah dianggarkan bulan ini'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCategoryModalOpen(true)}
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2B5400] dark:text-[#C8FF3D] hover:underline cursor-pointer shrink-0"
+            >
+              <Plus className="w-3 h-3" />
+              <span>Tambah Kategori</span>
+            </button>
+          </div>
+
           <div className="flex flex-wrap gap-1.5">
             {unbudgetedCategories.map((cat) => (
               <button
@@ -448,6 +633,15 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
                 <Plus className="w-3 h-3 text-[#5B5954] dark:text-[#8C8C99]" />
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() => setCategoryModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-dashed border-[#2B5400]/50 dark:border-[#C8FF3D]/50 text-[#2B5400] dark:text-[#C8FF3D] hover:bg-[#C8FF3D]/15 transition-colors motion-reduce:transition-none cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Kategori Kustom Baru</span>
+            </button>
           </div>
         </div>
       )}
@@ -461,11 +655,11 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
           <div>
             <p className="text-sm font-bold">Belum ada anggaran di {data.selectedMonthLabel}</p>
             <p className="text-xs text-[#5B5954] dark:text-[#8C8C99] mt-1 max-w-md mx-auto">
-              Tetapkan batas pengeluaran per kategori agar pemakaian bulanan terpantau otomatis setiap kali Anda mencatat transaksi.
+              Tetapkan batas pengeluaran per kategori (termasuk Laundry, Jajan / Ngopi, atau kategori buatan sendiri) agar pemakaian bulanan terpantau otomatis.
             </p>
           </div>
-          {!data.planningMigrationRequired && data.expenseCategories.length > 0 && (
-            <div className="flex justify-center gap-2">
+          {!data.planningMigrationRequired && (
+            <div className="flex flex-wrap justify-center gap-2">
               {data.hasPreviousMonthBudgets && (
                 <Button
                   variant="outline"
@@ -592,7 +786,11 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editingBudget ? `Ubah Anggaran · ${editingBudget.category_name}` : 'Atur Anggaran Kategori'}
+        title={
+          editingBudget
+            ? `Ubah Anggaran · ${editingBudget.category_name}`
+            : 'Atur Anggaran Kategori'
+        }
         maxWidth="md"
       >
         <BudgetFormBody
@@ -600,12 +798,19 @@ export function BudgetsClient({ data }: { data: FinanceBudgetsPageData }) {
           periodMonth={data.selectedMonth}
           periodMonthLabel={data.selectedMonthLabel}
           expenseCategories={data.expenseCategories}
+          existingBudgets={data.budgets}
           initialCategoryId={preselectedCategoryId}
           editingBudget={editingBudget}
           onClose={() => setModalOpen(false)}
         />
       </Modal>
+
+      <CategoryManagerModal
+        isOpen={categoryModalOpen}
+        onClose={() => setCategoryModalOpen(false)}
+        categories={data.allCategories}
+        initialKind="expense"
+      />
     </div>
   );
 }
-

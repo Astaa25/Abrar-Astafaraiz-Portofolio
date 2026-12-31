@@ -281,6 +281,7 @@ export interface FinanceBudgetsPageData {
   warningBudgetCount: number;
   budgets: FinanceBudgetWithProgress[];
   expenseCategories: FinanceCategoryRow[];
+  allCategories: FinanceCategoryRow[];
 }
 
 export interface FinanceGoalsPageData {
